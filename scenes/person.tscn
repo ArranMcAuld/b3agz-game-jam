@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bm3ad2f5wr8fn"]
+
+[ext_resource type="Script" uid="uid://d15vdognn01fn" path="res://person.gd" id="1_c62xm"]
+[ext_resource type="Texture2D" uid="uid://2d52o5ji3agq" path="res://art_assets/stick_figure.png" id="2_5dovg"]
+
+[node name="Person" type="Node3D" unique_id=653434559 node_paths=PackedStringArray("label")]
+script = ExtResource("1_c62xm")
+label = NodePath("Label3D")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1495773931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043116063, 2.3089857, 0)
+text = "Bob
+Attakced random personm\\
+regularly donates to charity"
+font_size = 26
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1404642316]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+texture = ExtResource("2_5dovg")
