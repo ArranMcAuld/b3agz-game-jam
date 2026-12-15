@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://e8c05iwbpx8a"]
 
 [ext_resource type="PackedScene" uid="uid://b5n7jl623ld7e" path="res://scenes/player.tscn" id="3_lfyvx"]
+[ext_resource type="PackedScene" uid="uid://bm3ad2f5wr8fn" path="res://scenes/person.tscn" id="3_w2p53"]
 [ext_resource type="PackedScene" uid="uid://twecxpwhw3du" path="res://scenes/seat.tscn" id="4_w2p53"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tsias"]
@@ -64,3 +65,9 @@ shadow_opacity = 0.86
 
 [node name="Seat" parent="." unique_id=1538039176 instance=ExtResource("4_w2p53")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.35272992, 0, -0.63105786)
+
+[node name="Person3" parent="." unique_id=890432479 instance=ExtResource("3_w2p53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15411758, 1.2433794, -5.9390907)
+
+[node name="Person4" parent="." unique_id=1612658481 instance=ExtResource("3_w2p53")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.747186, 1.2433791, -4.931067)

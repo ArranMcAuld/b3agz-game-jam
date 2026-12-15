@@ -63,7 +63,7 @@ var disasters : Array[String] = ["fire", "tornado", "armed robber", "hostage sit
 var rated_disaster : Array[float] = [1, 1.5, 2, 3, 1, 2, 2.5, 1.5, 2, 1.8, 1.2, 2]
 
 # this one is for a crime commited against whoever is in this catagory
-var person_general : Array[String] = ["a child", "a random person", "an elderly person", "an innocent citizen", "a known serial killer", "a theif", "a scammer", "a sleeping bear", "a grumpy landlord", "a rival", "a petty pickpocket", "a stray cat"]
+var person_general : Array[String] = ["a child", "a random person", "an elderly person", "an innocent citizen", "a known serial killer", "a thief", "a scammer", "a sleeping bear", "a grumpy landlord", "a rival", "a petty pickpocket", "a stray cat"]
 var rated_person_general : Array[float] = [3, 2, 2.5, 2, -2, .02, .1, -0.5, .1, .5, .2, 1.5]
 
 var things_to_steal : Array[String] = ["1 billion dollars", "1 dollar", "shoes", "clothes", "pants", "credit card", "phone", "15 dollars", "1 thoasand dollars", "1 million dollars", "50 cents", "left shoe", "toaster", "gaming PC", "500 dollars", "golden trophy", "bag of pretzels"]
@@ -82,7 +82,7 @@ func _ready() -> void:
 		persons_name = m_names.pick_random()
 	else:
 		persons_name = f_names.pick_random()
-	number_of_statements = randi_range(2, 6)
+	number_of_statements = randi_range(2, 10)
 	statements.resize(number_of_statements)
 	statements.fill("")
 	
