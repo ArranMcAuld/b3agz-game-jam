@@ -69,7 +69,7 @@ var rated_person_general : Array[float] = [3, 2, 2.5, 2, -2, .02, .1, -0.5, .1, 
 var things_to_steal : Array[String] = ["1 billion dollars", "1 dollar", "shoes", "clothes", "pants", "credit card", "phone", "15 dollars", "1 thoasand dollars", "1 million dollars", "50 cents", "left shoe", "toaster", "gaming PC", "500 dollars", "golden trophy", "bag of pretzels"]
 var rated_things_to_steal : Array[float] = [10, .2, 1, 1.5, 1.2, 3, 2.5, .5, 2, 5, .1, .3, .8, 3, 1.5, 4, .4]
 
-var frequencies : Array[String] = ["often", "regularly", "rarely", "occassionally", "always", "never", "constantly", "barely", "frequently", "seldom"]
+var frequencies : Array[String] = [ "regularly", "occassionally", "frequently", "seldom"]
 var rated_frequencies : Array[float] = [1.5, 1.5, .5, 1, 2.5, 0, 3, .3, 2, .4]
 
 var things_frequently_done : Array[String] = ["littered", "volunteered", "got into fights", "jaywalked", "lied about reading the terms and conditions", "adopted a stray", "double-dipped a chip", "started a cult", "helped an old lady cross the street", "stole office supplies", "replied all to a company-wide email", "planted a tree", "faked a sick day", "returned a shopping cart", "got banned from an all-you-can-eat buffet", "donated blood", "ate someone else's lunch from the office fridge", "fought a goose", "paid for the person behind them in the drive-thrus", "forgot to unmute on a Zoom calls", "evaded tax", "rescued turtles from the road", "ghosted dentist appointments", "started pyramid schemes", "tipped 100%", "clapped when the plane landed", "argued with a pigeon", "bought snacks for the whole team", "spilled coffee on their own shirt", "left a 5-star review for a terrible restaurant", "put pineapple on pizza", "helped a lost tourist find their hotel", "hoarded free ketchup packets", "mowed their neighbor's lawn", "skipped leg day"]
@@ -82,7 +82,7 @@ func _ready() -> void:
 		persons_name = m_names.pick_random()
 	else:
 		persons_name = f_names.pick_random()
-	number_of_statements = randi_range(2, 2)
+	number_of_statements = randi_range(2, 6)
 	statements.resize(number_of_statements)
 	statements.fill("")
 	
