@@ -2,20 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daa37o8yw1tu6"
-path.s3tc="res://.godot/imported/Character rig_Character atlas preset.png-4923c1b2f6304eccdbd29db63b8d1973.s3tc.ctex"
+uid="uid://d2irkjckr27i5"
+path.s3tc="res://.godot/imported/Character atlas preset.png-a5c77ffc2961b64ed9aab808fc42f54e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
-generator_parameters={
-"md5": "0e210d8f18c4f16e5dcb58be2f83bbd0"
-}
 
 [deps]
 
-source_file="res://art_assets/Character_rig/Character_atlases/Character rig_Character atlas preset.png"
-dest_files=["res://.godot/imported/Character rig_Character atlas preset.png-4923c1b2f6304eccdbd29db63b8d1973.s3tc.ctex"]
+source_file="res://art_assets/Character_rig/Character_atlases/Character atlas preset.png"
+dest_files=["res://.godot/imported/Character atlas preset.png-a5c77ffc2961b64ed9aab808fc42f54e.s3tc.ctex"]
 
 [params]
 
