@@ -2,14 +2,14 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://daa37o8yw1tu6"
+uid="uid://bubt7ghw2nbkw"
 path.s3tc="res://.godot/imported/Character rig_Character atlas preset.png-ea6d49fe5adab2db33ad667272f3dbfa.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
-"md5": "0e210d8f18c4f16e5dcb58be2f83bbd0"
+"md5": "a4ebb04b9519af667b057931658a3b58"
 }
 
 [deps]

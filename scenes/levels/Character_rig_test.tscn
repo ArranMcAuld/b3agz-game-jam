@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://56sn5ul278k" path="res://art_assets/Character_rig/Character_face_control_example.gd" id="1_8sj2q"]
 [ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="1_erqxf"]
+[ext_resource type="Script" uid="uid://bi61ckl4uejjp" path="res://art_assets/Character_rig/Player_rig_test.gd" id="3_jck6x"]
+[ext_resource type="PackedScene" uid="uid://b5n7jl623ld7e" path="res://scenes/player.tscn" id="3_sfjkd"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_wqco0"]
 
@@ -32,9 +34,6 @@ mesh = SubResource("BoxMesh_wqco0")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=412162240]
 shape = SubResource("BoxShape3D_wqco0")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=2048815145]
-transform = Transform3D(0.014817249, 0, 0.99989027, 0, 1, 0, -0.99989027, 0, 0.014817249, 0.5373287, 1.2402799, -0.30730724)
-
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1716763765]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2395395, 3.4330034, 0)
 
@@ -49,7 +48,18 @@ shadow_enabled = true
 shadow_opacity = 0.86
 
 [node name="Test" type="Node3D" parent="." unique_id=656975941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.3278674)
 script = ExtResource("1_8sj2q")
 
 [node name="Character" parent="Test" unique_id=1466094284 instance=ExtResource("1_erqxf")]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0.44499946, 0.5, -0.290711)
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -3.9358652, 0.5, 1.747063)
+
+[node name="CharacterBody3D" parent="." unique_id=714005319 instance=ExtResource("3_sfjkd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.95206666, 1.5, -0.38251925)
+
+[node name="Player rig test" type="Node3D" parent="CharacterBody3D" unique_id=1382907186]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9978595, 0)
+script = ExtResource("3_jck6x")
+
+[node name="Character" parent="CharacterBody3D/Player rig test" unique_id=1496649350 instance=ExtResource("1_erqxf")]
+transform = Transform3D(-7.99625e-09, 0, 0.14401057, 0, 0.13073103, 0, -0.18293288, 0, -6.294902e-09, -0.06379366, 0, 0.55226743)

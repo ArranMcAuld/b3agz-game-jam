@@ -132,6 +132,11 @@ static func Load_character_atlas(Atlass_File_name: String) -> void:
 		Character_atlass = null
 	
 	Character_atlass = load(Atlass_File_name)
+	
+	for Node: Node3D in skeleton.get_children():
+		if Node.get_class() == "MeshInstance3D":
+			var material = Node.get_active_material(1)
+			material.set_shader_parameter("Texture", Character_atlass)
 
 func _process(delta: float) -> void:
 	
