@@ -1,0 +1,109 @@
+[gd_scene format=3 uid="uid://twecxpwhw3du"]
+
+[ext_resource type="Script" uid="uid://owbk1hxrcwcw" path="res://scripts/seat.gd" id="1_epv31"]
+[ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://scenes/outline.gdshader" id="2_dmy32"]
+[ext_resource type="Material" uid="uid://dnpox1yaecy8h" path="res://materials/wood.tres" id="3_lxikd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_epv31"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lxikd"]
+albedo_color = Color(0.043039158, 0.04303915, 0.04303915, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5cj7i"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lxikd"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0, 0, 0, 1)
+shader_parameter/outline_width = 6
+shader_parameter/depth_threshold = 0.001
+
+[sub_resource type="BoxMesh" id="BoxMesh_dmy32"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j3wwl"]
+albedo_color = Color(0.69209033, 0.104858585, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_lxikd"]
+size = Vector3(0.2, 1.3, 0.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5cj7i"]
+size = Vector3(1, 0.12, 1)
+
+[node name="Seat" type="Node3D" unique_id=1538039176 node_paths=PackedStringArray("camera", "seat_mesh", "button_mesh", "canvas") groups=["seat"]]
+script = ExtResource("1_epv31")
+camera = NodePath("Camera3D")
+seat_mesh = NodePath("StaticBody3D/MeshInstance3D")
+button_mesh = NodePath("MeshInstance3D")
+canvas = NodePath("Camera3D/CanvasLayer")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=105116206 groups=["seat"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=355532295 groups=["seat"]]
+mesh = SubResource("BoxMesh_epv31")
+surface_material_override/0 = SubResource("StandardMaterial3D_lxikd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=695930145 groups=["seat"]]
+shape = SubResource("BoxShape3D_5cj7i")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1094774114 groups=["seat"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.032, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D" unique_id=974125498 groups=["seat"]]
+
+[node name="Button" type="Button" parent="Camera3D/CanvasLayer" unique_id=176397208 groups=["seat"]]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = -1
+anchor_left = 0.4887153
+anchor_top = 0.48579502
+anchor_right = 0.50083184
+anchor_bottom = 0.5136892
+offset_left = -15.999939
+offset_top = 218.00012
+offset_right = 8.000061
+offset_bottom = 240.00012
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.8626957, 1.6270483)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2123860862 groups=["seat"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9220109, -2.031)
+material_overlay = SubResource("ShaderMaterial_lxikd")
+mesh = SubResource("BoxMesh_dmy32")
+surface_material_override/0 = SubResource("StandardMaterial3D_j3wwl")
+
+[node name="Table" type="Node3D" parent="." unique_id=424575749]
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Table" unique_id=812144187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920673, 0.14831233, -1.2975111)
+mesh = SubResource("BoxMesh_lxikd")
+surface_material_override/0 = ExtResource("3_lxikd")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Table" unique_id=1176696150]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.192, 0.148, -1.298)
+mesh = SubResource("BoxMesh_lxikd")
+surface_material_override/0 = ExtResource("3_lxikd")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Table" unique_id=1387739359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920673, 0.14831233, -2.4301057)
+mesh = SubResource("BoxMesh_lxikd")
+surface_material_override/0 = ExtResource("3_lxikd")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Table" unique_id=1064895251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.192, 0.148, -2.4305944)
+mesh = SubResource("BoxMesh_lxikd")
+surface_material_override/0 = ExtResource("3_lxikd")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Table" unique_id=1988689192]
+transform = Transform3D(2.816988, 0, 0, 0, 1, 0, 0, 0, 1.4661404, 0, 0.7684622, -1.8513819)
+mesh = SubResource("BoxMesh_5cj7i")
+surface_material_override/0 = ExtResource("3_lxikd")
+
+[connection signal="pressed" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_pressed"]

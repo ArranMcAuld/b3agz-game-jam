@@ -1,6 +1,8 @@
 extends CharacterBody3D
 
 @export var camera : Node3D
+@export var double_jump_particles : GPUParticles3D
+@export var raycast : RayCast3D
 
 
 var jumps : int = 2
@@ -10,6 +12,7 @@ const MAX_SPEED = 6.0
 const JUMP_VELOCITY = 8.0
 const DOUBLE_JUMP_VELOCITY = 9.0
 const mouse_sensitivity : float = 0.002
+const DOUBLE_JUMP_SPEED_BOOST : float = 1.0
 
 const MAX_JUMPS : int = 2
 
@@ -26,7 +29,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Rotate only the camera up/down 
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
 		# Prevent the camera from flipping upside down
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-89), deg_to_rad(89))
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-70), deg_to_rad(70))
 	
 	
 	if event.is_action_pressed("ui_cancel"):
@@ -34,22 +37,31 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	var input_dir := Input.get_vector("a", "d", "w", "s")
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		if jumps == MAX_JUMPS:
+			jumps = MAX_JUMPS - 1
 	else:
 		jumps = MAX_JUMPS
 
 	
 	if Input.is_action_just_pressed("ui_accept") and jumps > 0:
+		
 		if is_on_floor():
 			velocity.y += JUMP_VELOCITY
 		else:
+			double_jump_particles.restart()
 			velocity.y += DOUBLE_JUMP_VELOCITY - velocity.y/1.5
+			if direction:
+				velocity.x += direction.x * DOUBLE_JUMP_SPEED_BOOST
+				velocity.z += direction.z * DOUBLE_JUMP_SPEED_BOOST
 		jumps -= 1
 
 
-	var input_dir := Input.get_vector("a", "d", "w", "s")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
 	if direction:
 		velocity.x = (direction.x * SPEED)
 		velocity.z = (direction.z * SPEED)
@@ -66,3 +78,14 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	
+	if raycast.is_colliding():
+		var collider := raycast.get_collider()
+		if collider and collider.is_in_group("seat"):
+			if Input.is_action_just_pressed("e"):
+				var seat = collider.get_parent()
+				print(seat.name)
+				seat.swap_cameras(true, self)
+		if collider and collider.is_in_group("card"):
+			pass
+			

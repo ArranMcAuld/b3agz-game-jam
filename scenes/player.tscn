@@ -1,14 +1,36 @@
 [gd_scene format=3 uid="uid://b5n7jl623ld7e"]
 
 [ext_resource type="Script" uid="uid://vplkffb78c2n" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://dbc780spcuwr0" path="res://art_assets/crosshair.png" id="2_g2els"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_3vyb7"]
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=714005319 node_paths=PackedStringArray("camera")]
+[sub_resource type="Curve" id="Curve_3vyb7"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.71648353, 0.69227576), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_g2els"]
+curve = SubResource("Curve_3vyb7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3vyb7"]
+spread = 180.0
+flatness = 0.886
+initial_velocity_min = -3.0
+initial_velocity_max = 3.0
+gravity = Vector3(0, -0.305, 0)
+scale_curve = SubResource("CurveTexture_g2els")
+
+[sub_resource type="SphereMesh" id="SphereMesh_g2els"]
+radius = 0.1
+height = 0.2
+
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=714005319 node_paths=PackedStringArray("camera", "double_jump_particles", "raycast")]
 script = ExtResource("1_3vyb7")
 camera = NodePath("CamHolder")
+double_jump_particles = NodePath("DoubleJumpParticles")
+raycast = NodePath("CamHolder/Camera3D/RayCast3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1918447532]
 shape = SubResource("CapsuleShape3D_u8vuu")
@@ -17,7 +39,39 @@ shape = SubResource("CapsuleShape3D_u8vuu")
 mesh = SubResource("CapsuleMesh_3vyb7")
 
 [node name="CamHolder" type="Node3D" parent="." unique_id=2130533373]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6403581, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CamHolder" unique_id=113287624]
 transform = Transform3D(1, 0, 0, 0, 0.9750332, 0.22205906, 0, -0.22205906, 0.9750332, 0.6228316, 1.1150885, 3.8199427)
+
+[node name="RayCast3D" type="RayCast3D" parent="CamHolder/Camera3D" unique_id=1707033841]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+target_position = Vector3(0, -10, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CamHolder/Camera3D" unique_id=547777127]
+
+[node name="TextureRect" type="TextureRect" parent="CamHolder/Camera3D/CanvasLayer" unique_id=2128049820]
+modulate = Color(0, 0, 0, 1)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 124.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("2_g2els")
+
+[node name="DoubleJumpParticles" type="GPUParticles3D" parent="." unique_id=1883444507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.9327731, 0)
+emitting = false
+amount = 50
+lifetime = 1.09
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("ParticleProcessMaterial_3vyb7")
+draw_pass_1 = SubResource("SphereMesh_g2els")
