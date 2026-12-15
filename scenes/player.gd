@@ -5,7 +5,7 @@ extends CharacterBody3D
 
 var jumps : int = 2
 
-const SPEED = 5.0
+const SPEED = 6.0
 const MAX_SPEED = 6.0
 const JUMP_VELOCITY = 8.0
 const DOUBLE_JUMP_VELOCITY = 9.0
@@ -53,14 +53,14 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = (direction.x * SPEED)
 		velocity.z = (direction.z * SPEED)
-		if velocity.x > MAX_SPEED:
-			velocity.x = MAX_SPEED
-		elif -velocity.x > MAX_SPEED:
-			velocity.x = -MAX_SPEED
-		if velocity.z > MAX_SPEED:
-			velocity.z = MAX_SPEED
-		elif -velocity.z > MAX_SPEED:
-			velocity.z = -MAX_SPEED
+		#if velocity.x > MAX_SPEED:
+			#velocity.x = MAX_SPEED
+		#elif -velocity.x > MAX_SPEED:
+			#velocity.x = -MAX_SPEED
+		#if velocity.z > MAX_SPEED:
+			#velocity.z = MAX_SPEED
+		#elif -velocity.z > MAX_SPEED:
+			#velocity.z = -MAX_SPEED
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
