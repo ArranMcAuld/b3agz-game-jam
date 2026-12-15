@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://dm3q8ssgx3j4m"]
+
+[ext_resource type="PackedScene" uid="uid://c1slya54vakb6" path="res://art_assets/Character_rig/Character rig.glb" id="1_wc6du"]
+[ext_resource type="Shader" uid="uid://bljjrkirq8sd7" path="res://art_assets/Character_rig/Mouth_lipsync_shader.gdshader" id="2_b3bnd"]
+[ext_resource type="Texture2D" uid="uid://daa37o8yw1tu6" path="res://art_assets/Character_rig/Character_atlases/Character rig_Character atlas preset.png" id="3_qvrk7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b3bnd"]
+render_priority = 0
+shader = ExtResource("2_b3bnd")
+shader_parameter/Texture = ExtResource("3_qvrk7")
+shader_parameter/mouth_type = 1.0
+shader_parameter/mouth_frame = 4.0
+
+[node name="Character rig" unique_id=1466094284 instance=ExtResource("1_wc6du")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Armature" parent="." index="0" unique_id=130136144]
+transform = Transform3D(0.2, 0, 0, 0, 0.2, 0, 0, 0, 0.2, 0, 1.6795487, 0)
+
+[node name="Mouth" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(2121562991) index="6" unique_id=835185481]
+material_override = SubResource("ShaderMaterial_b3bnd")

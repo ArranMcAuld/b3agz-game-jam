@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d0bhqilpvxjyo"]
+
+[ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="1_erqxf"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_wqco0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wqco0"]
+
+[node name="CharacterRigTest" type="Node3D" unique_id=841368790]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=660635510]
+transform = Transform3D(12.560731, 0, 0, 0, 1, 0, 0, 0, 15.883514, 0, 0, 0)
+mesh = SubResource("BoxMesh_wqco0")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="MeshInstance3D" unique_id=1090230091]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MeshInstance3D/StaticBody3D" unique_id=412162240]
+shape = SubResource("BoxShape3D_wqco0")
+
+[node name="Character rig" parent="." unique_id=1466094284 instance=ExtResource("1_erqxf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.011972427, 0.5000005, -0.023162872)
