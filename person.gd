@@ -82,11 +82,13 @@ func _ready() -> void:
 		persons_name = m_names.pick_random()
 	else:
 		persons_name = f_names.pick_random()
-	number_of_statements = randi_range(2, 10)
+	number_of_statements = randi_range(3, 5)
 	statements.resize(number_of_statements)
 	statements.fill("")
 	
 	print(str(persons_name))
+	
+	put_on_left(true)
 	
 	
 	for i in range(number_of_statements - 1):
@@ -142,3 +144,10 @@ func show_label(show : bool):
 		label.visible = true
 	else:
 		label.visible = false
+		
+func put_on_left(left : bool):
+	if left:
+		label.global_position = %LeftPos.global_position
+	else:
+		label.global_position = %RightPos.global_position
+		

@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://7s4yh32n8t66"]
+
+[ext_resource type="Texture2D" uid="uid://xiis78kja61c" path="res://materials/images.jpg" id="1_km6jk"]
+
+[resource]
+albedo_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+metallic = 0.79
+roughness = 0.64
+normal_enabled = true
+normal_scale = 0.34
+normal_texture = ExtResource("1_km6jk")
