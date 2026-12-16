@@ -4,10 +4,13 @@ extends Node3D
 @export var camera : Camera3D
 @export var seat_mesh : MeshInstance3D
 @export var button_mesh : MeshInstance3D
+@export var button_base_mesh : MeshInstance3D
 @export var canvas : CanvasLayer
 @export var person_scene : PackedScene
 @export var lever_base_mesh : MeshInstance3D
+@export var lever_base2_mesh : MeshInstance3D
 @export var lever_mesh : MeshInstance3D
+@export var lever_ball_mesh : MeshInstance3D
 
 @export var SeatMesh1 : MeshInstance3D
 @export var SeatMesh2 : MeshInstance3D
@@ -107,10 +110,11 @@ func _on_button_pressed() -> void:
 		print("button pressed")
 		can_press_button = false
 		%ButtonSound.play()
-		button_mesh.scale = Vector3(1,.1,1)
+		var prev_button_pos = button_mesh.position
+		button_mesh.position = prev_button_pos-Vector3(0,0.25,0)
 		move_up_queue(1.0)
 		await get_tree().create_timer(1.0).timeout
-		button_mesh.scale = Vector3(1,.14,1)
+		button_mesh.position = prev_button_pos
 		#swap_cameras(false, _player)
 		
 		can_press_button = true
@@ -171,26 +175,43 @@ func move_to_position(destination: Vector3, target_node : Node3D, time : float) 
 
 func _on_button_mouse_entered() -> void:
 	var overlay_mat = button_mesh.material_overlay as ShaderMaterial
+	var overlay_base_mat = button_base_mesh.material_overlay as ShaderMaterial
 	if overlay_mat:
 		overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+		overlay_base_mat.set_shader_parameter("outline_color", Color.WHITE)
 
 
 func _on_button_mouse_exited() -> void:
 	var overlay_mat = button_mesh.material_overlay as ShaderMaterial
+	var overlay_base_mat = button_base_mesh.material_overlay as ShaderMaterial
 	if overlay_mat:
 		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+		overlay_base_mat.set_shader_parameter("outline_color", Color.BLACK)
 
+func _set_level_outline_color(color : Color) -> void:
+	var overlay_mat = lever_base_mesh.material_overlay as ShaderMaterial
+	var overlay_mat2 = lever_base2_mesh.material_overlay as ShaderMaterial
+	var lever_mat = lever_mesh.material_overlay as ShaderMaterial
+	var lever_ball_mat = lever_ball_mesh.material_overlay as ShaderMaterial
+	
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", color)
+	
+	if overlay_mat2:
+		overlay_mat2.set_shader_parameter("outline_color", color)
+	
+	if lever_mat:
+		lever_mat.set_shader_parameter("outline_color", color)
+	
+	if lever_ball_mat:
+		lever_ball_mat.set_shader_parameter("outline_color", color)	
 
 func _on_lever_mouse_entered() -> void:
-	var overlay_mat = lever_base_mesh.material_overlay as ShaderMaterial
-	if overlay_mat:
-		overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+	_set_level_outline_color(Color.WHITE)
 
 
 func _on_lever_mouse_exited() -> void:
-	var overlay_mat = lever_base_mesh.material_overlay as ShaderMaterial
-	if overlay_mat:
-		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+	_set_level_outline_color(Color.BLACK)
 
 
 func _on_lever_pressed() -> void:
