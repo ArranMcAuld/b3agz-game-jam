@@ -1040,6 +1040,36 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_favnl")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vh303"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_uurg6"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4r1vh"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onhjb"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_favnl"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
 [node name="Seat" type="Node3D" unique_id=1538039176 node_paths=PackedStringArray("camera", "seat_mesh", "button_mesh", "button_base_mesh", "canvas", "lever_base_mesh", "lever_base2_mesh", "lever_mesh", "lever_ball_mesh", "left_points", "right_points", "heaven_enter_point", "hell_enter_point") groups=["seat"]]
 script = ExtResource("1_epv31")
 camera = NodePath("Camera3D")
@@ -1142,6 +1172,18 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -
 material_override = ExtResource("4_3hg7l")
 material_overlay = SubResource("ShaderMaterial_dd7ch")
 mesh = SubResource("ArrayMesh_v4i0n")
+
+[node name="Label 2" type="Label3D" parent="Table" unique_id=1798485085]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 1.2337025, 0.8408835, -1.6813319)
+modulate = Color(0.92508626, 0.8665649, 0.57076246, 1)
+outline_modulate = Color(0.5568484, 0.50791067, 0.16256523, 1)
+text = "Swap"
+
+[node name="Label 1" type="Label3D" parent="Table" unique_id=1854741544]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, -1.1679821, 0.8408835, -1.6743004)
+modulate = Color(0.92508626, 0.8665649, 0.57076246, 1)
+outline_modulate = Color(0.5568484, 0.50791067, 0.16256523, 1)
+text = "Send through"
 
 [node name="Inv wall" type="StaticBody3D" parent="." unique_id=2089893487]
 
@@ -1569,6 +1611,22 @@ metadata/extras = {
 "yp_decal": {}
 }
 
+[node name="Hell sign" type="Label3D" parent="Fence/Gates" unique_id=321621891]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.251823, 11.431302, 5.341648)
+modulate = Color(0.59447443, 0.10374401, 9.62615e-08, 1)
+outline_modulate = Color(0.4872076, 0.056206755, 4.813075e-08, 1)
+text = "HELL"
+font_size = 478
+outline_size = 43
+
+[node name="Heaven sign" type="Label3D" parent="Fence/Gates" unique_id=716368041]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.261422, 11.431302, 5.341648)
+modulate = Color(0.6968208, 0.9999997, 0.9954526, 1)
+outline_modulate = Color(4.235506e-06, 0.9715546, 0.9727778, 1)
+text = "Heaven"
+font_size = 322
+outline_size = 43
+
 [node name="Fence 2" type="MeshInstance3D" parent="Fence" unique_id=478111140]
 transform = Transform3D(0.19582482, 0, 0, 0, 0.181, 0, 0, 0, 0.181, 4.009987, 0.2119526, -4.3675137)
 material_override = ExtResource("11_g0nsq")
@@ -1581,12 +1639,14 @@ metadata/extras = {
 [node name="Fence 3" type="CSGBox3D" parent="Fence" unique_id=489643986]
 transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 7.6747327, 1.3017044, -0.43422857)
 material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_vh303")
 use_collision = true
 size = Vector3(5.949951, 4.0828934, 0.365)
 
 [node name="Fence 4" type="CSGBox3D" parent="Fence" unique_id=608689695]
 transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -7.504389, 1.3017044, -0.33997077)
 material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_uurg6")
 use_collision = true
 size = Vector3(6.244507, 4.0828934, 0.365)
 
@@ -1599,18 +1659,21 @@ size = Vector3(5.0493164, 4.0828934, 0.365)
 [node name="Fence 7" type="CSGBox3D" parent="Fence" unique_id=1606223533]
 transform = Transform3D(0.4096, 0, 0, 0, 0.4096, 0, 0, 0, 0.4096, -850.1774, 1.3005314, 1.5042415)
 material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_4r1vh")
 use_collision = true
 size = Vector3(4114.3887, 6.3053913, 0.365)
 
 [node name="Fence 6" type="CSGBox3D" parent="Fence" unique_id=708917799]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -5.7019506, 1.3017044, -2.7816849)
 material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_onhjb")
 use_collision = true
 size = Vector3(5.0493164, 4.0828934, 0.365)
 
 [node name="Fence 8" type="CSGBox3D" parent="Fence" unique_id=1467792235]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 913.51044, 1.3017044, 1.5470018)
 material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_favnl")
 use_collision = true
 size = Vector3(2829.7302, 4.0828934, 0.365)
 
