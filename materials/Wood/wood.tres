@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dnpox1yaecy8h"]
+
+[ext_resource type="Texture2D" uid="uid://bypq1ckiwd8go" path="res://art_assets/2d/Wood/wood_texture.png" id="1_tcj1o"]
+[ext_resource type="Texture2D" uid="uid://bublct0npmgw3" path="res://art_assets/2d/Wood/wood_texture_displacement.png" id="2_0xlim"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_373vu"]
+load_path = "res://.godot/imported/7851-normal.jpg-e5d2588a1b50d6407b0f7abc39a11618.s3tc.ctex"
+
+[resource]
+albedo_color = Color(0.646029, 0.646029, 0.646029, 1)
+albedo_texture = ExtResource("1_tcj1o")
+normal_enabled = true
+normal_texture = SubResource("CompressedTexture2D_373vu")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_0xlim")
+uv1_scale = Vector3(4.075, 4.075, 4.075)

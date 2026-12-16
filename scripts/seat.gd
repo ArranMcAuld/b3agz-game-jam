@@ -12,9 +12,6 @@ extends Node3D
 @export var lever_mesh : MeshInstance3D
 @export var lever_ball_mesh : MeshInstance3D
 
-@export var SeatMesh1 : MeshInstance3D
-@export var SeatMesh2 : MeshInstance3D
-
 var people_right : Array[Node3D]
 var people_left : Array[Node3D]
 var lever_back : bool = true
@@ -76,6 +73,11 @@ func _process(delta: float) -> void:
 		swap_cameras(false, _player)
 
 func swap_cameras(into_seat : bool, player : CharacterBody3D):
+	
+	var overlay_mat = seat_mesh.material_overlay as ShaderMaterial
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+	
 	if into_seat:
 		player.process_mode = Node.PROCESS_MODE_DISABLED
 		player.visible = false

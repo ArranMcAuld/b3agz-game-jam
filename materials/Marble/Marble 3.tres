@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://cp5cjphkydp6y"]
+
+[ext_resource type="Texture2D" uid="uid://b1su4ja86c666" path="res://art_assets/2d/Marble/Marble.jpg" id="1_rta4f"]
+[ext_resource type="Texture2D" uid="uid://1qp2u5wbee3" path="res://art_assets/2d/Marble/Marble_displacement.png" id="2_7dqjy"]
+[ext_resource type="Texture2D" uid="uid://54ar7j1nck5w" path="res://art_assets/2d/Marble/Marble_normal.png" id="3_q032c"]
+
+[resource]
+albedo_color = Color(0.84887815, 0.77970624, 0.70952725, 1)
+albedo_texture = ExtResource("1_rta4f")
+normal_enabled = true
+normal_texture = ExtResource("3_q032c")
+heightmap_enabled = true
+heightmap_texture = ExtResource("2_7dqjy")

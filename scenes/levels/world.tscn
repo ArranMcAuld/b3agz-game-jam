@@ -56,7 +56,7 @@ use_collision = true
 size = Vector3(2.280487, 0.4633789, 2.564972)
 
 [node name="CharacterBody3D" parent="." unique_id=714005319 instance=ExtResource("3_lfyvx")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0521727, 1.2662234, -0.9540043)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.842141, 1.2662234, -0.6271715)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1805448631]
 transform = Transform3D(0.7944014, 0.13173553, -0.5929352, 0.35420075, 0.6925544, 0.62841886, 0.4934249, -0.70923483, 0.5035054, 0, 2.8782156, 0)
@@ -67,18 +67,3 @@ shadow_opacity = 0.86
 
 [node name="Seat" parent="." unique_id=1538039176 instance=ExtResource("4_w2p53")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3494612, 0, -0.6270076)
-
-[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=529155425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -925.22546, 382.35126, -3.6704142)
-use_collision = true
-size = Vector3(1841.0721, 765.7025, 0.36523438)
-
-[node name="CSGBox3D8" type="CSGBox3D" parent="." unique_id=1030815071]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 923.7685, 383.56668, -3.6704142)
-use_collision = true
-size = Vector3(1839.8018, 768.1334, 0.36523438)
-
-[node name="CSGBox3D9" type="CSGBox3D" parent="." unique_id=775320452]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4709091, 386.27274, -3.6745646)
-use_collision = true
-size = Vector3(12.148926, 762.7213, 0.3569336)

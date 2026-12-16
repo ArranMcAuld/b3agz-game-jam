@@ -95,11 +95,9 @@ func _physics_process(delta: float) -> void:
 			if collider and collider.is_in_group("seat"):
 				seat = collider.get_parent()
 				found_seat = true
-				var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
+				
+				var overlay_mat = seat.seat_mesh.material_overlay as ShaderMaterial
 				if overlay_mat:
-					overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
-				var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
-				if overlay_mat2:
 					overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
 					
 				
@@ -109,11 +107,8 @@ func _physics_process(delta: float) -> void:
 				Paused = true
 			else:
 				if found_seat:
-					var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
+					var overlay_mat = seat.seat_mesh.material_overlay as ShaderMaterial
 					if overlay_mat:
-						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
-					var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
-					if overlay_mat2:
 						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 				
 					
