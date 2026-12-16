@@ -9,7 +9,7 @@ var jumps : int = 2
 
 var found_seat : bool = false
 
-var seat : Node3D
+var seat : Node3D = null
 
 const SPEED = 6.0
 const MAX_SPEED = 6.0
@@ -20,11 +20,14 @@ const DOUBLE_JUMP_SPEED_BOOST : float = 1.0
 
 const MAX_JUMPS : int = 2
 
-
+var Paused : bool = false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	
+	seat = null
+	Paused = false
+
 func _unhandled_input(event: InputEvent) -> void:
 	# Handle mouse look
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -53,7 +56,6 @@ func _physics_process(delta: float) -> void:
 
 	
 	if Input.is_action_just_pressed("ui_accept") and jumps > 0:
-		
 		if is_on_floor():
 			velocity.y += JUMP_VELOCITY
 		else:
@@ -83,33 +85,38 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	if raycast.is_colliding():
-		var collider := raycast.get_collider()
-		if collider and collider.is_in_group("seat"):
-			seat = collider.get_parent()
-			found_seat = true
-			var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
-			if overlay_mat:
-				overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
-			var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
-			if overlay_mat2:
-				overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+	if Input.is_action_just_pressed("e"):
+		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			return
+		
+		if raycast.is_colliding():
+			var collider := raycast.get_collider()
+			if collider and collider.is_in_group("seat"):
+				seat = collider.get_parent()
+				found_seat = true
+				var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
+				if overlay_mat:
+					overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+				var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
+				if overlay_mat2:
+					overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+					
 				
-			
-			if Input.is_action_just_pressed("e"):
 				var seat2 = collider.get_parent()
 				print(seat2.name)
 				seat2.swap_cameras(true, self)
-		else:
-			if found_seat:
-				var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
-				if overlay_mat:
-					overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
-				var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
-				if overlay_mat2:
-					overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
-			
+				Paused = true
+			else:
+				if found_seat:
+					var overlay_mat = seat.SeatMesh1.material_overlay as ShaderMaterial
+					if overlay_mat:
+						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+					var overlay_mat2 = seat.SeatMesh2.material_overlay as ShaderMaterial
+					if overlay_mat2:
+						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 				
-		if collider and collider.is_in_group("card"):
-			pass
-			
+					
+			if collider and collider.is_in_group("card"):
+				pass
+				
