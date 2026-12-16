@@ -86,7 +86,7 @@ func _ready() -> void:
 	statements.resize(number_of_statements)
 	statements.fill("")
 	
-	print(str(persons_name))
+	
 	
 	put_on_left(true)
 	
@@ -98,7 +98,7 @@ func _ready() -> void:
 			var disaster = disasters.pick_random() 
 			var adjective = bad_adjectives.pick_random()
 			statements[i] = str(persons_name + " " + type + " their " + person_they_helped + " from a " + adjective + " " + disaster + ".")
-			print(statements[i])
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_people[people.find(person_they_helped)] * rated_disaster[disasters.find(disaster)] * rated_bad_adjectives[bad_adjectives.find(adjective)]
 			
 		if type == "helped":
@@ -106,33 +106,34 @@ func _ready() -> void:
 			var disaster = disasters.pick_random() 
 			var adjective = bad_adjectives.pick_random()
 			statements[i] = str(persons_name + " " + type + " their " + person_they_helped + " from a " + adjective + " " + disaster + ".")
-			print(statements[i])
+			
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_groups[groups.find(person_they_helped)] * rated_disaster[disasters.find(disaster)] * rated_bad_adjectives[bad_adjectives.find(adjective)]
 		if type == "was charged for":
 			var crime = crimes.pick_random()
 			var target = person_general.pick_random()
 			statements[i] = str(persons_name + " " + type + " " + crime + target  + ".")
-			print(statements[i])
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_crimes[crimes.find(crime)] * rated_person_general[person_general.find(target)]
 		if type == "rescued":
 			var person_they_helped = person_general.pick_random()
 			var disaster = disasters.pick_random() 
 			var adjective = bad_adjectives.pick_random()
 			statements[i] = str(persons_name + " " + type + " " + person_they_helped + " from a " + adjective + " " + disaster + ".")
-			print(statements[i])
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_person_general[person_general.find(person_they_helped)] * rated_disaster[disasters.find(disaster)] * rated_bad_adjectives[bad_adjectives.find(adjective)]
 		if type == "scammed":
 			var person_they_helped = person_general.pick_random()
 			var thing = things_to_steal.pick_random() 
 			var adjective = bad_adjectives.pick_random()
 			statements[i] = str(persons_name + " " + type + " " + person_they_helped + " and stole their " + thing + ".")
-			print(statements[i])
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_person_general[person_general.find(person_they_helped)] * rated_things_to_steal[things_to_steal.find(thing)]
 		if type == "frequency":
 			var freq = frequencies.pick_random()
 			var act = things_frequently_done.pick_random()
 			statements[i] = str(persons_name + " " + freq + " " + act + ".")
-			print(statements[i])
+			
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_frequencies[frequencies.find(freq)] * rated_things_frequently_done[things_frequently_done.find(act)]
 			
 			

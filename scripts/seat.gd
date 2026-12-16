@@ -18,6 +18,9 @@ var lever_back : bool = true
 var can_use_lever : bool = true
 var can_press_button : bool = true
 
+var correct_people : int # the number of people that had a higher score but were still sent to hell/lower score and sent to heaven, number of times the right decision was made
+var incorrect_people : int
+
 var two_people_to_be_destroyed : Array[Node3D]
 
 @export var left_points : Array[Node3D]
@@ -93,6 +96,14 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 
 func _on_button_pressed() -> void:
 	if can_press_button:
+		#left is heaven right is hell
+		if people_left[0].score > people_right[0].score:
+			incorrect_people += 1
+		else:
+			correct_people += 1
+		print("correct people:")
+		print(correct_people)
+			
 		print("button pressed")
 		can_press_button = false
 		%ButtonSound.play()
