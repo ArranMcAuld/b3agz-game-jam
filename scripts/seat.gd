@@ -6,12 +6,24 @@ extends Node3D
 @export var button_mesh : MeshInstance3D
 @export var canvas : CanvasLayer
 @export var person_scene : PackedScene
+@export var lever_base_mesh : MeshInstance3D
+@export var lever_mesh : MeshInstance3D
+
+@export var SeatMesh1 : MeshInstance3D
+@export var SeatMesh2 : MeshInstance3D
 
 var people_right : Array[Node3D]
 var people_left : Array[Node3D]
+var lever_back : bool = true
+var can_use_lever : bool = true
+var can_press_button : bool = true
+
+var two_people_to_be_destroyed : Array[Node3D]
 
 @export var left_points : Array[Node3D]
 @export var right_points : Array[Node3D]  # the point at index 0 is inside the heaven or hell gate
+@export var heaven_enter_point : Node3D
+@export var hell_enter_point : Node3D
 
 var _player : CharacterBody3D
 
@@ -20,7 +32,7 @@ func _ready() -> void:
 	camera.current = false
 	people_left.resize(9)
 	people_right.resize(9)
-	
+	two_people_to_be_destroyed.resize(2)
 	for i in range(people_left.size()):
 		if i == 0:
 			#left
@@ -80,16 +92,122 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 
 
 func _on_button_pressed() -> void:
-	print("button pressed")
-	button_mesh.scale = Vector3(.8,.8,.8)
-	await get_tree().create_timer(0.3).timeout
-	button_mesh.scale = Vector3(1,1,1)
-	swap_cameras(false, _player)
+	if can_press_button:
+		print("button pressed")
+		can_press_button = false
+		%ButtonSound.play()
+		button_mesh.scale = Vector3(1,.1,1)
+		move_up_queue(1.0)
+		await get_tree().create_timer(1.0).timeout
+		button_mesh.scale = Vector3(1,.14,1)
+		#swap_cameras(false, _player)
+		
+		can_press_button = true
 	
 	
+func move_up_queue(time : float):
+	can_use_lever = false
+	for i in range(people_left.size()):
+		if i == 0:
+			move_to_position(heaven_enter_point.global_position,people_left[i],time)
+			move_to_position(hell_enter_point.global_position,people_right[i],time)
+			people_right[i].show_label(false)
+			people_left[i].show_label(false)
+			
+			two_people_to_be_destroyed[0] = people_left[0]
+			two_people_to_be_destroyed[1] = people_right[0]
+			destroy_front_of_queue(time)
+		else:
+			move_to_position(left_points[i-1].global_position,people_left[i],time)
+			move_to_position(right_points[i-1].global_position,people_right[i],time)
+			
+		if i == 1:
+			people_left[i].reparent(left_points[0])
+			people_right[i].reparent(right_points[0])
+			people_left[i].show_label(true)
+			people_right[i].show_label(true)
+			
+	for i in range(people_left.size() - 1):
+		people_left[i] = people_left[i + 1]
+		people_right[i] = people_right[i + 1]
+	if not people_left.is_empty():
+		people_left[-1] = person_scene.instantiate()
+		left_points[-1].add_child(people_left[-1])
+		people_left[-1].global_position = left_points[-1].global_position
+		people_left[-1].put_on_left(true)
+		people_left[-1].show_label(false)
+		
+		people_right[-1] = person_scene.instantiate()
+		right_points[-1].add_child(people_right[-1])
+		people_right[-1].global_position = right_points[-1].global_position
+		people_right[-1].put_on_left(false)
+		people_right[-1].show_label(false)
+	
+	await get_tree().create_timer(1.1).timeout
+	can_use_lever = true
+		
+func destroy_front_of_queue(time : float):
+	await get_tree().create_timer(time).timeout
+	two_people_to_be_destroyed[0].queue_free()
+	two_people_to_be_destroyed[1].queue_free()
+		
 func move_to_position(destination: Vector3, target_node : Node3D, time : float) -> void:
-	# Create a new Tween
 	var tween = create_tween()
+	tween.tween_property(target_node, "global_position", destination, time)
+
 	
-	# Animate the "position" property to the destination over 1.0 second
-	tween.tween_property(target_node, "position", destination, time)
+
+
+func _on_button_mouse_entered() -> void:
+	var overlay_mat = button_mesh.material_overlay as ShaderMaterial
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+
+
+func _on_button_mouse_exited() -> void:
+	var overlay_mat = button_mesh.material_overlay as ShaderMaterial
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+
+
+func _on_lever_mouse_entered() -> void:
+	var overlay_mat = lever_base_mesh.material_overlay as ShaderMaterial
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+
+
+func _on_lever_mouse_exited() -> void:
+	var overlay_mat = lever_base_mesh.material_overlay as ShaderMaterial
+	if overlay_mat:
+		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+
+
+func _on_lever_pressed() -> void:
+	if can_use_lever:
+		%LeverSound.play()
+		can_use_lever = false
+		
+		var temp = people_left[0]
+		people_left[0] = people_right[0]
+		people_right[0] = temp
+		
+		var temp_point = left_points[0]
+		left_points[0] = right_points[0]
+		right_points[0] = temp_point
+		
+		if lever_back:
+			var tween = create_tween()
+			tween.tween_property(lever_mesh, "rotation_degrees", Vector3(-60, 0, -90), 1.0)
+			lever_back = false
+			
+			var tween2 = create_tween()
+			tween2.tween_property(%Spinner, "rotation_degrees", Vector3(0, 180, 0), 1.0)
+		else:  
+			var tween = create_tween()
+			tween.tween_property(lever_mesh, "rotation_degrees", Vector3(45, 0, -90), 1.0)
+			lever_back = true
+			
+			var tween2 = create_tween()
+			tween2.tween_property(%Spinner, "rotation_degrees", Vector3(0, 0, 0), 1.0)
+		await get_tree().create_timer(1.1).timeout
+		can_use_lever = true
