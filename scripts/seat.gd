@@ -109,6 +109,7 @@ func _on_button_pressed() -> void:
 			
 		print("button pressed")
 		can_press_button = false
+		can_use_lever = false
 		%ButtonSound.play()
 		var prev_button_pos = button_mesh.position
 		button_mesh.position = prev_button_pos-Vector3(0,0.25,0)
@@ -118,6 +119,7 @@ func _on_button_pressed() -> void:
 		#swap_cameras(false, _player)
 		
 		can_press_button = true
+		can_use_lever = true
 	
 	
 func move_up_queue(time : float):
@@ -218,6 +220,7 @@ func _on_lever_pressed() -> void:
 	if can_use_lever:
 		%LeverSound.play()
 		can_use_lever = false
+		can_press_button = false
 		
 		var temp = people_left[0]
 		people_left[0] = people_right[0]
@@ -243,3 +246,4 @@ func _on_lever_pressed() -> void:
 			tween2.tween_property(%Spinner, "rotation_degrees", Vector3(0, 0, 0), 1.0)
 		await get_tree().create_timer(1.1).timeout
 		can_use_lever = true
+		can_press_button = true
