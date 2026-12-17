@@ -2,14 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bypq1ckiwd8go" path="res://art_assets/2d/Wood/wood_texture.png" id="1_tcj1o"]
 [ext_resource type="Texture2D" uid="uid://bublct0npmgw3" path="res://art_assets/2d/Wood/wood_texture_displacement.png" id="2_0xlim"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_373vu"]
+[ext_resource type="Texture2D" uid="uid://c30vdcptsa1i3" path="res://art_assets/2d/Wood/wood_texture_normal.png" id="3_0xlim"]
 
 [resource]
 albedo_color = Color(0.646029, 0.646029, 0.646029, 1)
 albedo_texture = ExtResource("1_tcj1o")
 normal_enabled = true
-normal_texture = SubResource("CompressedTexture2D_373vu")
+normal_texture = ExtResource("3_0xlim")
 heightmap_enabled = true
 heightmap_texture = ExtResource("2_0xlim")
 uv1_scale = Vector3(4.075, 4.075, 4.075)
