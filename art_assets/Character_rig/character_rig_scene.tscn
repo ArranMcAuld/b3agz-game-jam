@@ -3,18 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://c1slya54vakb6" path="res://art_assets/Character_rig/Character rig.glb" id="1_wc6du"]
 [ext_resource type="Shader" uid="uid://bljjrkirq8sd7" path="res://art_assets/Character_rig/Mouth_lipsync_shader.gdshader" id="2_b3bnd"]
 [ext_resource type="Script" uid="uid://dcpurhmft3fy7" path="res://art_assets/Character_rig/Character_rig_controler.gd" id="2_kgruy"]
+[ext_resource type="Texture2D" uid="uid://bubt7ghw2nbkw" path="res://art_assets/Character_rig/Character rig_Character atlas preset.png" id="4_amblj"]
 [ext_resource type="Texture2D" uid="uid://c8dywo2virch7" path="res://art_assets/Character_rig/Character_atlases/Character atlas preset.png" id="4_kgruy"]
 [ext_resource type="Shader" uid="uid://il3a874dg5x1" path="res://art_assets/Character_rig/Character_rig_shader.gdshader" id="4_wnins"]
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_wnins"]
-render_priority = 0
-shader = ExtResource("4_wnins")
-shader_parameter/Texture = ExtResource("4_kgruy")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_n4cj6"]
 render_priority = 0
 shader = ExtResource("4_wnins")
-shader_parameter/Texture = ExtResource("4_kgruy")
+shader_parameter/Texture = ExtResource("4_amblj")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_be6vc"]
 render_priority = 0
@@ -34,17 +30,7 @@ shader_parameter/Texture = ExtResource("4_kgruy")
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_s1o51"]
 render_priority = 0
 shader = ExtResource("4_wnins")
-shader_parameter/Texture = ExtResource("4_kgruy")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_s1o25"]
-render_priority = 0
-shader = ExtResource("4_wnins")
-shader_parameter/Texture = ExtResource("4_kgruy")
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_amblj"]
-render_priority = 0
-shader = ExtResource("4_wnins")
-shader_parameter/Texture = ExtResource("4_kgruy")
+shader_parameter/Texture = ExtResource("4_amblj")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b3bnd"]
 render_priority = 0
@@ -53,35 +39,84 @@ shader_parameter/Texture = ExtResource("4_kgruy")
 shader_parameter/mouth_type = 1.0
 shader_parameter/mouth_frame = 4.0
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_amblj"]
+render_priority = 0
+shader = ExtResource("4_wnins")
+shader_parameter/Texture = ExtResource("4_amblj")
+
 [node name="Character rig" unique_id=1466094284 instance=ExtResource("1_wc6du")]
 script = ExtResource("2_kgruy")
 
-[node name="Body back" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="0" unique_id=1027220637]
-material_override = SubResource("ShaderMaterial_wnins")
+[node name="Skeleton3D" parent="Armature" parent_id_path=PackedInt32Array(1798229824) index="0" unique_id=847212760]
+bones/5/rotation = Quaternion(-3.5527103e-15, -1.0658141e-14, -8.470331e-22, 1)
+bones/6/position = Vector3(6.823807e-08, 0.7543403, -0.28621122)
+bones/7/position = Vector3(5.2394917e-08, 1.1246715, -0.21976021)
+bones/8/position = Vector3(-6.779782e-08, 0.75434005, 0.28436467)
+bones/9/position = Vector3(-5.2684204e-08, 1.1246715, 0.22097357)
+bones/10/position = Vector3(6.8238066e-08, 1.3443089, -0.2862112)
+bones/11/position = Vector3(-6.779783e-08, 1.3443089, 0.2843647)
+bones/12/rotation = Quaternion(-0.70432216, -0.06269065, 0.7043225, 0.06269065)
+bones/13/rotation = Quaternion(2.3842823e-08, -5.413785e-10, 0.05418626, 0.9985309)
+bones/14/rotation = Quaternion(-0.018926121, 0.70685357, 0.018926127, 0.70685333)
+bones/15/rotation = Quaternion(0.0049051186, -0.70708984, -0.0049051167, 0.70708966)
+bones/16/rotation = Quaternion(1.5408679e-08, -5.9405416e-08, 0.045107756, 0.99898213)
+bones/17/rotation = Quaternion(8.120876e-09, -2.289719e-09, 0.020150159, 0.999797)
+bones/18/rotation = Quaternion(0.010508657, -0.70702875, -0.010508654, 0.7070287)
+bones/19/rotation = Quaternion(1.1633632e-08, -5.9678634e-08, 0.03403183, 0.99942076)
+bones/20/rotation = Quaternion(1.0628129e-08, -3.0491059e-09, 0.026289484, 0.99965435)
+bones/21/rotation = Quaternion(0.010393619, -0.70703053, -0.010393624, 0.7070303)
+bones/22/rotation = Quaternion(5.900558e-09, 6.613301e-13, 0.014701922, 0.99989194)
+bones/23/rotation = Quaternion(8.517564e-09, -2.4316462e-09, 0.021112487, 0.99977714)
+bones/24/rotation = Quaternion(0.025402004, -0.70665056, -0.025402015, 0.7066502)
+bones/25/rotation = Quaternion(1.1792363e-13, -1.0486815e-14, 1.5397745e-08, 1)
+bones/26/rotation = Quaternion(2.976273e-09, -8.2602636e-10, 0.007406744, 0.9999726)
+bones/27/rotation = Quaternion(-0.01102922, -0.7070211, 0.011029195, 0.7070204)
+bones/28/rotation = Quaternion(2.8818805e-08, -2.1630242e-08, 0.028333535, 0.99959856)
+bones/29/rotation = Quaternion(0.7050047, 0.05448115, 0.70500493, 0.05448109)
+bones/30/rotation = Quaternion(-0.038506273, 0.7060575, 0.03850622, 0.7060576)
+bones/31/rotation = Quaternion(-1.1844877e-07, 0.9993013, -0.037375093, 3.6489166e-06)
+bones/32/rotation = Quaternion(-0.017198564, 0.70690036, -0.017198453, 0.70689493)
+bones/34/rotation = Quaternion(-0.014248326, -0.70696324, 0.014248314, 0.7069632)
+bones/35/rotation = Quaternion(-0.0120059205, 0.7070078, -0.012005851, 0.7070019)
+bones/36/rotation = Quaternion(-0.024064159, 0.7066968, 0.024064112, 0.7066976)
+bones/37/rotation = Quaternion(-0.01858947, -0.7068624, 0.018589457, 0.7068624)
+bones/38/rotation = Quaternion(0.0044497494, 0.70709544, 0.004449726, 0.7070902)
+bones/39/rotation = Quaternion(-0.010395825, 0.70703036, 0.010395815, 0.7070304)
+bones/40/rotation = Quaternion(-0.014928792, -0.7069492, 0.014928778, 0.7069492)
+bones/41/rotation = Quaternion(-0.005095661, 0.9999506, 0.0070338403, -0.004835898)
+bones/42/rotation = Quaternion(6.356685e-09, 1.6264224e-08, -3.0545932e-10, 1)
+bones/43/rotation = Quaternion(-0.0052373647, -0.70708746, 0.005237361, 0.7070874)
+bones/44/rotation = Quaternion(0.0400342, 0.70597535, 0.040033985, 0.7059698)
+bones/45/rotation = Quaternion(-3.393784e-08, 4.571709e-07, 0.02833351, 0.99959856)
+bones/46/position = Vector3(-0.1558094, 0.84871703, -0.42989963)
+bones/46/rotation = Quaternion(0.94813067, -3.7894335e-08, 1.1302599e-07, -0.3178808)
+bones/47/position = Vector3(-0.15590264, 0.84198207, 0.34659126)
+bones/47/rotation = Quaternion(0.9533117, -7.199954e-08, -2.2728709e-07, 0.30198807)
+bones/49/rotation = Quaternion(-0.6553711, -9.003963e-08, 7.812633e-08, 0.7553071)
+bones/50/rotation = Quaternion(-0.064582504, 7.060733e-15, 1.5397667e-08, 0.99791235)
+bones/51/position = Vector3(-2.7084726e-17, 3.7783356, 3.6024517e-12)
+bones/51/rotation = Quaternion(-0.0030787517, 1.1920876e-07, 3.670159e-10, 0.99999535)
+bones/53/rotation = Quaternion(0.655371, 9.003962e-08, 7.8126305e-08, 0.75530714)
+bones/54/rotation = Quaternion(0.06458255, -1.1618007e-14, 1.5397672e-08, 0.99791235)
+bones/55/position = Vector3(-9.274723e-15, 3.7783368, -7.979234e-08)
 
-[node name="Body front" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="1" unique_id=2111691739]
+[node name="Body" parent="Armature/Skeleton3D" index="0" unique_id=250650646]
 material_override = SubResource("ShaderMaterial_n4cj6")
 
-[node name="eye lid1" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="2" unique_id=2069074725]
+[node name="eye lid1" parent="Armature/Skeleton3D" index="1" unique_id=589198835]
 material_override = SubResource("ShaderMaterial_be6vc")
 
-[node name="eye lid2" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="3" unique_id=1852309370]
+[node name="eye lid2" parent="Armature/Skeleton3D" index="2" unique_id=12468605]
 material_override = SubResource("ShaderMaterial_vm4je")
 
-[node name="Eyes" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="4" unique_id=1147059439]
+[node name="Eyes" parent="Armature/Skeleton3D" index="3" unique_id=1449557389]
 material_override = SubResource("ShaderMaterial_rosma")
 
-[node name="hair back 1" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="5" unique_id=1419350460]
+[node name="hair" parent="Armature/Skeleton3D" index="4" unique_id=846923462]
 material_override = SubResource("ShaderMaterial_s1o51")
 
-[node name="hair back_2" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="6" unique_id=988592702]
-material_override = SubResource("ShaderMaterial_s1o25")
-
-[node name="hair front" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="7" unique_id=965380207]
-material_override = SubResource("ShaderMaterial_amblj")
-
-[node name="Mouth" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(386672032) index="8" unique_id=1426408600]
+[node name="Mouth" parent="Armature/Skeleton3D" index="5" unique_id=1538807117]
 material_override = SubResource("ShaderMaterial_b3bnd")
 
-[node name="Wing back" parent="." index="2" unique_id=384786753]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.473, 0)
+[node name="Wing" parent="Armature/Skeleton3D" index="6" unique_id=687080134]
+material_override = SubResource("ShaderMaterial_amblj")

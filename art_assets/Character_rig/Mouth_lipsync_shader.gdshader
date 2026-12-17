@@ -1,5 +1,9 @@
 shader_type spatial;
 
+render_mode depth_prepass_alpha;
+render_mode cull_back;
+render_mode unshaded;
+
 uniform sampler2D Texture;
 
 uniform float mouth_type = 1.0;

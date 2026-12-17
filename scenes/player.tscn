@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://vplkffb78c2n" path="res://scenes/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dbc780spcuwr0" path="res://art_assets/crosshair.png" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="3_qhqgy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -26,16 +27,18 @@ scale_curve = SubResource("CurveTexture_g2els")
 radius = 0.1
 height = 0.2
 
-[node name="CharacterBody3D" type="CharacterBody3D" unique_id=714005319 node_paths=PackedStringArray("camera", "double_jump_particles", "raycast")]
+[node name="CharacterBody3D" type="CharacterBody3D" unique_id=714005319 node_paths=PackedStringArray("camera", "double_jump_particles", "raycast", "Player_rig")]
 script = ExtResource("1_3vyb7")
 camera = NodePath("CamHolder")
 double_jump_particles = NodePath("DoubleJumpParticles")
 raycast = NodePath("CamHolder/Camera3D/RayCast3D")
+Player_rig = NodePath("Character rig")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1918447532]
 shape = SubResource("CapsuleShape3D_u8vuu")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1325226052]
+visible = false
 mesh = SubResource("CapsuleMesh_3vyb7")
 
 [node name="CamHolder" type="Node3D" parent="." unique_id=2130533373]
@@ -75,3 +78,6 @@ one_shot = true
 explosiveness = 1.0
 process_material = SubResource("ParticleProcessMaterial_3vyb7")
 draw_pass_1 = SubResource("SphereMesh_g2els")
+
+[node name="Character rig" parent="." unique_id=1466094284 instance=ExtResource("3_qhqgy")]
+transform = Transform3D(-5.4639235e-09, 0, 0.125, 0, 0.125, 0, -0.125, 0, -5.4639235e-09, 0, -0.96450156, 0)

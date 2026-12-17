@@ -98,14 +98,17 @@ func Emotion_to_mouth_type_index(Emotion :int) -> float:
 			return 2
 	return 1
 
+static func Set_talking_speed(speed :int) -> void:
+	Current_character_reset = speed
+	Current_character_timer = speed
+
 static func Set_emotion(emotion :int) -> void:
 	Current_emotion = emotion
 	
 	#TODO Make Eyebrows move into correct positions
 
 static func Start_talking(text: String,emotion :int, speed :int) -> void:
-	Current_character_reset = speed
-	Current_character_timer = speed
+	Set_talking_speed(speed)
 	
 	Internal_text = " "+text
 	
@@ -125,7 +128,7 @@ func _ready() -> void:
 	Curr_second = Time.get_ticks_msec()
 	prev_second = Curr_second
 	
-	Load_character_atlas("res://art_assets/Character_rig/Character_atlases/Character atlas preset.png")
+	#Load_character_atlas("res://art_assets/Character_rig/Character_atlases/Character atlas preset.png")
 
 static func Load_character_atlas(Atlass_File_name: String) -> void:
 	if Character_atlass != null:
@@ -135,8 +138,9 @@ static func Load_character_atlas(Atlass_File_name: String) -> void:
 	
 	for Node: Node3D in skeleton.get_children():
 		if Node.get_class() == "MeshInstance3D":
-			var material = Node.get_active_material(1)
-			material.set_shader_parameter("Texture", Character_atlass)
+			var material = Node.material_override
+			if material != null:
+				material.set_shader_parameter("Texture", Character_atlass)
 
 func _process(delta: float) -> void:
 	

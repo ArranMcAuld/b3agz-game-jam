@@ -216,7 +216,7 @@ size = Vector3(351.04437, 11.234802, 1)
 size = Vector3(1, 11.104095, 4.791321)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_o00uj"]
-size = Vector3(8.669922, 4.4768066, 0.30664063)
+size = Vector3(8.669922, 10.777649, 0.30664063)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_57oxu"]
 render_priority = 0
@@ -1215,6 +1215,7 @@ shape = SubResource("BoxShape3D_g0nsq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.768191, -3.2989368)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="GlassWall" unique_id=1917601724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1504211, 0)
 shape = SubResource("BoxShape3D_o00uj")
 
 [node name="Sorter" type="Node3D" parent="." unique_id=1290997170]

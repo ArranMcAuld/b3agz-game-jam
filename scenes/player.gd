@@ -4,6 +4,7 @@ extends CharacterBody3D
 @export var double_jump_particles : GPUParticles3D
 @export var raycast : RayCast3D
 
+@export var Player_rig : Node3D
 
 var jumps : int = 2
 
@@ -27,6 +28,9 @@ func _ready() -> void:
 	
 	seat = null
 	Paused = false
+	
+	var player_rig_script = Player_rig.get_script() 
+	player_rig_script.Load_character_atlas("res://art_assets/Character_rig/Character_atlases/Player character rig atlas.png")
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Handle mouse look
