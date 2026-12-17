@@ -22,6 +22,10 @@ window/stretch/mode="canvas_items"
 
 project/assembly_name="Ba3gz Game Jam"
 
+[gui]
+
+theme/custom_font="uid://bo51sunsh16pu"
+
 [input]
 
 a={

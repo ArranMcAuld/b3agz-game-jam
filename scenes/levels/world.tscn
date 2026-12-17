@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://e8c05iwbpx8a"]
 
+[ext_resource type="Script" uid="uid://divu5go3sa7jp" path="res://scripts/UI.gd" id="1_mmplq"]
 [ext_resource type="PackedScene" uid="uid://b5n7jl623ld7e" path="res://scenes/player.tscn" id="3_lfyvx"]
 [ext_resource type="AudioStream" uid="uid://rlm7irmrvpmh" path="res://sfx/enter game.wav" id="3_w2p53"]
 [ext_resource type="PackedScene" uid="uid://cqoyqwxjr2dp" path="res://scenes/cloud.tscn" id="4_7xgas"]
@@ -9,6 +10,7 @@
 [ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="6_0lift"]
 [ext_resource type="PackedScene" uid="uid://cboe3mps0rnkw" path="res://scenes/angel.tscn" id="8_dp8al"]
 [ext_resource type="PackedScene" uid="uid://dumvaa2ek38a" path="res://scenes/chest.tscn" id="9_f1v6p"]
+[ext_resource type="FontFile" uid="uid://ccwvth4ijope7" path="res://Cinzel-VariableFont_wght.ttf" id="10_csbb7"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tsias"]
 sky_top_color = Color(0.49372035, 0.8476725, 0.98371583, 1)
@@ -39,6 +41,7 @@ shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
 shader_parameter/outline_width = 0.062000002945
 
 [node name="World" type="Node3D" unique_id=1817868980]
+script = ExtResource("1_mmplq")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=561656988]
 environment = SubResource("Environment_lfyvx")
@@ -49,6 +52,7 @@ use_collision = true
 size = Vector3(3927.9355, 0.4633789, 1197.4268)
 
 [node name="CharacterBody3D" parent="." unique_id=714005319 instance=ExtResource("3_lfyvx")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.235452, 1.2662234, -0.6271715)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1805448631]
@@ -59,6 +63,7 @@ shadow_enabled = true
 shadow_opacity = 0.86
 
 [node name="Seat" parent="." unique_id=1538039176 instance=ExtResource("4_w2p53")]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3494612, 0, -0.6270076)
 
 [node name="PlayerSpawnPoint" type="Node3D" parent="." unique_id=2051063751]
@@ -1193,109 +1198,189 @@ transform = Transform3D(-0.16174161, 0, 0.98683316, 0, 1, 0, -0.98683316, 0, -0.
 [node name="Chest" parent="Chests" unique_id=316353014 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.831049, 0.46337867, 0.5995413)
 
-[node name="Chest" parent="." unique_id=1249439610 instance=ExtResource("9_f1v6p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3320484, 6.551901, 19.72321)
-
-[node name="Chest2" parent="." unique_id=1874119438 instance=ExtResource("9_f1v6p")]
+[node name="Chest2" parent="Chests" unique_id=1874119438 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.871903, 29.88763, 30.025661)
 
-[node name="Chest3" parent="." unique_id=537456434 instance=ExtResource("9_f1v6p")]
+[node name="Chest3" parent="Chests" unique_id=537456434 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2798872, 64.0383, 43.2315)
 
-[node name="Chest4" parent="." unique_id=2084503311 instance=ExtResource("9_f1v6p")]
+[node name="Chest4" parent="Chests" unique_id=2084503311 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.212735, 83.072815, 64.20817)
 
-[node name="Chest5" parent="." unique_id=1626607657 instance=ExtResource("9_f1v6p")]
+[node name="Chest5" parent="Chests" unique_id=1626607657 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.639353, 119.755745, 62.491653)
 
-[node name="Chest6" parent="." unique_id=489054656 instance=ExtResource("9_f1v6p")]
+[node name="Chest6" parent="Chests" unique_id=489054656 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6193266, 138.13406, 96.256485)
 
-[node name="Chest7" parent="." unique_id=982805902 instance=ExtResource("9_f1v6p")]
+[node name="Chest7" parent="Chests" unique_id=982805902 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.74979, 167.3428, 102.95113)
 
-[node name="Chest8" parent="." unique_id=1448836760 instance=ExtResource("9_f1v6p")]
+[node name="Chest8" parent="Chests" unique_id=1448836760 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.928734, 201.22954, 135.15282)
 
-[node name="Chest9" parent="." unique_id=850380614 instance=ExtResource("9_f1v6p")]
+[node name="Chest9" parent="Chests" unique_id=850380614 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3527193, 229.90906, 149.4318)
 
-[node name="Chest10" parent="." unique_id=1234709343 instance=ExtResource("9_f1v6p")]
+[node name="Chest10" parent="Chests" unique_id=1234709343 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.989521, 249.00964, 164.12314)
 
-[node name="Chest11" parent="." unique_id=1462448678 instance=ExtResource("9_f1v6p")]
+[node name="Chest11" parent="Chests" unique_id=1462448678 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.257303, 237.78897, 154.61787)
 
-[node name="Chest12" parent="." unique_id=830919680 instance=ExtResource("9_f1v6p")]
+[node name="Chest12" parent="Chests" unique_id=830919680 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.617315, 266.14688, 172.9873)
 
-[node name="Chest13" parent="." unique_id=548393763 instance=ExtResource("9_f1v6p")]
+[node name="Chest13" parent="Chests" unique_id=548393763 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.319642, 287.97913, 199.03868)
 
-[node name="Chest14" parent="." unique_id=273632177 instance=ExtResource("9_f1v6p")]
+[node name="Chest14" parent="Chests" unique_id=273632177 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.845222, 334.01904, 208.07318)
 
-[node name="Chest15" parent="." unique_id=528117027 instance=ExtResource("9_f1v6p")]
+[node name="Chest15" parent="Chests" unique_id=528117027 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.258007, 342.95947, 240.41531)
 
-[node name="Chest16" parent="." unique_id=1050135597 instance=ExtResource("9_f1v6p")]
+[node name="Chest16" parent="Chests" unique_id=1050135597 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.290632, 377.11014, 254.53548)
 
-[node name="Chest17" parent="." unique_id=1456345800 instance=ExtResource("9_f1v6p")]
+[node name="Chest17" parent="Chests" unique_id=1456345800 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.666297, 383.41547, 250.03133)
 
-[node name="Chest18" parent="." unique_id=1429603474 instance=ExtResource("9_f1v6p")]
+[node name="Chest18" parent="Chests" unique_id=1429603474 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.13317, 388.9568, 250.20158)
 
-[node name="Chest19" parent="." unique_id=1437364275 instance=ExtResource("9_f1v6p")]
+[node name="Chest19" parent="Chests" unique_id=1437364275 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.686664, 388.9568, 250.83887)
 
-[node name="Chest20" parent="." unique_id=1837766548 instance=ExtResource("9_f1v6p")]
+[node name="Chest20" parent="Chests" unique_id=1837766548 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.061091, 388.9568, 248.50204)
 
-[node name="Chest21" parent="." unique_id=212172067 instance=ExtResource("9_f1v6p")]
+[node name="Chest21" parent="Chests" unique_id=212172067 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5338545, 384.2678, 256.29984)
 
-[node name="Chest22" parent="." unique_id=1009177393 instance=ExtResource("9_f1v6p")]
+[node name="Chest22" parent="Chests" unique_id=1009177393 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9768, 378.68466, 250.98439)
 
-[node name="Chest23" parent="." unique_id=1964256901 instance=ExtResource("9_f1v6p")]
+[node name="Chest23" parent="Chests" unique_id=1964256901 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.018963, 384.1801, 268.77557)
 
-[node name="Chest24" parent="." unique_id=2098557232 instance=ExtResource("9_f1v6p")]
+[node name="Chest24" parent="Chests" unique_id=2098557232 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.857582, 384.1801, 267.3311)
 
-[node name="Chest25" parent="." unique_id=983343592 instance=ExtResource("9_f1v6p")]
+[node name="Chest25" parent="Chests" unique_id=983343592 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.30739, 374.26025, 265.46542)
 
-[node name="Chest26" parent="." unique_id=900373101 instance=ExtResource("9_f1v6p")]
+[node name="Chest26" parent="Chests" unique_id=900373101 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.719921, 374.26025, 263.3935)
 
-[node name="Chest27" parent="." unique_id=70815890 instance=ExtResource("9_f1v6p")]
+[node name="Chest27" parent="Chests" unique_id=70815890 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7523823, 374.26025, 263.62253)
 
-[node name="Chest28" parent="." unique_id=1765994498 instance=ExtResource("9_f1v6p")]
+[node name="Chest28" parent="Chests" unique_id=1765994498 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.161285, 374.26025, 263.67453)
 
-[node name="Chest29" parent="." unique_id=1573675998 instance=ExtResource("9_f1v6p")]
+[node name="Chest29" parent="Chests" unique_id=1573675998 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.359528, 384.2678, 257.60034)
 
-[node name="Chest30" parent="." unique_id=1684067299 instance=ExtResource("9_f1v6p")]
+[node name="Chest30" parent="Chests" unique_id=1684067299 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.233124, 266.84613, 205.1186)
 
-[node name="Chest31" parent="." unique_id=104807357 instance=ExtResource("9_f1v6p")]
+[node name="Chest31" parent="Chests" unique_id=104807357 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.216835, 164.2622, 129.5276)
 
-[node name="Chest32" parent="." unique_id=205660316 instance=ExtResource("9_f1v6p")]
+[node name="Chest32" parent="Chests" unique_id=205660316 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.429754, 101.16673, 90.50794)
+
+[node name="Chest" parent="." unique_id=1249439610 instance=ExtResource("9_f1v6p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3320484, 6.551901, 19.72321)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137066362]
 
 [node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1835951247]
+unique_name_in_owner = true
+modulate = Color(0.9121983, 0, 0.018916637, 1)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -205.0
-offset_right = 205.0
-offset_bottom = 16.0
+offset_left = -206.0
+offset_top = 14.0
+offset_right = 204.0
+offset_bottom = 67.0
 grow_horizontal = 2
+value = 28.0
+editable = false
+
+[node name="Score" type="Label" parent="CanvasLayer" unique_id=60265396]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -18.0
+offset_top = 51.0
+offset_right = 22.0
+offset_bottom = 80.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.32478708, 0, 0.03832316, 1)
+theme_override_fonts/font = ExtResource("10_csbb7")
+theme_override_font_sizes/font_size = 21
+text = "11"
+
+[node name="Accuracy" type="Label" parent="CanvasLayer" unique_id=190588661]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -209.0
+offset_top = 26.0
+offset_right = -37.0
+offset_bottom = 57.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.32478708, 0, 0.03832316, 1)
+theme_override_fonts/font = ExtResource("10_csbb7")
+theme_override_font_sizes/font_size = 22
+text = "Accuracy :"
+
+[node name="AccuracyPercent" type="Label" parent="CanvasLayer" unique_id=779757803]
+unique_name_in_owner = true
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -71.0
+offset_top = 26.0
+offset_right = 101.0
+offset_bottom = 57.0
+grow_horizontal = 0
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.32478708, 0, 0.03832316, 1)
+theme_override_fonts/font = ExtResource("10_csbb7")
+theme_override_font_sizes/font_size = 22
+
+[node name="TimeTillNextQuota" type="Label" parent="CanvasLayer" unique_id=1616574337]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -18.0
+offset_top = 1.0
+offset_right = 22.0
+offset_bottom = 30.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.32478708, 0, 0.03832316, 1)
+theme_override_fonts/font = ExtResource("10_csbb7")
+theme_override_font_sizes/font_size = 21
+text = "11"
+
+[node name="Quoata" type="Label" parent="CanvasLayer" unique_id=266730827]
+unique_name_in_owner = true
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 180.0
+offset_top = 47.0
+offset_right = 220.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.3254902, 0, 0.039215688, 1)
+theme_override_font_sizes/font_size = 21

@@ -12,10 +12,12 @@ label = NodePath("Label3D")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.043116063, 2.3089857, 0)
 billboard = 2
 no_depth_test = true
+outline_render_priority = 0
+modulate = Color(0, 0, 0, 1)
 text = "Bob
 Attakced random personm\\
 regularly donates to charity"
-font_size = 44
+font_size = 50
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1404642316]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
@@ -24,11 +26,11 @@ texture = ExtResource("2_5dovg")
 
 [node name="LeftPos" type="Node3D" parent="." unique_id=555875471]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 4, 0)
 
 [node name="RightPos" type="Node3D" parent="." unique_id=460880868]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 4.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, 0)
 
 [node name="Character rig" parent="." unique_id=1466094284 instance=ExtResource("3_jf287")]
 transform = Transform3D(-6.7752652e-09, 0, -0.155, 0, 0.155, 0, 0.155, 0, -6.7752652e-09, 0, -1.2268952, 0)

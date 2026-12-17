@@ -7,7 +7,7 @@ var chest_looted : bool = false
 func _ready() -> void:
 	var num = randi_range(1,10) # 1-4 is double jump 5-10 is key
 	
-	if num < 4:
+	if num < 5:
 		key = false
 	else:
 		key = true
