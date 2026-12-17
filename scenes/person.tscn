@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://2d52o5ji3agq" path="res://art_assets/stick_figure.png" id="2_5dovg"]
 [ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="3_jf287"]
 [ext_resource type="Texture2D" uid="uid://cghoq1baramld" path="res://art_assets/2d/TShirt.png" id="4_8487m"]
+[ext_resource type="Script" uid="uid://claaael5cytc8" path="res://scenes/tshirt_color_randomizer.gd" id="4_kiup0"]
 [ext_resource type="Texture2D" uid="uid://dqx0htewbwk64" path="res://art_assets/2d/TShirt4png.png" id="5_pfaeq"]
 [ext_resource type="Texture2D" uid="uid://cak52c7gir0c5" path="res://art_assets/2d/TShirt2.png" id="6_yhvuw"]
 [ext_resource type="Texture2D" uid="uid://coim5fxk68cv0" path="res://art_assets/2d/TShirt3.png" id="7_06ebq"]
@@ -14,6 +15,10 @@
 [ext_resource type="Texture2D" uid="uid://buhq5m3e5wr32" path="res://art_assets/2d/cap.png" id="12_l302h"]
 [ext_resource type="Texture2D" uid="uid://gp86q4ab1h1c" path="res://art_assets/2d/hat2.png" id="13_kiup0"]
 [ext_resource type="Texture2D" uid="uid://cu7q8caes1071" path="res://art_assets/2d/hat.png" id="14_mdp4j"]
+[ext_resource type="Script" uid="uid://c2qi7wplofvga" path="res://scenes/hair_holder.gd" id="16_usdqe"]
+[ext_resource type="Texture2D" uid="uid://chaosx38piwq0" path="res://art_assets/2d/hair1.png" id="17_cqdfk"]
+[ext_resource type="Texture2D" uid="uid://dsk0b3ic6csh6" path="res://art_assets/2d/hair2.png" id="18_ov3s6"]
+[ext_resource type="Texture2D" uid="uid://d4inl3wb6ygqd" path="res://art_assets/2d/Shoes1.png" id="19_cqdfk"]
 
 [node name="Person" type="Node3D" unique_id=653434559 node_paths=PackedStringArray("label")]
 script = ExtResource("1_c62xm")
@@ -52,6 +57,7 @@ visible = false
 
 [node name="TShirt1Holder" type="Node3D" parent="Clothing" unique_id=1588383714]
 transform = Transform3D(0.26790035, 0.03360619, 0, -0.03360619, 0.26790035, 0, 0, 0, 0.2699999, -0.03584367, 0.15060043, 0.010965347)
+script = ExtResource("4_kiup0")
 
 [node name="Sprite3D" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=307777595]
 alpha_cut = 1
@@ -71,6 +77,7 @@ texture = ExtResource("7_06ebq")
 
 [node name="PantsHolder1" type="Node3D" parent="Clothing" unique_id=32326789]
 transform = Transform3D(0.17383397, 0.002742526, 0, -0.002048025, 0.23278241, 0, 0, 0, 0.21500003, -0.08920848, -0.72082555, 0.010377169)
+script = ExtResource("4_kiup0")
 
 [node name="Sprite3D" type="Sprite3D" parent="Clothing/PantsHolder1" unique_id=267410244]
 alpha_cut = 1
@@ -90,6 +97,8 @@ texture = ExtResource("11_mdp4j")
 
 [node name="HatHolder" type="Node3D" parent="Clothing" unique_id=676830003]
 transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0, 1.2620956, 0.015720323)
+script = ExtResource("4_kiup0")
+how_many_possibilities_of_not_choosing_anything = 3
 
 [node name="Sprite3D" type="Sprite3D" parent="Clothing/HatHolder" unique_id=1642493156]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16739322, -1.5844185, 0)
@@ -103,3 +112,41 @@ texture = ExtResource("13_kiup0")
 [node name="Sprite3D3" type="Sprite3D" parent="Clothing/HatHolder" unique_id=1376031863]
 alpha_cut = 1
 texture = ExtResource("14_mdp4j")
+
+[node name="HairHolder" type="Node3D" parent="Clothing" unique_id=2097871872]
+transform = Transform3D(0.245, 0, 0, 0, 0.245, 0, 0, 0, 0.245, 0.14965722, 1.2022868, 0.014490843)
+script = ExtResource("16_usdqe")
+colors = Array[Color]([Color(0.97015995, 0.785251, 0.24263462, 1), Color(0.25133324, 0.096391104, 0, 1), Color(0.13788661, 0.08053359, 0.055832386, 1), Color(0.6703724, 0.33312553, 0.057796866, 1)])
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/HairHolder" unique_id=1237650337]
+transform = Transform3D(0.83, 0, 0, 0, 0.83, 0, 0, 0, 0.83, 0.19034827, -0.8823347, 0)
+alpha_cut = 1
+texture = ExtResource("17_cqdfk")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Clothing/HairHolder" unique_id=1393193733]
+transform = Transform3D(0.515, 0, 0, 0, 0.515, 0, 0, 0, 0.515, -0.26242468, -0.114917755, 0)
+alpha_cut = 1
+texture = ExtResource("18_ov3s6")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Clothing/HairHolder" unique_id=702333089]
+alpha_cut = 1
+
+[node name="LeftShoesHolder" type="Node3D" parent="Clothing" unique_id=135375520]
+transform = Transform3D(-0.165, 0, 0, 0, 0.165, 0, 0, 0, 0.165, -0.43368244, -1.0752213, 0)
+script = ExtResource("16_usdqe")
+colors = Array[Color]([Color(0, 0, 0, 1), Color(0.31024024, 0.19039619, 1.2032687e-07, 1), Color(0.18104851, 0.13960665, 0, 1)])
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/LeftShoesHolder" unique_id=774403997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15210256)
+alpha_cut = 1
+texture = ExtResource("19_cqdfk")
+
+[node name="RightShoeHolder" type="Node3D" parent="Clothing" unique_id=210498250]
+transform = Transform3D(0.16, 0, 0, 0, 0.16, 0, 0, 0, 0.16, 0.41651797, -1.0723944, 0)
+script = ExtResource("16_usdqe")
+colors = Array[Color]([Color(0, 0, 0, 1), Color(0.21301582, 0.12033004, 0.00849977, 1), Color(0.16075, 0.10326094, 0.00083719834, 1)])
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/RightShoeHolder" unique_id=1732598344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.15685576)
+alpha_cut = 1
+texture = ExtResource("19_cqdfk")
