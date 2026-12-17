@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://2rmimel1conh"
+path="res://.godot/imported/Final angelic title screen.ogg-624a9a59013891def579660b3b129d1a.oggvorbisstr"
+
+[deps]
+
+source_file="res://sfx/Final angelic title screen.ogg"
+dest_files=["res://.godot/imported/Final angelic title screen.ogg-624a9a59013891def579660b3b129d1a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

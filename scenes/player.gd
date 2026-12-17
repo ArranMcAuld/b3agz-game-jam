@@ -6,6 +6,11 @@ extends CharacterBody3D
 
 @export var Player_rig : Node3D
 
+@export var animation_tree : AnimationTree
+
+
+@onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
+
 var jumps : int = 2
 
 var found_seat : bool = false
@@ -40,7 +45,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		# Rotate only the camera up/down 
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
 		# Prevent the camera from flipping upside down
-		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-70), deg_to_rad(70))
+		camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-50), deg_to_rad(50))
 	
 	
 	if event.is_action_pressed("ui_cancel"):
@@ -57,19 +62,33 @@ func _physics_process(delta: float) -> void:
 			jumps = MAX_JUMPS - 1
 	else:
 		jumps = MAX_JUMPS
+		if input_dir:
+			
+			%WalkSFX.volume_db = 5
+		else:
+			%WalkSFX.volume_db = -50
+		
+	if input_dir:
+		#if animation_player.current_animation == "Idle_action":
+		state_machine.travel("Walk")
+	else:
+		state_machine.travel("Idle_action")
 
 	
 	if Input.is_action_just_pressed("ui_accept") and jumps > 0:
 		if is_on_floor():
 			velocity.y += JUMP_VELOCITY
+			state_machine.travel("Jump")
+			%JumpSFX.play()
 		else:
 			double_jump_particles.restart()
 			velocity.y += DOUBLE_JUMP_VELOCITY - velocity.y/1.5
+			state_machine.travel("Double Jump")
+			%DoubleJumpSFX.play()
 			if direction:
 				velocity.x += direction.x * DOUBLE_JUMP_SPEED_BOOST
 				velocity.z += direction.z * DOUBLE_JUMP_SPEED_BOOST
 		jumps -= 1
-
 
 	
 	if direction:
@@ -86,6 +105,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
+	
+	#spawn player after falling off
+	if global_position.y < -5.0:
+		global_position = Vector3(-3,2,0)
 
 	move_and_slide()
 	
@@ -118,4 +141,6 @@ func _physics_process(delta: float) -> void:
 					
 			if collider and collider.is_in_group("card"):
 				pass
+				
+		
 				

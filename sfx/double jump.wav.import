@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ba0rxo8lbxj8f"
+path="res://.godot/imported/double jump.wav-e170e7906bf6d32a25dc2b14f6b51a12.sample"
+
+[deps]
+
+source_file="res://sfx/double jump.wav"
+dest_files=["res://.godot/imported/double jump.wav-e170e7906bf6d32a25dc2b14f6b51a12.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
