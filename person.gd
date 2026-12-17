@@ -137,7 +137,7 @@ func _ready() -> void:
 			score += rated_type_of_statement[type_of_statement.find(type)] * rated_frequencies[frequencies.find(freq)] * rated_things_frequently_done[things_frequently_done.find(act)]
 			
 			
-	var final_text = persons_name + "\n" + "\n".join(statements) + "\n Ethical score : " + str(score) 
+	var final_text = persons_name + "\n" + "\n".join(statements) 
 	label.text = final_text
 	
 func show_label(show : bool):

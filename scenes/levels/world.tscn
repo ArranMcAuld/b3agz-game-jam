@@ -1288,3 +1288,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.216835, 164.2622, 129.5276
 
 [node name="Chest32" parent="." unique_id=205660316 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.429754, 101.16673, 90.50794)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137066362]
+
+[node name="HSlider" type="HSlider" parent="CanvasLayer" unique_id=1835951247]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -205.0
+offset_right = 205.0
+offset_bottom = 16.0
+grow_horizontal = 2

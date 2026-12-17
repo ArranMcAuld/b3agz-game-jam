@@ -19,6 +19,8 @@
 [ext_resource type="Texture2D" uid="uid://bypq1ckiwd8go" path="res://art_assets/2d/Wood/wood_texture.png" id="17_enq7b"]
 [ext_resource type="Texture2D" uid="uid://bublct0npmgw3" path="res://art_assets/2d/Wood/wood_texture_displacement.png" id="18_3vkul"]
 [ext_resource type="Texture2D" uid="uid://c30vdcptsa1i3" path="res://art_assets/2d/Wood/wood_texture_normal.png" id="19_mhpik"]
+[ext_resource type="PackedScene" uid="uid://bxc18ayy0tymh" path="res://art_assets/3d/The Key.fbx" id="20_mhpik"]
+[ext_resource type="Material" uid="uid://b7l12u67j1g34" path="res://materials/Gold.tres" id="21_muwgx"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_enq7b"]
 render_priority = 0
@@ -1317,8 +1319,8 @@ lever_base_mesh = NodePath("Lever/Base")
 lever_base2_mesh = NodePath("Lever/Base 2")
 lever_mesh = NodePath("Lever/Lever")
 lever_ball_mesh = NodePath("Lever/Lever/Lever_ball")
-left_points = [NodePath("Sorter/Spinner/Left"), NodePath("LeftAndRightPoints/Left1"), NodePath("LeftAndRightPoints/Left2"), NodePath("LeftAndRightPoints/Left3"), NodePath("LeftAndRightPoints/Left4"), NodePath("LeftAndRightPoints/Left5"), NodePath("LeftAndRightPoints/Left6"), NodePath("LeftAndRightPoints/Left7"), NodePath("LeftAndRightPoints/Left8")]
-right_points = [NodePath("Sorter/Spinner/Right"), NodePath("LeftAndRightPoints/Right1"), NodePath("LeftAndRightPoints/Right2"), NodePath("LeftAndRightPoints/Right3"), NodePath("LeftAndRightPoints/Right4"), NodePath("LeftAndRightPoints/Right5"), NodePath("LeftAndRightPoints/Right6"), NodePath("LeftAndRightPoints/Right7"), NodePath("LeftAndRightPoints/Right8")]
+left_points = [NodePath("Left"), NodePath("LeftAndRightPoints/Left1"), NodePath("LeftAndRightPoints/Left2"), NodePath("LeftAndRightPoints/Left3"), NodePath("LeftAndRightPoints/Left4"), NodePath("LeftAndRightPoints/Left5"), NodePath("LeftAndRightPoints/Left6"), NodePath("LeftAndRightPoints/Left7"), NodePath("LeftAndRightPoints/Left8")]
+right_points = [NodePath("Right"), NodePath("LeftAndRightPoints/Right1"), NodePath("LeftAndRightPoints/Right2"), NodePath("LeftAndRightPoints/Right3"), NodePath("LeftAndRightPoints/Right4"), NodePath("LeftAndRightPoints/Right5"), NodePath("LeftAndRightPoints/Right6"), NodePath("LeftAndRightPoints/Right7"), NodePath("LeftAndRightPoints/Right8")]
 heaven_enter_point = NodePath("HeavenEnterPoint")
 hell_enter_point = NodePath("HellEnterPoint")
 
@@ -1414,7 +1416,8 @@ modulate = Color(0.92508626, 0.8665649, 0.57076246, 1)
 outline_modulate = Color(0.5568484, 0.50791067, 0.16256523, 1)
 text = "Swap"
 
-[node name="Label 3" type="Label3D" parent="Table" unique_id=1760925536]
+[node name="Timer" type="Label3D" parent="Table" unique_id=1760925536]
+unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1305739, 1.0052047, -3.3269086)
 modulate = Color(0.5353659, 0.38952705, 0.17120221, 1)
 outline_modulate = Color(0.37606788, 0.28456512, 0.1708163, 1)
@@ -1472,11 +1475,16 @@ metadata/extras = {
 "yp_decal": {}
 }
 
-[node name="Right" type="Node3D" parent="Sorter/Spinner" unique_id=2056283541]
-transform = Transform3D(0.7675869, 0, 0, 0, 11.428427, 0, 0, 0, 4.191878, 1.6, 13, -0.102)
+[node name="RightTransform" type="RemoteTransform3D" parent="Sorter/Spinner" unique_id=1829721627]
+transform = Transform3D(0.7675869, 0, 0, 0, 11.428427, 0, 0, 0, 4.191878, 1.6, 12.999999, -0.10200119)
+remote_path = NodePath("../../../Right")
+update_rotation = false
+update_scale = false
 
-[node name="Left" type="Node3D" parent="Sorter/Spinner" unique_id=1868799905]
-transform = Transform3D(0.7675869, 0, 0, 0, 11.428427, 0, 0, 0, 4.191878, -1.6, 13, -0.102)
+[node name="LeftTransform" type="RemoteTransform3D" parent="Sorter/Spinner" unique_id=705768983]
+transform = Transform3D(0.7675869, 0, 0, 0, 11.428427, 0, 0, 0, 4.191878, -1.6, 12.999999, -0.10200119)
+remote_path = NodePath("../../../Left")
+update_rotation = false
 
 [node name="CylinderSpinnerSitsOn" type="MeshInstance3D" parent="Sorter" unique_id=30772837]
 transform = Transform3D(0.40574232, 0, 0, 0, 0.08273124, 0, 0, 0, 0.40574232, 0, 0, 8.636721)
@@ -2002,6 +2010,28 @@ metadata/extras = {
 "yp_decal": {}
 }
 
+[node name="KeyPos" type="Node3D" parent="." unique_id=1642579752]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.0058103, 0.994156, -4.027549)
+
+[node name="KeyInititalPos" type="Node3D" parent="." unique_id=1749095798]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4339895, 0.994156, -4.027549)
+
+[node name="The Key" parent="." unique_id=606488003 instance=ExtResource("20_mhpik")]
+unique_name_in_owner = true
+transform = Transform3D(1.9106854e-16, 4.371139e-09, 0.1, 0.1, -4.371139e-09, 0, 4.371139e-09, 0.1, -4.371139e-09, -3.3026862, 1.0423497, -3.9896495)
+visible = false
+
+[node name="Cylinder" parent="The Key" index="0" unique_id=128888741]
+surface_material_override/0 = ExtResource("21_muwgx")
+
+[node name="Right" type="Node3D" parent="." unique_id=2056283541]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 1, 2.0844543, 1.1375144, -6.504986)
+
+[node name="Left" type="Node3D" parent="." unique_id=1868799905]
+transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 1, -2.0844543, 1.1375144, -6.504986)
+
 [connection signal="focus_entered" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_entered"]
 [connection signal="focus_exited" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_exited"]
 [connection signal="mouse_entered" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_mouse_entered"]
@@ -2010,3 +2040,5 @@ metadata/extras = {
 [connection signal="mouse_entered" from="Camera3D/CanvasLayer/Lever" to="." method="_on_lever_mouse_entered"]
 [connection signal="mouse_exited" from="Camera3D/CanvasLayer/Lever" to="." method="_on_lever_mouse_exited"]
 [connection signal="pressed" from="Camera3D/CanvasLayer/Lever" to="." method="_on_lever_pressed"]
+
+[editable path="The Key"]

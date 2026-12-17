@@ -23,6 +23,8 @@ var incorrect_people : int
 
 var two_people_to_be_destroyed : Array[Node3D]
 
+var timer: Timer
+
 @export var left_points : Array[Node3D]
 @export var right_points : Array[Node3D]  # the point at index 0 is inside the heaven or hell gate
 @export var heaven_enter_point : Node3D
@@ -64,7 +66,7 @@ func _ready() -> void:
 			people_right[i] = person_scene.instantiate()
 			add_child(people_right[i])
 			people_right[i].global_position = right_points[i].global_position
-			people_right[i].put_on_left(false)
+			people_right[i].put_on_left(false) 
 			people_right[i].show_label(false)
 		
 
@@ -72,17 +74,25 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_accept") and _player != null:
 		swap_cameras(false, _player)
+	if timer:
+		var time_remaining: int = ceil(timer.time_left)
+		%Timer.text = str(time_remaining)
+	
+		
+	
 
 func swap_cameras(into_seat : bool, player : CharacterBody3D):
 	
-	if player.player_has_key:
-		%KeyUsedSound.play()
-		player.remove_key()
-		var overlay_mat = seat_mesh.material_overlay as ShaderMaterial
-		if overlay_mat:
-			overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
+	
 		
-		if into_seat:
+	if into_seat:
+		if player.player_has_key:
+			key_in_sequence()
+			%KeyUsedSound.play()
+			player.remove_key()
+			var overlay_mat = seat_mesh.material_overlay as ShaderMaterial
+			if overlay_mat:
+				overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 			player.process_mode = Node.PROCESS_MODE_DISABLED
 			player.visible = false
 			
@@ -94,17 +104,19 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 			%PlatformingMusicPlayer.volume_db = -500
 			%SortingMusicPlayer.volume_db = -20
 		else:
-			player.process_mode = Node.PROCESS_MODE_ALWAYS
-			player.visible = true
+			%KeyDeclinedSound.play()	
 			
-			canvas.visible = false
-			camera.current = false
-			
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-			%PlatformingMusicPlayer.volume_db = -20
-			%SortingMusicPlayer.volume_db = -500
 	else:
-		%KeyDeclinedSound.play()
+		player.process_mode = Node.PROCESS_MODE_ALWAYS
+		player.visible = true
+			
+		canvas.visible = false
+		camera.current = false
+			
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		%PlatformingMusicPlayer.volume_db = -20
+		%SortingMusicPlayer.volume_db = -500
+
 
 
 func _on_button_pressed() -> void:
@@ -240,6 +252,10 @@ func _on_lever_pressed() -> void:
 		left_points[0] = right_points[0]
 		right_points[0] = temp_point
 		
+		people_right[0].put_on_left(false)
+		people_left[0].put_on_left(true)
+		
+		
 		if lever_back:
 			var tween = create_tween()
 			tween.tween_property(lever_mesh, "rotation_degrees", Vector3(-60, 0, -90), 1.0)
@@ -257,3 +273,34 @@ func _on_lever_pressed() -> void:
 		await get_tree().create_timer(1.1).timeout
 		can_use_lever = true
 		can_press_button = true
+		
+		
+func key_in_sequence():
+	%"The Key".visible = true
+	can_use_lever = false
+	can_press_button = false
+	move_to_position(%KeyPos.global_position, %"The Key", 0.5)
+	await get_tree().create_timer(0.5).timeout
+	var tween := create_tween()
+	tween.tween_property(%"The Key", "global_rotation_degrees", Vector3(0, 90.0, 270.0), 0.5)
+	await get_tree().create_timer(0.5).timeout
+	can_use_lever = true
+	can_press_button = true
+	
+	#start timer 1 minute
+	timer = Timer.new()
+	timer.wait_time = 60.0
+	timer.one_shot = true
+	timer.autostart = true
+	
+	
+	timer.timeout.connect(_on_timer_timeout)
+	
+	add_child(timer)
+	
+func _on_timer_timeout() -> void:
+	swap_cameras(false, _player)
+	
+func key_out_sequence():
+	move_to_position(%KeyPos.global_position, %"The Key", 0.5)
+	
