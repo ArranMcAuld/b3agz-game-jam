@@ -297,6 +297,11 @@ func key_in_sequence():
 	timer.timeout.connect(_on_timer_timeout)
 	
 	add_child(timer)
+	var tween2 = create_tween()
+	tween2.tween_property(%Dial, "global_rotation_degrees", Vector3(90, 0, 0), 60.0)
+	await get_tree().create_timer(61.0).timeout
+	%Dial.global_rotation = Vector3(-90, 0, 0)
+	
 	
 func _on_timer_timeout() -> void:
 	swap_cameras(false, _player)

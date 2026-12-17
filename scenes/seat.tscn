@@ -2002,7 +2002,8 @@ metadata/extras = {
 }
 
 [node name="Dial" type="MeshInstance3D" parent="Clock2" unique_id=329874065]
-transform = Transform3D(0.02089584, 0, 0, 0, 0, 0.02089584, 0, -0.030434575, 0, 0.09323019, 0.3556497, 0)
+unique_name_in_owner = true
+transform = Transform3D(0.02089584, 0, 0, 0, -1.3303375e-09, 0.02089584, 0, -0.030434575, -9.133862e-10, 0.09323019, 0.3556497, 0)
 mesh = SubResource("ArrayMesh_yutcu")
 surface_material_override/0 = SubResource("StandardMaterial3D_mi46v")
 surface_material_override/1 = SubResource("StandardMaterial3D_xmbrs")

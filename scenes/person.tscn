@@ -3,6 +3,17 @@
 [ext_resource type="Script" uid="uid://d15vdognn01fn" path="res://person.gd" id="1_c62xm"]
 [ext_resource type="Texture2D" uid="uid://2d52o5ji3agq" path="res://art_assets/stick_figure.png" id="2_5dovg"]
 [ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="3_jf287"]
+[ext_resource type="Texture2D" uid="uid://cghoq1baramld" path="res://art_assets/2d/TShirt.png" id="4_8487m"]
+[ext_resource type="Texture2D" uid="uid://dqx0htewbwk64" path="res://art_assets/2d/TShirt4png.png" id="5_pfaeq"]
+[ext_resource type="Texture2D" uid="uid://cak52c7gir0c5" path="res://art_assets/2d/TShirt2.png" id="6_yhvuw"]
+[ext_resource type="Texture2D" uid="uid://coim5fxk68cv0" path="res://art_assets/2d/TShirt3.png" id="7_06ebq"]
+[ext_resource type="Texture2D" uid="uid://dfdhfqbdu04fy" path="res://art_assets/2d/pants1.png" id="8_gqr4j"]
+[ext_resource type="Texture2D" uid="uid://w3idivmi0rla" path="res://art_assets/2d/pants2.png" id="9_l302h"]
+[ext_resource type="Texture2D" uid="uid://cauvqjwwo4m0s" path="res://art_assets/2d/pants3.png" id="10_kiup0"]
+[ext_resource type="Texture2D" uid="uid://bo5gfqr8xfnxu" path="res://art_assets/2d/pants.png" id="11_mdp4j"]
+[ext_resource type="Texture2D" uid="uid://buhq5m3e5wr32" path="res://art_assets/2d/cap.png" id="12_l302h"]
+[ext_resource type="Texture2D" uid="uid://gp86q4ab1h1c" path="res://art_assets/2d/hat2.png" id="13_kiup0"]
+[ext_resource type="Texture2D" uid="uid://cu7q8caes1071" path="res://art_assets/2d/hat.png" id="14_mdp4j"]
 
 [node name="Person" type="Node3D" unique_id=653434559 node_paths=PackedStringArray("label")]
 script = ExtResource("1_c62xm")
@@ -18,10 +29,11 @@ text = "Bob
 Attakced random personm\\
 regularly donates to charity"
 font_size = 50
+outline_size = 6
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=1404642316]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
-visible = false
+alpha_cut = 1
 texture = ExtResource("2_5dovg")
 
 [node name="LeftPos" type="Node3D" parent="." unique_id=555875471]
@@ -34,3 +46,60 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 4, 0)
 
 [node name="Character rig" parent="." unique_id=1466094284 instance=ExtResource("3_jf287")]
 transform = Transform3D(-6.7752652e-09, 0, -0.155, 0, 0.155, 0, 0.155, 0, -6.7752652e-09, 0, -1.2268952, 0)
+visible = false
+
+[node name="Clothing" type="Node3D" parent="." unique_id=1932974624]
+
+[node name="TShirt1Holder" type="Node3D" parent="Clothing" unique_id=1588383714]
+transform = Transform3D(0.26790035, 0.03360619, 0, -0.03360619, 0.26790035, 0, 0, 0, 0.2699999, -0.03584367, 0.15060043, 0.010965347)
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=307777595]
+alpha_cut = 1
+texture = ExtResource("4_8487m")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=1001174683]
+alpha_cut = 1
+texture = ExtResource("5_pfaeq")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=1945057477]
+alpha_cut = 1
+texture = ExtResource("6_yhvuw")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=1883161695]
+alpha_cut = 1
+texture = ExtResource("7_06ebq")
+
+[node name="PantsHolder1" type="Node3D" parent="Clothing" unique_id=32326789]
+transform = Transform3D(0.17383397, 0.002742526, 0, -0.002048025, 0.23278241, 0, 0, 0, 0.21500003, -0.08920848, -0.72082555, 0.010377169)
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/PantsHolder1" unique_id=267410244]
+alpha_cut = 1
+texture = ExtResource("8_gqr4j")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Clothing/PantsHolder1" unique_id=104582391]
+alpha_cut = 1
+texture = ExtResource("9_l302h")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Clothing/PantsHolder1" unique_id=1245141275]
+alpha_cut = 1
+texture = ExtResource("10_kiup0")
+
+[node name="Sprite3D4" type="Sprite3D" parent="Clothing/PantsHolder1" unique_id=2067812310]
+alpha_cut = 1
+texture = ExtResource("11_mdp4j")
+
+[node name="HatHolder" type="Node3D" parent="Clothing" unique_id=676830003]
+transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0, 1.2620956, 0.015720323)
+
+[node name="Sprite3D" type="Sprite3D" parent="Clothing/HatHolder" unique_id=1642493156]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16739322, -1.5844185, 0)
+alpha_cut = 1
+texture = ExtResource("12_l302h")
+
+[node name="Sprite3D2" type="Sprite3D" parent="Clothing/HatHolder" unique_id=2129718595]
+alpha_cut = 1
+texture = ExtResource("13_kiup0")
+
+[node name="Sprite3D3" type="Sprite3D" parent="Clothing/HatHolder" unique_id=1376031863]
+alpha_cut = 1
+texture = ExtResource("14_mdp4j")
