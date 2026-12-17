@@ -36,6 +36,7 @@ func _ready() -> void:
 	people_left.resize(9)
 	people_right.resize(9)
 	two_people_to_be_destroyed.resize(2)
+	%SortingMusicPlayer.volume_db = -500
 	for i in range(people_left.size()):
 		if i == 0:
 			#left
@@ -74,29 +75,36 @@ func _process(delta: float) -> void:
 
 func swap_cameras(into_seat : bool, player : CharacterBody3D):
 	
-	var overlay_mat = seat_mesh.material_overlay as ShaderMaterial
-	if overlay_mat:
-		overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
-	
-	if into_seat:
-		player.process_mode = Node.PROCESS_MODE_DISABLED
-		player.visible = false
+	if player.player_has_key:
+		%KeyUsedSound.play()
+		player.remove_key()
+		var overlay_mat = seat_mesh.material_overlay as ShaderMaterial
+		if overlay_mat:
+			overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 		
-		canvas.visible = true
-		camera.current = true
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		_player = player
-		
+		if into_seat:
+			player.process_mode = Node.PROCESS_MODE_DISABLED
+			player.visible = false
+			
+			canvas.visible = true
+			camera.current = true
+			Input.mouse_mode = Input.MOUSE_MODE_CONFINED
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+			_player = player
+			%PlatformingMusicPlayer.volume_db = -500
+			%SortingMusicPlayer.volume_db = -20
+		else:
+			player.process_mode = Node.PROCESS_MODE_ALWAYS
+			player.visible = true
+			
+			canvas.visible = false
+			camera.current = false
+			
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			%PlatformingMusicPlayer.volume_db = -20
+			%SortingMusicPlayer.volume_db = -500
 	else:
-		player.process_mode = Node.PROCESS_MODE_ALWAYS
-		player.visible = true
-		
-		canvas.visible = false
-		camera.current = false
-		
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		
+		%KeyDeclinedSound.play()
 
 
 func _on_button_pressed() -> void:

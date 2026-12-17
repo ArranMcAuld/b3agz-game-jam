@@ -11,6 +11,11 @@ extends CharacterBody3D
 
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 
+var player_has_key = false
+
+
+var knockback: Vector3 = Vector3.ZERO
+
 var jumps : int = 2
 
 var found_seat : bool = false
@@ -18,13 +23,16 @@ var found_seat : bool = false
 var seat : Node3D = null
 
 const SPEED = 6.0
+const ACCELERATION = 60.0   
+const FRICTION = 70.0        
+const AIR_FRICTION = 15.0     
 const MAX_SPEED = 6.0
 const JUMP_VELOCITY = 8.0
 const DOUBLE_JUMP_VELOCITY = 9.0
 const mouse_sensitivity : float = 0.002
 const DOUBLE_JUMP_SPEED_BOOST : float = 1.0
 
-const MAX_JUMPS : int = 2
+var MAX_JUMPS : int = 2
 
 var Paused : bool = false
 
@@ -52,6 +60,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta: float) -> void:
+	print(player_has_key)
+	
+	if player_has_key:
+		%KeyAttachment.visible = true
+	else:
+		%KeyAttachment.visible = false
 	
 	var input_dir := Input.get_vector("a", "d", "w", "s")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
@@ -60,6 +74,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		if jumps == MAX_JUMPS:
 			jumps = MAX_JUMPS - 1
+		%WalkSFX.volume_db = -50
 	else:
 		jumps = MAX_JUMPS
 		if input_dir:
@@ -67,6 +82,8 @@ func _physics_process(delta: float) -> void:
 			%WalkSFX.volume_db = 5
 		else:
 			%WalkSFX.volume_db = -50
+	
+		
 		
 	if input_dir:
 		#if animation_player.current_animation == "Idle_action":
@@ -91,20 +108,21 @@ func _physics_process(delta: float) -> void:
 		jumps -= 1
 
 	
+	var current_horizontal := Vector2(velocity.x, velocity.z)
+	var target_horizontal := Vector2(direction.x, direction.z) * SPEED
+
 	if direction:
-		velocity.x = (direction.x * SPEED)
-		velocity.z = (direction.z * SPEED)
-		#if velocity.x > MAX_SPEED:
-			#velocity.x = MAX_SPEED
-		#elif -velocity.x > MAX_SPEED:
-			#velocity.x = -MAX_SPEED
-		#if velocity.z > MAX_SPEED:
-			#velocity.z = MAX_SPEED
-		#elif -velocity.z > MAX_SPEED:
-			#velocity.z = -MAX_SPEED
+		
+		var rate := ACCELERATION
+		if current_horizontal.length() > SPEED and current_horizontal.dot(target_horizontal) > 0:
+			rate = FRICTION if is_on_floor() else AIR_FRICTION
+		current_horizontal = current_horizontal.move_toward(target_horizontal, rate * delta)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
-		velocity.z = move_toward(velocity.z, 0, SPEED)
+		var friction := FRICTION if is_on_floor() else AIR_FRICTION
+		current_horizontal = current_horizontal.move_toward(Vector2.ZERO, friction * delta)
+
+	velocity.x = current_horizontal.x
+	velocity.z = current_horizontal.y
 	
 	#spawn player after falling off
 	if global_position.y < -5.0:
@@ -112,6 +130,21 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	
+	if raycast.is_colliding():
+			var collider := raycast.get_collider()
+			if collider and collider.is_in_group("seat"):
+				seat = collider.get_parent()
+				found_seat = true
+				
+				var overlay_mat = seat.seat_mesh.material_overlay as ShaderMaterial
+				if overlay_mat:
+					overlay_mat.set_shader_parameter("outline_color", Color.WHITE)
+			else:
+				if found_seat:
+					var overlay_mat = seat.seat_mesh.material_overlay as ShaderMaterial
+					if overlay_mat:
+						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 	if Input.is_action_just_pressed("e"):
 		if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -139,8 +172,11 @@ func _physics_process(delta: float) -> void:
 						overlay_mat.set_shader_parameter("outline_color", Color.BLACK)
 				
 					
-			if collider and collider.is_in_group("card"):
-				pass
+			
 				
-		
 				
+func get_key():
+	player_has_key = true
+
+func remove_key():
+	player_has_key = false

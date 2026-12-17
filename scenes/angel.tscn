@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://cboe3mps0rnkw"]
+
+[ext_resource type="Script" uid="uid://mhmfikcq4pvi" path="res://scripts/angel.gd" id="1_fgtlr"]
+[ext_resource type="Texture2D" uid="uid://2d52o5ji3agq" path="res://art_assets/stick_figure.png" id="2_mtvsi"]
+
+[sub_resource type="Curve3D" id="Curve3D_nxi2q"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 11.917134, 2.1092267, 2.58, 0, 0, 0, -4.825, 0, 0, -0.9036565, 0.545, -14.764566, 1.67, 0, 0, -3.59, 0, 0, -8.230752, 2.006382, -0.26363897, 0, 0, 0, 9.315, 0, 0, 0.4470073, 0, 12.830045),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fgtlr"]
+radius = 2.008
+
+[node name="Angel" type="Node3D" unique_id=916714969]
+script = ExtResource("1_fgtlr")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1331364331]
+unique_name_in_owner = true
+curve = SubResource("Curve3D_nxi2q")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=801618236]
+unique_name_in_owner = true
+transform = Transform3D(0.80415624, -0.042996153, 0.59286094, -1.862645e-09, 0.9973803, 0.07233321, -0.594418, -0.05816719, 0.80204976, 11.917134, 2.1092267, 2.58)
+
+[node name="Area3D" type="Area3D" parent="Path3D/PathFollow3D" unique_id=1525405605]
+unique_name_in_owner = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Path3D/PathFollow3D/Area3D" unique_id=881167493]
+shape = SubResource("SphereShape3D_fgtlr")
+
+[node name="Sprite3D" type="Sprite3D" parent="Path3D/PathFollow3D" unique_id=53983173]
+transform = Transform3D(0.545, 0, 0, 0, 0.545, 0, 0, 0, 0.545, 0, 0, 0)
+billboard = 2
+texture = ExtResource("2_mtvsi")
+
+[connection signal="body_entered" from="Path3D/PathFollow3D/Area3D" to="." method="_on_area_3d_body_entered"]
