@@ -1,8 +1,8 @@
 [gd_scene format=4 uid="uid://b5n7jl623ld7e"]
 
-[ext_resource type="Script" uid="uid://vplkffb78c2n" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://vplkffb78c2n" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dbc780spcuwr0" path="res://art_assets/crosshair.png" id="2_g2els"]
-[ext_resource type="Script" uid="uid://dcpurhmft3fy7" path="res://art_assets/Character_rig/Character_rig_controler.gd" id="3_fjrip"]
+[ext_resource type="Script" uid="uid://dcpurhmft3fy7" path="res://scripts/Character_rig_controler.gd" id="3_fjrip"]
 [ext_resource type="Shader" uid="uid://il3a874dg5x1" path="res://art_assets/Character_rig/Character_rig_shader.gdshader" id="4_smehm"]
 [ext_resource type="Texture2D" uid="uid://bubt7ghw2nbkw" path="res://art_assets/Character_rig/Character rig_Character atlas preset.png" id="5_ur7pv"]
 [ext_resource type="Texture2D" uid="uid://c8dywo2virch7" path="res://art_assets/Character_rig/Character_atlases/Character atlas preset.png" id="6_y4r1p"]
@@ -2113,14 +2113,14 @@ bones/10/name = "Bone.008.L.001"
 bones/10/parent = 5
 bones/10/rest = Transform3D(1, 8.4703295e-22, -7.1054274e-15, -8.4703295e-22, 1, 7.105424e-15, 7.1054274e-15, -7.105424e-15, 1, 6.8238066e-08, 1.3980541, -0.2862112)
 bones/10/enabled = true
-bones/10/position = Vector3(6.8238066e-08, 1.3609118, -0.2862112)
+bones/10/position = Vector3(6.8238066e-08, 1.3443089, -0.2862112)
 bones/10/rotation = Quaternion(-3.552712e-15, -3.5527137e-15, -4.2351647e-22, 1)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "Bone.008.R.001"
 bones/11/parent = 5
 bones/11/rest = Transform3D(1, 8.077936e-28, -4.7683716e-07, 3.3881326e-21, 1, 7.105431e-15, 4.7683716e-07, -7.105431e-15, 1, -6.779783e-08, 1.3980541, 0.2843647)
 bones/11/enabled = true
-bones/11/position = Vector3(-6.779783e-08, 1.3609118, 0.2843647)
+bones/11/position = Vector3(-6.779783e-08, 1.3443089, 0.2843647)
 bones/11/rotation = Quaternion(-3.5527154e-15, -2.3841858e-07, 8.4703295e-22, 1)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/name = "Bone.006.L"

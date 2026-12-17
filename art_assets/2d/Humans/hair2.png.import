@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4inl3wb6ygqd"
-path.s3tc="res://.godot/imported/Shoes1.png-b805e6c138d3906dd667669c25ce3b1b.s3tc.ctex"
+uid="uid://dsk0b3ic6csh6"
+path.s3tc="res://.godot/imported/hair2.png-d82a3090f8b2f95ec9a55897b017a41e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art_assets/2d/Shoes1.png"
-dest_files=["res://.godot/imported/Shoes1.png-b805e6c138d3906dd667669c25ce3b1b.s3tc.ctex"]
+source_file="res://art_assets/2d/Humans/hair2.png"
+dest_files=["res://.godot/imported/hair2.png-d82a3090f8b2f95ec9a55897b017a41e.s3tc.ctex"]
 
 [params]
 

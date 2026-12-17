@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://buhq5m3e5wr32"
-path.s3tc="res://.godot/imported/cap.png-962463e007daac65aff31069017e273e.s3tc.ctex"
+uid="uid://cu7q8caes1071"
+path.s3tc="res://.godot/imported/hat.png-e75213befe3388234508f7c23e88ab17.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art_assets/2d/cap.png"
-dest_files=["res://.godot/imported/cap.png-962463e007daac65aff31069017e273e.s3tc.ctex"]
+source_file="res://art_assets/2d/Humans/hat.png"
+dest_files=["res://.godot/imported/hat.png-e75213befe3388234508f7c23e88ab17.s3tc.ctex"]
 
 [params]
 

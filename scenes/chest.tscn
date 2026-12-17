@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://dumvaa2ek38a"]
 
-[ext_resource type="Script" uid="uid://dc0q3dijrh6nt" path="res://scenes/chest.gd" id="1_gqd3d"]
+[ext_resource type="Script" uid="uid://dc0q3dijrh6nt" path="res://scripts/chest.gd" id="1_gqd3d"]
 [ext_resource type="Script" uid="uid://ch3ergty4nqpd" path="res://item_visuals_holder.gd" id="1_oii8l"]
 [ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="2_sy5e1"]
 [ext_resource type="Material" uid="uid://dnpox1yaecy8h" path="res://materials/Wood/wood.tres" id="3_kg5gm"]
@@ -11,6 +11,12 @@
 [sub_resource type="BoxShape3D" id="BoxShape3D_sy5e1"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_gqd3d"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_8me8i"]
+render_priority = 0
+shader = ExtResource("2_sy5e1")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0u0b7"]
 resource_name = "Material.002"
@@ -79,6 +85,12 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_bbx5o")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lfymr"]
+render_priority = 0
+shader = ExtResource("2_sy5e1")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_acs6i"]
 resource_name = "Material"
@@ -239,6 +251,12 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_dq4iu")
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ilhio"]
+render_priority = 0
+shader = ExtResource("2_sy5e1")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
+
 [sub_resource type="ArrayMesh" id="ArrayMesh_sac68"]
 _surfaces = [{
 "aabb": AABB(-1, 1.5975412, -1, 2, 0.46753252, 2),
@@ -270,6 +288,12 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_sac68")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_kg5gm"]
+render_priority = 0
+shader = ExtResource("2_sy5e1")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_seddp"]
 resource_name = "Material.004"
@@ -327,11 +351,13 @@ mesh = SubResource("BoxMesh_gqd3d")
 [node name="Metal casing" type="MeshInstance3D" parent="StaticBody3D" unique_id=122611930]
 transform = Transform3D(6.2944395e-08, 0, -0.48, 0, 0.48, 0, 0.48, 0, 6.2944395e-08, 0, -0.2636952, 0)
 material_override = ExtResource("5_w02o5")
+material_overlay = SubResource("ShaderMaterial_8me8i")
 mesh = SubResource("ArrayMesh_ilhio")
 
 [node name="Chest body" type="MeshInstance3D" parent="StaticBody3D" unique_id=534423425]
 transform = Transform3D(-0.48, 0, -4.196293e-08, 0, 0.48, 0, 4.196293e-08, 0, -0.48, 0, -0.26451343, 0)
 material_override = ExtResource("3_kg5gm")
+material_overlay = SubResource("ShaderMaterial_lfymr")
 mesh = SubResource("ArrayMesh_yhylo")
 
 [node name="PlayerDetector" type="Area3D" parent="." unique_id=1462699755]
@@ -387,11 +413,13 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.49109924, 0.49115527)
 [node name="Chest lid" type="MeshInstance3D" parent="LidHolder" unique_id=572332708]
 transform = Transform3D(6.2944395e-08, 0, -0.48, 0, 0.48, 0, 0.48, 0, 6.2944395e-08, 0, -0.7553313, -0.49628392)
 material_override = ExtResource("3_kg5gm")
+material_overlay = SubResource("ShaderMaterial_ilhio")
 mesh = SubResource("ArrayMesh_w02o5")
 
 [node name="Metal casing 2" type="MeshInstance3D" parent="LidHolder" unique_id=1412800126]
 transform = Transform3D(6.2944395e-08, 0, -0.48, 0, 0.48, 0, 0.48, 0, 6.2944395e-08, 0, -0.015785098, -0.49628392)
 material_override = ExtResource("5_w02o5")
+material_overlay = SubResource("ShaderMaterial_kg5gm")
 mesh = SubResource("ArrayMesh_kg5gm")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LidHolder" unique_id=1820595784]

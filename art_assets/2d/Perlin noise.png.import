@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://coim5fxk68cv0"
-path.s3tc="res://.godot/imported/TShirt3.png-c2e3b60e386656bfe08e1cba7130e3ba.s3tc.ctex"
+uid="uid://caqlig8o1ujn7"
+path.s3tc="res://.godot/imported/Perlin noise.png-7fde03cef12f3e280d542011daf8773d.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art_assets/2d/TShirt3.png"
-dest_files=["res://.godot/imported/TShirt3.png-c2e3b60e386656bfe08e1cba7130e3ba.s3tc.ctex"]
+source_file="res://art_assets/2d/Perlin noise.png"
+dest_files=["res://.godot/imported/Perlin noise.png-7fde03cef12f3e280d542011daf8773d.s3tc.ctex"]
 
 [params]
 

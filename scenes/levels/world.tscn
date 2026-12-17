@@ -1196,7 +1196,7 @@ transform = Transform3D(-0.16174161, 0, 0.98683316, 0, 1, 0, -0.98683316, 0, -0.
 [node name="Chests" type="Node" parent="." unique_id=1924900416]
 
 [node name="Chest" parent="Chests" unique_id=316353014 instance=ExtResource("9_f1v6p")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.831049, 0.46337867, 0.5995413)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4164734, 0.25238836, 0.97795343)
 
 [node name="Chest2" parent="Chests" unique_id=1874119438 instance=ExtResource("9_f1v6p")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.871903, 29.88763, 30.025661)

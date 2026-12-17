@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://w3idivmi0rla"
-path.s3tc="res://.godot/imported/pants2.png-40547e178fe15815eacc5d6c8fa36566.s3tc.ctex"
+uid="uid://dqx0htewbwk64"
+path.s3tc="res://.godot/imported/TShirt4png.png-7b832d00d175c481f7681b11f69b28c3.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://art_assets/2d/pants2.png"
-dest_files=["res://.godot/imported/pants2.png-40547e178fe15815eacc5d6c8fa36566.s3tc.ctex"]
+source_file="res://art_assets/2d/Humans/TShirt4png.png"
+dest_files=["res://.godot/imported/TShirt4png.png-7b832d00d175c481f7681b11f69b28c3.s3tc.ctex"]
 
 [params]
 

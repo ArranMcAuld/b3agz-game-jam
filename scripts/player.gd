@@ -7,8 +7,6 @@ extends CharacterBody3D
 @export var Player_rig : Node3D
 
 @export var animation_tree : AnimationTree
-
-
 @onready var state_machine: AnimationNodeStateMachinePlayback = animation_tree.get("parameters/playback")
 
 var player_has_key = false

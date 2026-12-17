@@ -104,6 +104,7 @@ static func Set_talking_speed(speed :int) -> void:
 
 static func Set_emotion(emotion :int) -> void:
 	Current_emotion = emotion
+	Mouth_object_mat.set_shader_parameter("mouth_type", emotion)
 	
 	#TODO Make Eyebrows move into correct positions
 
