@@ -2,6 +2,7 @@ extends Node2D
 
 
 func _ready() -> void:
+	Globals.in_tutorial = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 	%DeathMessageLabel.text = Globals.lose_reason

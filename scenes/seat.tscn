@@ -1364,6 +1364,18 @@ emission_enabled = true
 emission = Color(0.7372549, 0, 0.06666667, 1)
 emission_energy_multiplier = 0.64
 
+[sub_resource type="QuadMesh" id="QuadMesh_vh303"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_verva"]
+emission_enabled = true
+emission = Color(0, 0.645157, 0.5833898, 1)
+emission_energy_multiplier = 16.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b07jw"]
+emission_enabled = true
+emission = Color(0.41960698, 0.035731558, 0, 1)
+emission_energy_multiplier = 9.24
+
 [node name="Seat" type="Node3D" unique_id=1538039176 node_paths=PackedStringArray("camera", "seat_mesh", "button_mesh", "button_base_mesh", "canvas", "lever_base_mesh", "lever_base2_mesh", "lever_mesh", "lever_ball_mesh", "left_points", "right_points", "heaven_enter_point", "hell_enter_point") groups=["seat"]]
 script = ExtResource("1_epv31")
 camera = NodePath("Camera3D")
@@ -1558,7 +1570,7 @@ metadata/extras = {
 }
 
 [node name="LeftAndRightPoints" type="Node3D" parent="." unique_id=779025554]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7323217, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2998272, 0)
 
 [node name="Right1" type="Node3D" parent="LeftAndRightPoints" unique_id=602678792]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, -11)
@@ -1685,6 +1697,7 @@ metadata/extras = {
 }
 
 [node name="Fence" type="Node3D" parent="." unique_id=1563323256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.13478613, 0)
 
 [node name="Fence pilar" type="Node3D" parent="Fence" unique_id=448881727]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -4.018226, 0, -10.245758)
@@ -1966,6 +1979,7 @@ size = Vector3(5.0493164, 4.0828934, 0.365)
 
 [node name="Fence 7" type="CSGBox3D" parent="Fence" unique_id=1606223533]
 transform = Transform3D(0.4096, 0, 0, 0, 0.4096, 0, 0, 0, 0.4096, -850.1774, 1.3005314, 1.5042415)
+visible = false
 material_override = ExtResource("11_g0nsq")
 material_overlay = SubResource("ShaderMaterial_4r1vh")
 use_collision = true
@@ -1980,6 +1994,7 @@ size = Vector3(5.0493164, 4.0828934, 0.365)
 
 [node name="Fence 8" type="CSGBox3D" parent="Fence" unique_id=1467792235]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 913.51044, 1.3017044, 1.5470018)
+visible = false
 material_override = ExtResource("11_g0nsq")
 material_overlay = SubResource("ShaderMaterial_favnl")
 use_collision = true
@@ -2151,7 +2166,7 @@ unique_name_in_owner = true
 transform = Transform3D(1.9106854e-16, 4.371139e-09, 0.1, 0.1, -4.371139e-09, 0, 4.371139e-09, 0.1, -4.371139e-09, -3.3026862, 1.0423497, -3.9896495)
 visible = false
 
-[node name="Cylinder" parent="The Key" index="0" unique_id=1051545515]
+[node name="Cylinder" parent="The Key" index="0" unique_id=128888741]
 surface_material_override/0 = ExtResource("21_muwgx")
 
 [node name="Right" type="Node3D" parent="." unique_id=2056283541]
@@ -2159,6 +2174,16 @@ transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 1, 2.0844543, 1.4214247,
 
 [node name="Left" type="Node3D" parent="." unique_id=1868799905]
 transform = Transform3D(0.9999998, 0, 0, 0, 1, 0, 0, 0, 1, -2.0844543, 1.4214247, -6.504986)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1045955055]
+transform = Transform3D(-9.266814e-08, 0, 2.12, 0, 5.405, 0, -2.12, 0, -9.266814e-08, -4.145565, 0.2007721, -6.473647)
+mesh = SubResource("QuadMesh_vh303")
+surface_material_override/0 = SubResource("StandardMaterial3D_verva")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=262486006]
+transform = Transform3D(-9.266814e-08, 0, -2.12, 0, 5.405, 0, 2.12, 0, -9.266814e-08, 3.873456, 0.14714426, -6.473647)
+mesh = SubResource("QuadMesh_vh303")
+surface_material_override/0 = SubResource("StandardMaterial3D_b07jw")
 
 [connection signal="focus_entered" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_entered"]
 [connection signal="focus_exited" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_exited"]

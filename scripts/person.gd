@@ -35,8 +35,8 @@ var persons_name : String
 
 var male : bool   #true = male    false = female
 
-var type_of_statement : Array[String] = ["saved" , "helped", "was charged for", "rescued", "scammed", "frequency", "frequency", "frequency", "was charged for"]
-var rated_type_of_statement : Array[float] = [3, 1.5, -2, 2, -1, 1, 1, 1, -2]
+var type_of_statement : Array[String] = ["saved" , "helped", "was charged for", "rescued", "scammed", "frequency"]
+var rated_type_of_statement : Array[float] = [3, 1.5, -2, 2, -1, 0.4]
 
 # for people when it needs to start with "their" so for example their family or their Mom
 var people : Array[String] = ["whole family", "Dad", "Mom", "sister", "brother", "friend", "nemesis", "arch enemy", "pet dog", "pet cat", "pet hamster", "pet goldfish", "best friend", "aunt", "uncle", "grandpa", "grandma", "roommate", "cousin", "pet lizard", "pet parrot", "rival", "neighbor"]

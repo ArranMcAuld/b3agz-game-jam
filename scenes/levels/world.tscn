@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://ccdyoewc5mgg6" path="res://art_assets/2d/images.png" id="12_8c33x"]
 [ext_resource type="Texture2D" uid="uid://cigtdjmc4ti3u" path="res://art_assets/2d/person.png" id="13_y40x4"]
 [ext_resource type="Texture2D" uid="uid://5vm84qggy80m" path="res://art_assets/2d/SpeechBubble.png" id="14_q418o"]
+[ext_resource type="PackedScene" uid="uid://corgiixm63es4" path="res://art_assets/3d/BigCloud.blend" id="18_gs7m4"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tsias"]
 sky_top_color = Color(0.49372035, 0.8476725, 0.98371583, 1)
@@ -55,6 +56,17 @@ shader = ExtResource("6_0lift")
 shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
 shader_parameter/outline_width = 0.062000002945
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btahq"]
+render_priority = 0
+shader = ExtResource("6_0lift")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cjxf"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.29
+
 [node name="World" type="Node3D" unique_id=1817868980 node_paths=PackedStringArray("tutorial_scenes")]
 process_mode = 3
 script = ExtResource("1_mmplq")
@@ -64,10 +76,18 @@ tutorial_scenes = [NodePath("CanvasForTutorial/CanvasLayer"), NodePath("CanvasFo
 environment = SubResource("Environment_lfyvx")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1613310148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8119941, -0.26831055, -597.1787)
+transform = Transform3D(0.16130142, 0, 0.709214, 0, 1, 0, -0.16226709, 0, 0.70499325, -10.078199, -0.26831055, -18.56874)
+visible = false
 material_override = SubResource("StandardMaterial3D_px3xn")
 use_collision = true
-size = Vector3(3927.9355, 0.4633789, 1197.4268)
+size = Vector3(100, 0.463, 50)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1260102141]
+transform = Transform3D(0.16130142, 0, 0.709214, 0, 1, 0, -0.16226709, 0, 0.70499325, -2.78375, -0.26831055, -21.47848)
+visible = false
+material_override = SubResource("StandardMaterial3D_px3xn")
+use_collision = true
+size = Vector3(100, 0.463, 50)
 
 [node name="CharacterBody3D" parent="." unique_id=714005319 instance=ExtResource("3_lfyvx")]
 unique_name_in_owner = true
@@ -1682,3 +1702,12 @@ metadata/_edit_use_anchors_ = true
 position = Vector2(788.1373, 320.87112)
 scale = Vector2(-0.42935738, 0.33931485)
 texture = ExtResource("14_q418o")
+
+[node name="BigCloud" parent="." unique_id=620699993 instance=ExtResource("18_gs7m4")]
+transform = Transform3D(0.06555955, 0, 0.6969232, 0, 0.7, 0, -0.6969232, 0, 0.06555955, 0.08513069, -1.6901424, -4.141164)
+
+[node name="Icosphere_001" parent="BigCloud" index="0" unique_id=705352803]
+material_overlay = SubResource("ShaderMaterial_btahq")
+surface_material_override/0 = SubResource("StandardMaterial3D_8cjxf")
+
+[editable path="BigCloud"]

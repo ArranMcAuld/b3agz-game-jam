@@ -7,7 +7,7 @@ func _ready() -> void:
 	quit_button.pressed.connect(quit_button_pressed)
 
 func start_button_pressed():
-	get_tree().change_scene_to_file("res://scenes/levels/world.tscn")
+	get_tree().change_scene_to_file("res://scenes/levels/loading_scene.tscn")
 
 func quit_button_pressed():
 	get_tree().quit()

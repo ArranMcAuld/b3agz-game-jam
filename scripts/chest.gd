@@ -34,11 +34,13 @@ func _on_item_pickup_body_entered(body: Node3D) -> void:
 					%Key.visible = false
 					body.get_key()
 					%GetItemSFX.play()
+					chest_looted = true
 					
 			else:
 				%GetItemSFX.play()
 				%ExtraDoubleJumpIcon.visible = false
 				body.MAX_JUMPS += 1
 				body.jumps += 1
-			chest_looted = true
+				chest_looted = true
+			
 		
