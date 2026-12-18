@@ -83,7 +83,7 @@ visible = false
 [node name="Clothing" type="Node3D" parent="." unique_id=1932974624]
 
 [node name="TShirt1Holder" type="Node3D" parent="Clothing" unique_id=1588383714]
-transform = Transform3D(0.19602832, 0, 0, 0, 0.14743845, 0, 0, 0, 0.29, 0.074190244, 0.41911703, 0.01044336)
+transform = Transform3D(0.206, 0, 0, 0, 0.155, 0, 0, 0, 0.305, 0.074190244, 0.28350165, 0.01044336)
 script = ExtResource("4_kiup0")
 
 [node name="Sprite3D" type="Sprite3D" parent="Clothing/TShirt1Holder" unique_id=307777595]
@@ -127,7 +127,7 @@ alpha_cut = 1
 texture = ExtResource("11_mdp4j")
 
 [node name="HatHolder" type="Node3D" parent="Clothing" unique_id=676830003]
-transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0.05106309, 1.1235638, 0.025071055)
+transform = Transform3D(0.255, 0, 0, 0, 0.255, 0, 0, 0, 0.255, 0.05106309, 1.0033605, 0.025071055)
 script = ExtResource("4_kiup0")
 how_many_possibilities_of_not_choosing_anything = 3
 
@@ -146,7 +146,7 @@ alpha_cut = 1
 texture = ExtResource("13_kiup0")
 
 [node name="HairHolder" type="Node3D" parent="Clothing" unique_id=2097871872]
-transform = Transform3D(0.245, 0, 0, 0, 0.245, 0, 0, 0, 0.245, 0.09723517, 1.1032338, 0.019334376)
+transform = Transform3D(0.245, 0, 0, 0, 0.245, 0, 0, 0, 0.245, 0.09723517, 0.93531007, 0.019334376)
 script = ExtResource("16_usdqe")
 colors = Array[Color]([Color(0.97015995, 0.785251, 0.24263462, 1), Color(0.25133324, 0.096391104, 0, 1), Color(0.13788661, 0.08053359, 0.055832386, 1), Color(0.6703724, 0.33312553, 0.057796866, 1)])
 
