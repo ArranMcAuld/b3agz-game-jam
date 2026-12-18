@@ -20,7 +20,7 @@ func _ready() -> void:
 	Character_rig_script.Load_character_atlas("res://art_assets/Character_rig/Character_atlases/Angel character rig atlas.png")
 	Character_rig_script.Set_emotion(Character_rig_script.Character_rig_emotions.Angry)
 	
-	state_machine.travel("Fly anim angels")
+	#state_machine.travel("Fly anim angels")
 
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player") and body is CharacterBody3D:
