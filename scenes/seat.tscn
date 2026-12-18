@@ -1136,6 +1136,14 @@ heightmap_enabled = true
 heightmap_texture = ExtResource("14_uurg6")
 uv1_scale = Vector3(42, 42, 42)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2e4np"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 5.3
+disable_receive_shadows = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_vh303"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_md5tm"]
 render_priority = 0
 shader = ExtResource("2_dmy32")
@@ -2101,6 +2109,105 @@ material_override = SubResource("StandardMaterial3D_onhjb")
 use_collision = true
 size = Vector3(2829.7302, 1816.6923, 0.365)
 
+[node name="Fence pilar15" type="Node3D" parent="Fence" unique_id=681609856]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 1.5908889, 0, -21.022802)
+
+[node name="Cube" type="MeshInstance3D" parent="Fence/Fence pilar15" unique_id=1642113349]
+material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_3v0pb")
+mesh = SubResource("ArrayMesh_hmwy5")
+
+[node name="Cube_001" type="MeshInstance3D" parent="Fence/Fence pilar15" unique_id=1135686354]
+material_override = ExtResource("11_hmwy5")
+material_overlay = SubResource("ShaderMaterial_3sbhb")
+mesh = SubResource("ArrayMesh_g0nsq")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Fence/Fence pilar15" unique_id=901549767]
+material_override = ExtResource("11_3akte")
+material_overlay = SubResource("ShaderMaterial_g5pq8")
+mesh = SubResource("ArrayMesh_enq7b")
+
+[node name="Fence pilar16" type="Node3D" parent="Fence" unique_id=639151262]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -2.0300715, 0, -21.022802)
+
+[node name="Cube" type="MeshInstance3D" parent="Fence/Fence pilar16" unique_id=2114130424]
+material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_3v0pb")
+mesh = SubResource("ArrayMesh_hmwy5")
+
+[node name="Cube_001" type="MeshInstance3D" parent="Fence/Fence pilar16" unique_id=1290369806]
+material_override = ExtResource("11_hmwy5")
+material_overlay = SubResource("ShaderMaterial_3sbhb")
+mesh = SubResource("ArrayMesh_g0nsq")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Fence/Fence pilar16" unique_id=1660876950]
+material_override = ExtResource("11_3akte")
+material_overlay = SubResource("ShaderMaterial_g5pq8")
+mesh = SubResource("ArrayMesh_enq7b")
+
+[node name="Fence pilar17" type="Node3D" parent="Fence" unique_id=1605091486]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 1.5908891, 0, -28.990065)
+
+[node name="Cube" type="MeshInstance3D" parent="Fence/Fence pilar17" unique_id=637023163]
+material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_3v0pb")
+mesh = SubResource("ArrayMesh_hmwy5")
+
+[node name="Cube_001" type="MeshInstance3D" parent="Fence/Fence pilar17" unique_id=1177142383]
+material_override = ExtResource("11_hmwy5")
+material_overlay = SubResource("ShaderMaterial_3sbhb")
+mesh = SubResource("ArrayMesh_g0nsq")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Fence/Fence pilar17" unique_id=1260478653]
+material_override = ExtResource("11_3akte")
+material_overlay = SubResource("ShaderMaterial_g5pq8")
+mesh = SubResource("ArrayMesh_enq7b")
+
+[node name="Fence pilar18" type="Node3D" parent="Fence" unique_id=979086578]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -2.030071, 0, -28.990065)
+
+[node name="Cube" type="MeshInstance3D" parent="Fence/Fence pilar18" unique_id=1686843829]
+material_override = ExtResource("11_g0nsq")
+material_overlay = SubResource("ShaderMaterial_3v0pb")
+mesh = SubResource("ArrayMesh_hmwy5")
+
+[node name="Cube_001" type="MeshInstance3D" parent="Fence/Fence pilar18" unique_id=1016004155]
+material_override = ExtResource("11_hmwy5")
+material_overlay = SubResource("ShaderMaterial_3sbhb")
+mesh = SubResource("ArrayMesh_g0nsq")
+
+[node name="Cube_003" type="MeshInstance3D" parent="Fence/Fence pilar18" unique_id=772389566]
+material_override = ExtResource("11_3akte")
+material_overlay = SubResource("ShaderMaterial_g5pq8")
+mesh = SubResource("ArrayMesh_enq7b")
+
+[node name="Gates2" type="MeshInstance3D" parent="Fence" unique_id=1594002]
+transform = Transform3D(-1.2300979e-08, 0, -0.24100001, 0, 0.24100001, 0, 0.28141358, 0, -1.0534445e-08, 0.9819432, 0.26674145, -25.167322)
+material_override = ExtResource("11_hmwy5")
+mesh = SubResource("ArrayMesh_57oxu")
+metadata/extras = {
+"yp_decal": {}
+}
+
+[node name="Welcome sign" type="Label3D" parent="Fence/Gates2" unique_id=124298698]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.251823, 11.431302, 5.341648)
+outline_modulate = Color(0.32110652, 0.30952, 0.2881909, 1)
+text = "Welcome!"
+font_size = 240
+outline_size = 44
+
+[node name="Entrance sign" type="Label3D" parent="Fence/Gates2" unique_id=993151263]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -12.261422, 11.431302, 5.341648)
+outline_modulate = Color(0.55880857, 0.5595907, 0.57602227, 1)
+text = "Entrance"
+font_size = 261
+outline_size = 43
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Fence/Gates2" unique_id=1219965249]
+transform = Transform3D(1.3707273e-14, 1, 2.1965673e-07, -7.0030537, 6.513062e-16, 2.1965678e-07, 3.5744583e-07, -5.104137e-08, 4.303501, -13.205109, 3.304772, 5.0489845)
+material_override = SubResource("StandardMaterial3D_2e4np")
+mesh = SubResource("PlaneMesh_vh303")
+
 [node name="PlatformingMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1417298224]
 unique_name_in_owner = true
 process_mode = 3
@@ -2166,7 +2273,7 @@ unique_name_in_owner = true
 transform = Transform3D(1.9106854e-16, 4.371139e-09, 0.1, 0.1, -4.371139e-09, 0, 4.371139e-09, 0.1, -4.371139e-09, -3.3026862, 1.0423497, -3.9896495)
 visible = false
 
-[node name="Cylinder" parent="The Key" index="0" unique_id=128888741]
+[node name="Cylinder" parent="The Key" index="0" unique_id=2030229118]
 surface_material_override/0 = ExtResource("21_muwgx")
 
 [node name="Right" type="Node3D" parent="." unique_id=2056283541]
