@@ -2650,7 +2650,17 @@ _data = {
 &"Walk": SubResource("Animation_isgsq")
 }
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_och72"]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_dum8j"]
+animation = &"Fly anim angels"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_2cdm1"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_cfeur"]
+"states/Fly anim angels/node" = SubResource("AnimationNodeAnimation_dum8j")
+"states/Fly anim angels/position" = Vector2(486, 48)
+transitions = ["Start", "Fly anim angels", SubResource("AnimationNodeStateMachineTransition_2cdm1")]
+graph_offset = Vector2(-386, -19)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5l0u"]
 render_priority = 0
@@ -2674,7 +2684,7 @@ curve = SubResource("Curve3D_nxi2q")
 
 [node name="PathFollow3D" type="PathFollow3D" parent="Path3D" unique_id=801618236]
 unique_name_in_owner = true
-transform = Transform3D(0.80415624, -0.04299609, 0.59286094, -1.862645e-09, 0.9973789, 0.07233321, -0.594418, -0.058167107, 0.80204976, 11.917134, 2.1092267, 2.58)
+transform = Transform3D(0.80415624, -0.042996086, 0.59286094, -1.862645e-09, 0.99737877, 0.07233321, -0.594418, -0.0581671, 0.80204976, 11.917134, 2.1092267, 2.58)
 
 [node name="Area3D" type="Area3D" parent="Path3D/PathFollow3D" unique_id=1525405605]
 unique_name_in_owner = true
@@ -3142,7 +3152,7 @@ skeleton = NodePath("..")
 libraries/ = SubResource("AnimationLibrary_tybi7")
 
 [node name="AnimationTree" type="AnimationTree" parent="Path3D/PathFollow3D/Area3D/Character rig" unique_id=703150639]
-tree_root = SubResource("AnimationNodeAnimation_och72")
+tree_root = SubResource("AnimationNodeStateMachine_cfeur")
 anim_player = NodePath("../AnimationPlayer")
 
 [node name="Forcefield" type="MeshInstance3D" parent="Path3D/PathFollow3D/Area3D" unique_id=846377868]

@@ -11,6 +11,8 @@ extends CharacterBody3D
 
 var player_has_key = false
 
+var player_has_had_key_before : bool = false
+
 
 var knockback: Vector3 = Vector3.ZERO
 
@@ -62,6 +64,9 @@ func _physics_process(delta: float) -> void:
 	
 	if player_has_key:
 		%KeyAttachment.visible = true
+		if !player_has_had_key_before: 
+			player_has_had_key_before = true
+			get_tree().current_scene.tutorial_step(3)
 	else:
 		%KeyAttachment.visible = false
 	

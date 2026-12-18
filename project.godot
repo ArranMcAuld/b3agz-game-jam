@@ -14,6 +14,10 @@ config/name="Ba3gz Game Jam"
 run/main_scene="uid://e8c05iwbpx8a"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
+[autoload]
+
+Globals="*uid://dyks026emml45"
+
 [display]
 
 window/stretch/mode="canvas_items"

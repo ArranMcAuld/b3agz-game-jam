@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://dfpanwrcr4xfc"]
+
+[ext_resource type="Script" uid="uid://daxgitfdvkqiu" path="res://scripts/lose_screen.gd" id="1_5ma5d"]
+
+[node name="LoseScreen" type="Node2D" unique_id=2117980295]
+script = ExtResource("1_5ma5d")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1108068409]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=718978498]
+offset_left = -2993.0
+offset_top = -1051.0
+offset_right = 4225.0
+offset_bottom = 2348.0
+color = Color(0, 0, 0, 1)
+
+[node name="LoseText" type="Label" parent="CanvasLayer" unique_id=977627780]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -233.0
+offset_top = -168.0
+offset_right = 245.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 102
+text = "YOU LOST"
+
+[node name="DeathMessageLabel" type="Label" parent="CanvasLayer" unique_id=362723383]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = -10.0
+offset_right = 153.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "You must maintain an accuracy of more than 70%"
+
+[node name="Restart" type="Button" parent="CanvasLayer" unique_id=627117430]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = 77.0
+offset_right = 119.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "RESTART"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=75299765]
+
+[connection signal="pressed" from="CanvasLayer/Restart" to="." method="_on_restart_pressed"]

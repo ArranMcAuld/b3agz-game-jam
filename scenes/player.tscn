@@ -1979,6 +1979,7 @@ streams_count = 1
 stream_0/stream = ExtResource("9_d2wvv")
 
 [node name="CharacterBody3D" type="CharacterBody3D" unique_id=714005319 node_paths=PackedStringArray("camera", "double_jump_particles", "raycast", "Player_rig", "animation_tree") groups=["player"]]
+process_mode = 1
 script = ExtResource("1_3vyb7")
 camera = NodePath("CamHolder")
 double_jump_particles = NodePath("DoubleJumpParticles")
@@ -2113,14 +2114,14 @@ bones/10/name = "Bone.008.L.001"
 bones/10/parent = 5
 bones/10/rest = Transform3D(1, 8.4703295e-22, -7.1054274e-15, -8.4703295e-22, 1, 7.105424e-15, 7.1054274e-15, -7.105424e-15, 1, 6.8238066e-08, 1.3980541, -0.2862112)
 bones/10/enabled = true
-bones/10/position = Vector3(6.8238066e-08, 1.3443089, -0.2862112)
+bones/10/position = Vector3(6.8238066e-08, 1.3609118, -0.2862112)
 bones/10/rotation = Quaternion(-3.552712e-15, -3.5527137e-15, -4.2351647e-22, 1)
 bones/10/scale = Vector3(1, 1, 1)
 bones/11/name = "Bone.008.R.001"
 bones/11/parent = 5
 bones/11/rest = Transform3D(1, 8.077936e-28, -4.7683716e-07, 3.3881326e-21, 1, 7.105431e-15, 4.7683716e-07, -7.105431e-15, 1, -6.779783e-08, 1.3980541, 0.2843647)
 bones/11/enabled = true
-bones/11/position = Vector3(-6.779783e-08, 1.3443089, 0.2843647)
+bones/11/position = Vector3(-6.779783e-08, 1.3609118, 0.2843647)
 bones/11/rotation = Quaternion(-3.5527154e-15, -2.3841858e-07, 8.4703295e-22, 1)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/name = "Bone.006.L"

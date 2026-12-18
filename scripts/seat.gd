@@ -18,6 +18,8 @@ var lever_back : bool = true
 var can_use_lever : bool = true
 var can_press_button : bool = true
 
+var has_entered_seat_before = false
+
 var correct_people : int # the number of people that had a higher score but were still sent to hell/lower score and sent to heaven, number of times the right decision was made
 var incorrect_people : int
 
@@ -69,6 +71,8 @@ func _ready() -> void:
 			people_right[i].put_on_left(false) 
 			people_right[i].show_label(false)
 		
+	people_left[0].label.visible = false
+	people_right[0].label.visible = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
@@ -86,7 +90,15 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 	
 		
 	if into_seat:
+		
+		
+		
+		
 		if player.player_has_key:
+			if !has_entered_seat_before:
+				get_tree().current_scene.tutorial_step(4)
+			people_left[0].label.visible = true
+			people_right[0].label.visible = true
 			key_in_sequence()
 			%KeyUsedSound.play()
 			player.remove_key()
@@ -107,6 +119,12 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 			%KeyDeclinedSound.play()	
 			
 	else:
+		
+		if !has_entered_seat_before:
+				has_entered_seat_before = true
+				get_tree().current_scene.tutorial_step(7)
+		people_left[0].label.visible = false
+		people_right[0].label.visible = false
 		player.process_mode = Node.PROCESS_MODE_ALWAYS
 		player.visible = true
 			
@@ -289,7 +307,8 @@ func key_in_sequence():
 	
 	#start timer 1 minute
 	timer = Timer.new()
-	timer.wait_time = 60.0
+	timer.process_mode = Node.PROCESS_MODE_PAUSABLE
+	timer.wait_time = 120.0
 	timer.one_shot = true
 	timer.autostart = true
 	
