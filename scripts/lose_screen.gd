@@ -2,6 +2,8 @@ extends Node2D
 
 
 func _ready() -> void:
+	
+	%AudioStreamPlayer.play()
 	Globals.in_tutorial = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED

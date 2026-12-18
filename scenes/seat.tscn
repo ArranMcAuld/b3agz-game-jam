@@ -24,6 +24,9 @@
 [ext_resource type="Texture2D" uid="uid://c30vdcptsa1i3" path="res://art_assets/2d/Wood/wood_texture_normal.png" id="19_mhpik"]
 [ext_resource type="PackedScene" uid="uid://bxc18ayy0tymh" path="res://art_assets/3d/The Key.fbx" id="20_mhpik"]
 [ext_resource type="Material" uid="uid://b7l12u67j1g34" path="res://materials/Gold.tres" id="21_muwgx"]
+[ext_resource type="AudioStream" uid="uid://b52o1p00fooeq" path="res://sfx/Ding.mp3" id="25_favnl"]
+[ext_resource type="AudioStream" uid="uid://btn0fmujtdqpr" path="res://sfx/Wrong.mp3" id="26_4r1vh"]
+[ext_resource type="AudioStream" uid="uid://xwour723gl8u" path="res://sfx/TimerUpSFX.mp3" id="27_4r1vh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_enq7b"]
 render_priority = 0
@@ -2184,6 +2187,19 @@ surface_material_override/0 = SubResource("StandardMaterial3D_verva")
 transform = Transform3D(-9.266814e-08, 0, -2.12, 0, 5.405, 0, 2.12, 0, -9.266814e-08, 3.873456, 0.14714426, -6.473647)
 mesh = SubResource("QuadMesh_vh303")
 surface_material_override/0 = SubResource("StandardMaterial3D_b07jw")
+
+[node name="CorrectSFX" type="AudioStreamPlayer" parent="." unique_id=1810719544]
+unique_name_in_owner = true
+stream = ExtResource("25_favnl")
+
+[node name="IncorrectSFX" type="AudioStreamPlayer" parent="." unique_id=1326271641]
+unique_name_in_owner = true
+stream = ExtResource("26_4r1vh")
+
+[node name="TimerUpSFX" type="AudioStreamPlayer" parent="." unique_id=1434487207]
+unique_name_in_owner = true
+stream = ExtResource("27_4r1vh")
+volume_db = 1.025
 
 [connection signal="focus_entered" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_entered"]
 [connection signal="focus_exited" from="Camera3D/CanvasLayer/Button" to="." method="_on_button_focus_exited"]

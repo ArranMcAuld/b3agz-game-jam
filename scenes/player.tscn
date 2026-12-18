@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://sxwsnjhbxuxq" path="res://sfx/jump.wav" id="8_y4r1p"]
 [ext_resource type="AudioStream" uid="uid://ba0rxo8lbxj8f" path="res://sfx/double jump.wav" id="9_d2wvv"]
 [ext_resource type="AudioStream" uid="uid://b0gi0kir8e7xc" path="res://sfx/walk2.wav" id="10_3v2ag"]
+[ext_resource type="AudioStream" uid="uid://dsf6myl3fkypl" path="res://sfx/Poof2.ogg" id="12_3v2ag"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
@@ -2518,3 +2519,7 @@ unique_name_in_owner = true
 stream = ExtResource("10_3v2ag")
 volume_db = 15.369
 autoplay = true
+
+[node name="PoofSFX" type="AudioStreamPlayer" parent="." unique_id=2094098200]
+unique_name_in_owner = true
+stream = ExtResource("12_3v2ag")

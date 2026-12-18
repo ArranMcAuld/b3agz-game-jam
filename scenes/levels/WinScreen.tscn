@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://dmfmvb2cbwm3k"]
+
+[ext_resource type="Script" uid="uid://drvocx4qj4554" path="res://scenes/levels/win_screen.gd" id="1_ejph0"]
+[ext_resource type="AudioStream" uid="uid://c55jf7iwg64wa" path="res://sfx/win ending.wav" id="2_4cxmv"]
+[ext_resource type="AudioStream" uid="uid://2rmimel1conh" path="res://sfx/Final angelic title screen.ogg" id="3_a1a1l"]
+
+[node name="WinScreen" type="Node2D" unique_id=793645255]
+script = ExtResource("1_ejph0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1393261864]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=735117391]
+offset_left = -2993.0
+offset_top = -1051.0
+offset_right = 4225.0
+offset_bottom = 2348.0
+color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
+
+[node name="LoseText" type="Label" parent="CanvasLayer" unique_id=1472105996]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -233.0
+offset_top = -168.0
+offset_right = 245.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 102
+text = "YOU WON"
+metadata/_edit_use_anchors_ = true
+
+[node name="DeathMessageLabel" type="Label" parent="CanvasLayer" unique_id=1007753444]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -153.0
+offset_top = -10.0
+offset_right = 153.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 25
+text = "You have succesfully disrupted heaven!"
+metadata/_edit_use_anchors_ = true
+
+[node name="Restart" type="Button" parent="CanvasLayer" unique_id=2096231819]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -118.0
+offset_top = 77.0
+offset_right = 119.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 42
+text = "PLAY AGAIN"
+metadata/_edit_use_anchors_ = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1585206234]
+unique_name_in_owner = true
+stream = ExtResource("2_4cxmv")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=12883915]
+unique_name_in_owner = true
+stream = ExtResource("3_a1a1l")
+
+[connection signal="pressed" from="CanvasLayer/Restart" to="." method="_on_restart_pressed"]

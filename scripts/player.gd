@@ -13,6 +13,8 @@ var player_has_key = false
 
 var player_has_had_key_before : bool = false
 
+var previously_ungrounded = false
+
 
 var knockback: Vector3 = Vector3.ZERO
 
@@ -60,7 +62,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _physics_process(delta: float) -> void:
-	print(player_has_key)
+	
+	
+	
+	if previously_ungrounded:
+		if is_on_floor():
+			%PoofSFX.play()
+			double_jump_particles.restart()
+		
+	if not is_on_floor():
+		previously_ungrounded = true
+	if is_on_floor():
+		previously_ungrounded = false
+	
 	
 	if player_has_key:
 		%KeyAttachment.visible = true

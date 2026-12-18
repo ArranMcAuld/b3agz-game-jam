@@ -3,7 +3,7 @@ extends Node
 var score : int = 0
 var current_quota : int = 3
 var quota_index : int = 0
-var all_quotas : Array[int] = [3,7,13,21,31,43]
+var all_quotas : Array[int] = [3,7,13,20,28,37,50]
 var time_per_quota : float = 300
 var incorrect_score : int = 0
 
@@ -41,6 +41,9 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	
+	if quota_index == 6:
+		get_tree().change_scene_to_file("res://scenes/levels/WinScreen.tscn")
+	
 	if Input.is_action_just_pressed("e"):
 		if can_click_to_skip and currently_on_tutorial:
 			exit_tutorial_scene()
@@ -58,14 +61,14 @@ func _process(delta: float) -> void:
 		%AccuracyPercent.text = str(accuracy) + "%"
 	if score == current_quota:
 		#do the pop up
-		if accuracy > 69:
+		if accuracy > 59:
 			quota_index += 1
 			current_quota = all_quotas[quota_index]
 			restart_timer()
 		else:
 			
 			
-			lose("You were not accurate enough. You need to have an accuracy over 70% by the end of each quota.")
+			lose("You were not accurate enough. You need to have an accuracy over 60% by the end of each quota.")
 			
 	
 

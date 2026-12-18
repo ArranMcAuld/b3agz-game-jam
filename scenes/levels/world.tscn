@@ -1665,7 +1665,7 @@ text = "I have set you a quota of how many \"worse\" people
 I want you to send in, to invade heaven. 
 You will have 5 minutes to meet my quota.
 MAKE SURE YOU MEET THE QUOTA
-Ohh and keep your accuracy above 70%"
+Ohh and keep your accuracy above 60%"
 metadata/_edit_use_anchors_ = true
 
 [node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer7" unique_id=1987844406]
