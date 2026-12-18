@@ -1070,6 +1070,18 @@ shader = ExtResource("2_dmy32")
 shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
 shader_parameter/outline_width = 0.1470000069825
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_onhjb"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_favnl"]
+render_priority = 0
+shader = ExtResource("2_dmy32")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.1470000069825
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4r1vh"]
 albedo_color = Color(0.84887815, 0.77970624, 0.70952725, 1)
 albedo_texture = ExtResource("13_vh303")
@@ -1078,12 +1090,6 @@ normal_texture = ExtResource("15_favnl")
 heightmap_enabled = true
 heightmap_texture = ExtResource("14_uurg6")
 uv1_scale = Vector3(42.17, 42.17, 42.17)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_onhjb"]
-render_priority = 0
-shader = ExtResource("2_dmy32")
-shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
-shader_parameter/outline_width = 0.1470000069825
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vh303"]
 albedo_color = Color(0.84887815, 0.77970624, 0.70952725, 1)
@@ -1120,12 +1126,6 @@ normal_texture = ExtResource("15_favnl")
 heightmap_enabled = true
 heightmap_texture = ExtResource("14_uurg6")
 uv1_scale = Vector3(1, 40, 1)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_favnl"]
-render_priority = 0
-shader = ExtResource("2_dmy32")
-shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
-shader_parameter/outline_width = 0.1470000069825
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_onhjb"]
 albedo_color = Color(0.84887815, 0.77970624, 0.70952725, 1)
@@ -1971,18 +1971,6 @@ material_overlay = SubResource("ShaderMaterial_4r1vh")
 use_collision = true
 size = Vector3(4114.3887, 6.3053913, 0.365)
 
-[node name="Fence 9" type="CSGBox3D" parent="Fence" unique_id=2117172007]
-transform = Transform3D(0.4096, 0, 0, 0, 0.4096, 0, 0, 0, 0.4096, -850.1774, 582.40326, 0.43537092)
-material_override = SubResource("StandardMaterial3D_4r1vh")
-use_collision = true
-size = Vector3(4114.3887, 2843.7212, 0.365)
-
-[node name="Fence 14" type="CSGBox3D" parent="Fence" unique_id=226732543]
-transform = Transform3D(-1.7904185e-08, 0, 0.4096, 0, 0.4096, 0, -0.4096, 0, -1.7904185e-08, -4.683, 582.403, -852.835)
-material_override = SubResource("StandardMaterial3D_4r1vh")
-use_collision = true
-size = Vector3(4114.3887, 2843.7212, 0.365)
-
 [node name="Fence 6" type="CSGBox3D" parent="Fence" unique_id=708917799]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -5.7019506, 1.3017044, -2.7816849)
 material_override = ExtResource("11_g0nsq")
@@ -1990,62 +1978,12 @@ material_overlay = SubResource("ShaderMaterial_onhjb")
 use_collision = true
 size = Vector3(5.0493164, 4.0828934, 0.365)
 
-[node name="Fence 11" type="CSGBox3D" parent="Fence" unique_id=753219908]
-transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -8.124288, 411.22333, -1.5829725)
-material_override = SubResource("StandardMaterial3D_vh303")
-material_overlay = SubResource("ShaderMaterial_uurg6")
-use_collision = true
-size = Vector3(6.433899, 1285.0879, 0.365)
-
-[node name="Fence 17" type="CSGBox3D" parent="Fence" unique_id=1795746103]
-transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -4.649, 412.60663, -7.041275)
-material_override = SubResource("StandardMaterial3D_vh303")
-use_collision = true
-size = Vector3(9.692413, 1280.764, 0.365)
-
-[node name="Fence 18" type="CSGBox3D" parent="Fence" unique_id=1182096688]
-transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 4.396, 412.46945, -7.041)
-material_override = SubResource("StandardMaterial3D_vh303")
-use_collision = true
-size = Vector3(9.692413, 1281.1923, 0.365)
-
-[node name="Fence 13" type="CSGBox3D" parent="Fence" unique_id=1959429485]
-transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 7.890271, 411.22333, -1.5829725)
-material_override = SubResource("StandardMaterial3D_favnl")
-use_collision = true
-size = Vector3(6.433899, 1285.0879, 0.365)
-
-[node name="Fence 12" type="CSGBox3D" parent="Fence" unique_id=258951541]
-transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -6.531, 333.801, -3.861)
-material_override = SubResource("StandardMaterial3D_md5tm")
-use_collision = true
-size = Vector3(5.7038574, 1043.1433, 0.7392627)
-
-[node name="Fence 15" type="CSGBox3D" parent="Fence" unique_id=1204081089]
-transform = Transform3D(-1.7904185e-08, 0, 0.4096, 0, 0.4096, 0, -0.4096, 0, -1.7904185e-08, 4.89, 582.403, -852.835)
-material_override = SubResource("StandardMaterial3D_4r1vh")
-use_collision = true
-size = Vector3(4114.3887, 2843.7212, 0.365)
-
-[node name="Fence 16" type="CSGBox3D" parent="Fence" unique_id=441122291]
-transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 6.1120586, 333.801, -3.861)
-material_override = SubResource("StandardMaterial3D_okuy8")
-material_overlay = SubResource("ShaderMaterial_onhjb")
-use_collision = true
-size = Vector3(5.7038574, 1043.1433, 0.7392627)
-
 [node name="Fence 8" type="CSGBox3D" parent="Fence" unique_id=1467792235]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 913.51044, 1.3017044, 1.5470018)
 material_override = ExtResource("11_g0nsq")
 material_overlay = SubResource("ShaderMaterial_favnl")
 use_collision = true
 size = Vector3(2829.7302, 4.0828934, 0.365)
-
-[node name="Fence 10" type="CSGBox3D" parent="Fence" unique_id=674613492]
-transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 913.51044, 581.3366, 0.5360842)
-material_override = SubResource("StandardMaterial3D_onhjb")
-use_collision = true
-size = Vector3(2829.7302, 1816.6923, 0.365)
 
 [node name="Fence pilar13" type="Node3D" parent="Fence" unique_id=555300818]
 transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 7.75126, 0, -2.7944775)
@@ -2082,6 +2020,71 @@ mesh = SubResource("ArrayMesh_g0nsq")
 material_override = ExtResource("11_3akte")
 material_overlay = SubResource("ShaderMaterial_g5pq8")
 mesh = SubResource("ArrayMesh_enq7b")
+
+[node name="Why?" type="Node3D" parent="Fence" unique_id=184921253]
+visible = false
+
+[node name="Fence 9" type="CSGBox3D" parent="Fence/Why?" unique_id=2117172007]
+transform = Transform3D(0.4096, 0, 0, 0, 0.4096, 0, 0, 0, 0.4096, -850.1774, 582.40326, 0.43537092)
+material_override = SubResource("StandardMaterial3D_4r1vh")
+use_collision = true
+size = Vector3(4114.3887, 2843.7212, 0.365)
+
+[node name="Fence 14" type="CSGBox3D" parent="Fence/Why?" unique_id=226732543]
+transform = Transform3D(-1.7904185e-08, 0, 0.4096, 0, 0.4096, 0, -0.4096, 0, -1.7904185e-08, -4.683, 582.403, -852.835)
+material_override = SubResource("StandardMaterial3D_4r1vh")
+use_collision = true
+size = Vector3(4114.3887, 2843.7212, 0.365)
+
+[node name="Fence 11" type="CSGBox3D" parent="Fence/Why?" unique_id=753219908]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -8.124288, 411.22333, -1.5829725)
+material_override = SubResource("StandardMaterial3D_vh303")
+material_overlay = SubResource("ShaderMaterial_uurg6")
+use_collision = true
+size = Vector3(6.433899, 1285.0879, 0.365)
+
+[node name="Fence 17" type="CSGBox3D" parent="Fence/Why?" unique_id=1795746103]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, -4.649, 412.60663, -7.041275)
+material_override = SubResource("StandardMaterial3D_vh303")
+use_collision = true
+size = Vector3(9.692413, 1280.764, 0.365)
+
+[node name="Fence 18" type="CSGBox3D" parent="Fence/Why?" unique_id=1182096688]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 4.396, 412.46945, -7.041)
+material_override = SubResource("StandardMaterial3D_vh303")
+use_collision = true
+size = Vector3(9.692413, 1281.1923, 0.365)
+
+[node name="Fence 13" type="CSGBox3D" parent="Fence/Why?" unique_id=1959429485]
+transform = Transform3D(-2.7975288e-08, 0, -0.64, 0, 0.64, 0, 0.64, 0, -2.7975288e-08, 7.890271, 411.22333, -1.5829725)
+material_override = SubResource("StandardMaterial3D_favnl")
+use_collision = true
+size = Vector3(6.433899, 1285.0879, 0.365)
+
+[node name="Fence 12" type="CSGBox3D" parent="Fence/Why?" unique_id=258951541]
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, -6.531, 333.801, -3.861)
+material_override = SubResource("StandardMaterial3D_md5tm")
+use_collision = true
+size = Vector3(5.7038574, 1043.1433, 0.7392627)
+
+[node name="Fence 15" type="CSGBox3D" parent="Fence/Why?" unique_id=1204081089]
+transform = Transform3D(-1.7904185e-08, 0, 0.4096, 0, 0.4096, 0, -0.4096, 0, -1.7904185e-08, 4.89, 582.403, -852.835)
+material_override = SubResource("StandardMaterial3D_4r1vh")
+use_collision = true
+size = Vector3(4114.3887, 2843.7212, 0.365)
+
+[node name="Fence 16" type="CSGBox3D" parent="Fence/Why?" unique_id=441122291]
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 6.1120586, 333.801, -3.861)
+material_override = SubResource("StandardMaterial3D_okuy8")
+material_overlay = SubResource("ShaderMaterial_onhjb")
+use_collision = true
+size = Vector3(5.7038574, 1043.1433, 0.7392627)
+
+[node name="Fence 10" type="CSGBox3D" parent="Fence/Why?" unique_id=674613492]
+transform = Transform3D(0.64, 0, 0, 0, 0.64, 0, 0, 0, 0.64, 913.51044, 581.3366, 0.5360842)
+material_override = SubResource("StandardMaterial3D_onhjb")
+use_collision = true
+size = Vector3(2829.7302, 1816.6923, 0.365)
 
 [node name="PlatformingMusicPlayer" type="AudioStreamPlayer" parent="." unique_id=1417298224]
 unique_name_in_owner = true
@@ -2148,7 +2151,7 @@ unique_name_in_owner = true
 transform = Transform3D(1.9106854e-16, 4.371139e-09, 0.1, 0.1, -4.371139e-09, 0, 4.371139e-09, 0.1, -4.371139e-09, -3.3026862, 1.0423497, -3.9896495)
 visible = false
 
-[node name="Cylinder" parent="The Key" index="0" unique_id=128888741]
+[node name="Cylinder" parent="The Key" index="0" unique_id=1051545515]
 surface_material_override/0 = ExtResource("21_muwgx")
 
 [node name="Right" type="Node3D" parent="." unique_id=2056283541]

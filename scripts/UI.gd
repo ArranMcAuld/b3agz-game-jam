@@ -94,7 +94,7 @@ func tutorial_step(index : int):
 			Globals.tutorial_steps_completed[index] = true
 			get_tree().paused = true
 			
-			await get_tree().create_timer(5).timeout
+			await get_tree().create_timer(2).timeout
 			%BlockerTexture.visible = false
 			can_click_to_skip = true
 			

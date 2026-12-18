@@ -7,7 +7,7 @@
 [ext_resource type="AudioStream" uid="uid://rlm7irmrvpmh" path="res://sfx/enter game.wav" id="3_w2p53"]
 [ext_resource type="PackedScene" uid="uid://cqoyqwxjr2dp" path="res://scenes/cloud.tscn" id="4_7xgas"]
 [ext_resource type="Texture2D" uid="uid://54ar7j1nck5w" path="res://art_assets/2d/Marble/Marble_normal.png" id="4_btahq"]
-[ext_resource type="Script" uid="uid://bkccoupsrsygj" path="res://scenes/levels/DrawClouds.gd" id="4_gy5pc"]
+[ext_resource type="Script" uid="uid://bkccoupsrsygj" path="res://scripts/DrawClouds.gd" id="4_gy5pc"]
 [ext_resource type="PackedScene" uid="uid://twecxpwhw3du" path="res://scenes/seat.tscn" id="4_w2p53"]
 [ext_resource type="ArrayMesh" uid="uid://of3tsh6q6uli" path="res://art_assets/3d/CloudMesh.tres" id="5_gy5pc"]
 [ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="6_0lift"]

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bm3ad2f5wr8fn"]
 
-[ext_resource type="Script" uid="uid://d15vdognn01fn" path="res://person.gd" id="1_c62xm"]
+[ext_resource type="Script" uid="uid://d15vdognn01fn" path="res://scripts/person.gd" id="1_c62xm"]
 [ext_resource type="Texture2D" uid="uid://dciywgh1v0wub" path="res://art_assets/2d/Humans/Human.png" id="2_cqdfk"]
 [ext_resource type="Shader" uid="uid://cd8wf43lmb4p0" path="res://scenes/person_info.gdshader" id="2_pm2lx"]
 [ext_resource type="PackedScene" uid="uid://dm3q8ssgx3j4m" path="res://art_assets/Character_rig/character_rig_scene.tscn" id="3_jf287"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Ba3gz Game Jam"
-run/main_scene="uid://e8c05iwbpx8a"
+run/main_scene="uid://c3uq34rgfijr4"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 
 [autoload]

@@ -76,7 +76,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("ui_accept") and _player != null:
+	if Input.is_action_just_pressed("ui_accept") and _player != null and !get_tree().current_scene.currently_on_tutorial:
 		swap_cameras(false, _player)
 	if timer:
 		var time_remaining: int = ceil(timer.time_left)
@@ -311,7 +311,6 @@ func key_in_sequence():
 	timer.wait_time = 120.0
 	timer.one_shot = true
 	timer.autostart = true
-	
 	
 	timer.timeout.connect(_on_timer_timeout)
 	
