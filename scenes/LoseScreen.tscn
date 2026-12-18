@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dfpanwrcr4xfc"]
 
 [ext_resource type="Script" uid="uid://daxgitfdvkqiu" path="res://scripts/lose_screen.gd" id="1_5ma5d"]
+[ext_resource type="AudioStream" uid="uid://da5pngvc4cukr" path="res://sfx/card decline.wav" id="2_x3j6d"]
 
 [node name="LoseScreen" type="Node2D" unique_id=2117980295]
 script = ExtResource("1_5ma5d")
@@ -13,6 +14,7 @@ offset_top = -1051.0
 offset_right = 4225.0
 offset_bottom = 2348.0
 color = Color(0, 0, 0, 1)
+metadata/_edit_use_anchors_ = true
 
 [node name="LoseText" type="Label" parent="CanvasLayer" unique_id=977627780]
 unique_name_in_owner = true
@@ -30,6 +32,7 @@ grow_vertical = 2
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 102
 text = "YOU LOST"
+metadata/_edit_use_anchors_ = true
 
 [node name="DeathMessageLabel" type="Label" parent="CanvasLayer" unique_id=362723383]
 unique_name_in_owner = true
@@ -46,6 +49,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 25
 text = "You must maintain an accuracy of more than 70%"
+metadata/_edit_use_anchors_ = true
 
 [node name="Restart" type="Button" parent="CanvasLayer" unique_id=627117430]
 unique_name_in_owner = true
@@ -62,7 +66,10 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 42
 text = "RESTART"
+metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=75299765]
+unique_name_in_owner = true
+stream = ExtResource("2_x3j6d")
 
 [connection signal="pressed" from="CanvasLayer/Restart" to="." method="_on_restart_pressed"]

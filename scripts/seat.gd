@@ -12,6 +12,7 @@ extends Node3D
 @export var lever_mesh : MeshInstance3D
 @export var lever_ball_mesh : MeshInstance3D
 
+var fade_tween: Tween
 var people_right : Array[Node3D]
 var people_left : Array[Node3D]
 var lever_back : bool = true
@@ -113,8 +114,9 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_player = player
-			%PlatformingMusicPlayer.volume_db = -500
-			%SortingMusicPlayer.volume_db = -20
+			
+			
+			switch_to_sorting(2.0)
 		else:
 			%KeyDeclinedSound.play()	
 			
@@ -132,17 +134,42 @@ func swap_cameras(into_seat : bool, player : CharacterBody3D):
 		camera.current = false
 			
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		%PlatformingMusicPlayer.volume_db = -20
-		%SortingMusicPlayer.volume_db = -500
+		switch_to_platforming(2)
 
 
+func switch_to_sorting(duration := 1.0) -> void:
+	if fade_tween:
+		fade_tween.kill() #
+
+	if not %SortingMusicPlayer.playing:
+		%SortingMusicPlayer.volume_db = -80.0
+		%SortingMusicPlayer.play()
+
+	fade_tween = create_tween().set_parallel(true)
+	fade_tween.tween_property(%PlatformingMusicPlayer, "volume_db", -80.0, duration)
+	fade_tween.tween_property(%SortingMusicPlayer, "volume_db", -20.0, duration)
+
+
+func switch_to_platforming(duration := 1.0) -> void:
+	if fade_tween:
+		fade_tween.kill() #
+
+	if not %PlatformingMusicPlayer.playing:
+		%PlatformingMusicPlayer.volume_db = -80.0
+		%PlatformingMusicPlayer.play()
+
+	fade_tween = create_tween().set_parallel(true)
+	fade_tween.tween_property(%SortingMusicPlayer, "volume_db", -80.0, duration)
+	fade_tween.tween_property(%PlatformingMusicPlayer, "volume_db", -20.0, duration)
 
 func _on_button_pressed() -> void:
 	if can_press_button:
 		#left is heaven right is hell
 		if people_left[0].score > people_right[0].score:
 			incorrect_people += 1
+			%IncorrectSFX.play()
 		else:
+			%CorrectSFX.play()
 			correct_people += 1
 		print("correct people:")
 		print(correct_people)
@@ -305,7 +332,7 @@ func key_in_sequence():
 	can_use_lever = true
 	can_press_button = true
 	
-	#start timer 1 minute
+	#start timer 2 minute
 	timer = Timer.new()
 	timer.process_mode = Node.PROCESS_MODE_PAUSABLE
 	timer.wait_time = 120.0
@@ -322,7 +349,10 @@ func key_in_sequence():
 	
 	
 func _on_timer_timeout() -> void:
+	%TimerUpSFX.play()
+	await get_tree().create_timer(.5).timeout
 	swap_cameras(false, _player)
+	
 	
 func key_out_sequence():
 	move_to_position(%KeyPos.global_position, %"The Key", 0.5)

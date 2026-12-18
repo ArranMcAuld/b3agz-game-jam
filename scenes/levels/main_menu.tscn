@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bhulj0vimy7ww" path="res://scripts/main_menu_script.gd" id="1_geflf"]
 [ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="1_leamy"]
 [ext_resource type="ArrayMesh" uid="uid://of3tsh6q6uli" path="res://art_assets/3d/CloudMesh.tres" id="2_721jg"]
+[ext_resource type="AudioStream" uid="uid://2rmimel1conh" path="res://sfx/Final angelic title screen.ogg" id="5_fkd6t"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_leamy"]
 
@@ -173,11 +174,11 @@ offset_right = 4.0
 offset_bottom = 4.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_colors/font_color = Color(0.24115571, 0.24115625, 0.24115583, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0.2995472, 0.29954743, 0.2995481, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.21230456, 0.21230492, 0.21230534, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.43134022, 0.43134025, 0.43134025, 1)
+theme_override_colors/font_hover_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.74557996, 0.74558026, 0.7455802, 1)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
@@ -211,11 +212,11 @@ offset_bottom = 145.0
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.87956643, 0.8838896)
-theme_override_colors/font_color = Color(0.24115571, 0.24115625, 0.24115583, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0.2995472, 0.29954743, 0.2995481, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0.21230456, 0.21230492, 0.21230534, 1)
-theme_override_colors/font_hover_pressed_color = Color(0.43134022, 0.43134025, 0.43134025, 1)
+theme_override_colors/font_hover_color = Color(0.44291076, 0.44291076, 0.44291073, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.74557996, 0.74558026, 0.7455802, 1)
 theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
 theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
@@ -724,3 +725,7 @@ transform = Transform3D(-0.8144825, 0, -0.52655995, 0, 1, 0, 0.6054174, 0, -0.70
 material_override = SubResource("StandardMaterial3D_keln3")
 material_overlay = SubResource("ShaderMaterial_crctu")
 mesh = ExtResource("2_721jg")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1917099041]
+stream = ExtResource("5_fkd6t")
+autoplay = true
