@@ -1,0 +1,583 @@
+[gd_scene format=3 uid="uid://c3uq34rgfijr4"]
+
+[ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="1_leamy"]
+[ext_resource type="ArrayMesh" uid="uid://of3tsh6q6uli" path="res://art_assets/3d/CloudMesh.tres" id="2_721jg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_leamy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_721jg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_geflf"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_geflf"]
+sky_top_color = Color(0.49372035, 0.8476725, 0.98371583, 1)
+sky_horizon_color = Color(0.90658987, 0.8737772, 0.57636297, 1)
+
+[sub_resource type="Sky" id="Sky_7k8c1"]
+sky_material = SubResource("ProceduralSkyMaterial_geflf")
+
+[sub_resource type="Environment" id="Environment_fkd6t"]
+background_mode = 2
+sky = SubResource("Sky_7k8c1")
+glow_enabled = true
+glow_intensity = 0.84
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.46387404, 0.7215693, 0.6622005, 1)
+fog_density = 0.022
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keln3"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_crctu"]
+render_priority = 0
+shader = ExtResource("1_leamy")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.0630000029925
+
+[node name="MainMenu" type="Node3D" unique_id=513081139]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=501206016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.0081156)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera3D" unique_id=557272225]
+
+[node name="Label" type="Label" parent="Camera3D/CanvasLayer" unique_id=903936411]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -393.0
+offset_top = 19.0
+offset_right = 395.0
+offset_bottom = 146.0
+grow_horizontal = 2
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 104
+text = "Gate Of Judgement"
+
+[node name="Button" type="Button" parent="Camera3D/CanvasLayer" unique_id=29759916]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(0.2995472, 0.29954743, 0.2995481, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0.21230456, 0.21230492, 0.21230534, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_focus_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_hover_pressed_color = Color(1, 1, 1, 0)
+theme_override_colors/icon_disabled_color = Color(1, 1, 1, 0)
+theme_override_font_sizes/font_size = 55
+theme_override_styles/normal = SubResource("StyleBoxEmpty_leamy")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_721jg")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_geflf")
+text = "PLAY"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2099719112]
+environment = SubResource("Environment_fkd6t")
+
+[node name="Clouds" type="Node3D" parent="." unique_id=477449835]
+
+[node name="CloudMesh" type="MeshInstance3D" parent="Clouds" unique_id=189119937]
+transform = Transform3D(0.5213076, 0, 0.8533689, 0, 1, 0, -0.8533689, 0, 0.5213076, 3.167746, -10.593369, -16.237831)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh9" type="MeshInstance3D" parent="Clouds" unique_id=1305025188]
+transform = Transform3D(0.18419155, 0, 0.98289037, 0, 1, 0, -0.98289037, 0, 0.18419155, -2.464229, -9.574083, -28.509514)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh10" type="MeshInstance3D" parent="Clouds" unique_id=335962213]
+transform = Transform3D(0.18419155, 0, 0.98289037, 0, 1, 0, -0.98289037, 0, 0.18419155, -29.237906, -4.319208, -34.70195)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh11" type="MeshInstance3D" parent="Clouds" unique_id=19958570]
+transform = Transform3D(0.18419155, 0, 0.98289037, 0, 1, 0, -0.98289037, 0, 0.18419155, -19.522373, 2.44726, -34.70195)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh12" type="MeshInstance3D" parent="Clouds" unique_id=963335200]
+transform = Transform3D(-0.96288514, 0, 0.26991153, 0, 1, 0, -0.26991153, 0, -0.96288514, -5.0304585, 12.184188, -41.37297)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh13" type="MeshInstance3D" parent="Clouds" unique_id=1879178670]
+transform = Transform3D(0.98578864, 0, 0.16799037, 0, 1, 0, -0.16799037, 0, 0.98578864, 16.48053, 14.264052, -41.37297)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh14" type="MeshInstance3D" parent="Clouds" unique_id=11877020]
+transform = Transform3D(0.8689513, 0, 0.49489766, 0, 1, 0, -0.49489766, 0, 0.8689513, 9.759863, 3.4652967, -41.37297)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh15" type="MeshInstance3D" parent="Clouds" unique_id=1005586822]
+transform = Transform3D(-0.68234116, -0.0027951386, 0.73102844, -0.0032485179, 0.9999944, 0.0007913745, -0.73102653, -0.0018347595, -0.6823465, 23.447886, 7.849416, -41.372974)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh5" type="MeshInstance3D" parent="Clouds" unique_id=1250541604]
+transform = Transform3D(0.24713203, -0.26722157, 0.9314067, 0.06853114, 0.9636351, 0.25828445, -0.96655536, 0, 0.2564581, -10.355156, 2.4753609, -26.653816)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh6" type="MeshInstance3D" parent="Clouds" unique_id=1482785856]
+transform = Transform3D(0.25089198, 0.20721175, 0.9455775, 0.15991944, 0.9545265, -0.2516045, -0.9547142, 0.21434171, 0.20634589, 7.644844, 2.4753609, -14.653816)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh7" type="MeshInstance3D" parent="Clouds" unique_id=2087274498]
+transform = Transform3D(-0.74427277, 0.2840273, 0.6044723, 0.15991946, 0.9545265, -0.2516045, -0.6484474, -0.09059561, -0.75584966, 7.644844, -4.2290287, -14.653816)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh8" type="MeshInstance3D" parent="Clouds" unique_id=763301123]
+transform = Transform3D(0.25089198, 0.20721175, 0.9455775, 0.15991944, 0.9545265, -0.2516045, -0.9547142, 0.21434171, 0.20634589, -5.038541, -5.959944, -8.8863945)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh76" type="MeshInstance3D" parent="Clouds" unique_id=258867026]
+transform = Transform3D(-0.7120777, 0.2880723, 0.64028114, 0.15991946, 0.9545265, -0.2516045, -0.6836456, -0.07676865, -0.72576547, 8.814019, -6.033083, -6.282852)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh77" type="MeshInstance3D" parent="Clouds" unique_id=753584065]
+transform = Transform3D(-0.91620314, 0.048655704, -0.3977491, 0.15991947, 0.9545264, -0.25160447, 0.36742008, -0.2941287, -0.8823213, 15.412353, 2.8840122, -6.282852)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh78" type="MeshInstance3D" parent="Clouds" unique_id=1972053903]
+transform = Transform3D(-0.91620314, 0.048655704, -0.3977491, 0.15991947, 0.9545264, -0.25160447, 0.36742008, -0.2941287, -0.8823213, -13.354306, -6.8424516, -6.282852)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh79" type="MeshInstance3D" parent="Clouds" unique_id=392513951]
+transform = Transform3D(-0.91620314, 0.048655704, -0.3977491, 0.15991947, 0.9545264, -0.25160447, 0.36742008, -0.2941287, -0.8823213, 2.9605055, 5.8242817, -22.268658)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh2" type="MeshInstance3D" parent="Clouds" unique_id=1318375885]
+transform = Transform3D(-0.335468, 0, 0.94205165, 0, 1, 0, -0.94205165, 0, -0.335468, 5.4506173, 5.1272135, -21.812008)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh3" type="MeshInstance3D" parent="Clouds" unique_id=1130782287]
+transform = Transform3D(-1.6442118, 0, 0.22456206, 0, 1, 0, -0.48953587, 0, -0.7542401, -10.155155, 7.2733145, -27.683931)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh4" type="MeshInstance3D" parent="Clouds" unique_id=1176285073]
+transform = Transform3D(-0.44446516, 0, -0.79350424, 0, 1, 0, 0.9123392, 0, -0.38657224, -9.510159, -3.8975015, -14.2446575)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh80" type="MeshInstance3D" parent="Clouds" unique_id=1283212158]
+transform = Transform3D(0.92600954, 0, 0.3611477, 0, 1, 0, -0.4152331, 0, 0.80539393, -22.285263, -2.2768004, -14.2446575)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh81" type="MeshInstance3D" parent="Clouds" unique_id=602306917]
+transform = Transform3D(0.92600954, 0, 0.3611477, 0, 1, 0, -0.4152331, 0, 0.80539393, 17.80632, -8.222183, -14.2446575)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh82" type="MeshInstance3D" parent="Clouds" unique_id=957385774]
+transform = Transform3D(0.92600954, 0, 0.3611477, 0, 1, 0, -0.4152331, 0, 0.80539393, 27.16259, 10.508541, -28.046944)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh16" type="MeshInstance3D" parent="Clouds" unique_id=1376259622]
+transform = Transform3D(-0.9998605, 0, 0.016702175, 0, 1, 0, -0.016702175, 0, -0.9998605, 37.557583, -4.120167, -43.6398)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh17" type="MeshInstance3D" parent="Clouds" unique_id=844908973]
+transform = Transform3D(-0.9405908, 0, -0.33954233, 0, 1, 0, 0.33954233, 0, -0.9405908, 27.607613, -13.69425, -36.3511)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh18" type="MeshInstance3D" parent="Clouds" unique_id=1685116960]
+transform = Transform3D(-0.9405908, 0, -0.33954233, 0, 1, 0, 0.33954233, 0, -0.9405908, 35.843765, -8.439375, -10.133896)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh19" type="MeshInstance3D" parent="Clouds" unique_id=764998189]
+transform = Transform3D(-0.9405908, 0, -0.33954233, 0, 1, 0, 0.33954233, 0, -0.9405908, 30.918167, -1.6729069, -18.508266)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh20" type="MeshInstance3D" parent="Clouds" unique_id=1129382650]
+transform = Transform3D(0.2555131, 0, -0.9668056, 0, 1, 0, 0.9668056, 0, 0.2555131, 17.8209, 8.064021, -27.617584)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh21" type="MeshInstance3D" parent="Clouds" unique_id=1718103886]
+transform = Transform3D(-0.64457726, 0, 0.7645391, 0, 1, 0, -0.7645391, 0, -0.64457726, 10.052916, 10.143886, -40.8245)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh22" type="MeshInstance3D" parent="Clouds" unique_id=1536079238]
+transform = Transform3D(-0.86712277, 0, 0.49809435, 0, 1, 0, -0.49809435, 0, -0.86712277, 10.322475, -0.65487003, -40.366203)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh23" type="MeshInstance3D" parent="Clouds" unique_id=1606358998]
+transform = Transform3D(-0.2841788, -0.00016439869, -0.9587712, -0.0032485179, 0.9999944, 0.00079137477, 0.9587655, 0.0033394778, -0.28417766, 3.3828983, 3.729249, -52.16468)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh24" type="MeshInstance3D" parent="Clouds" unique_id=142076741]
+transform = Transform3D(-0.95842034, 0.13547653, -0.25115034, 0.06853114, 0.96363497, 0.25828445, 0.27700877, 0.23033348, -0.9328519, 33.2077, -1.6448059, -30.490269)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh25" type="MeshInstance3D" parent="Clouds" unique_id=1020972111]
+transform = Transform3D(-0.95012, 0.07970075, -0.3015293, 0.15991946, 0.9545265, -0.2516045, 0.2677646, -0.28727493, -0.9196605, 34.42551, -1.6448059, -52.08927)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh26" type="MeshInstance3D" parent="Clouds" unique_id=1005335810]
+transform = Transform3D(-0.18160093, -0.22208616, -0.9579662, 0.15991946, 0.9545264, -0.25160447, 0.9702819, -0.19888896, -0.13782704, 34.42551, -8.3491955, -52.08927)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh27" type="MeshInstance3D" parent="Clouds" unique_id=749498814]
+transform = Transform3D(-0.95012, 0.07970075, -0.3015293, 0.15991946, 0.9545265, -0.2516045, 0.2677646, -0.28727493, -0.9196605, 45.827023, -8.3491955, -44.08072)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh28" type="MeshInstance3D" parent="Clouds" unique_id=1832434413]
+transform = Transform3D(-0.6419316, 0, -0.7667618, 0, 1, 0, 0.7667618, 0, -0.6419316, 29.36789, 1.0070467, -46.56887)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh29" type="MeshInstance3D" parent="Clouds" unique_id=166997083]
+transform = Transform3D(0.41162658, 0, -0.7639712, 0, 1, 0, 1.6654252, 0, 0.18882315, 32.218384, 3.1531477, -30.14041)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh30" type="MeshInstance3D" parent="Clouds" unique_id=1333734706]
+transform = Transform3D(1.0117327, 0, 0.0690836, 0, 1, 0, -0.07942957, 0, 0.8799514, 43.47546, -8.017669, -37.509834)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh31" type="MeshInstance3D" parent="Clouds" unique_id=820111145]
+transform = Transform3D(-0.60999316, 0, -0.7924067, 0, 1, 0, 0.7924067, 0, -0.60999316, -33.01218, -4.120167, -71.064354)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh32" type="MeshInstance3D" parent="Clouds" unique_id=1518006339]
+transform = Transform3D(-0.28874785, 0, -0.95740515, 0, 1, 0, 0.95740515, 0, -0.28874785, -33.09999, -13.69425, -58.73069)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh33" type="MeshInstance3D" parent="Clouds" unique_id=155581728]
+transform = Transform3D(-0.28874785, 0, -0.95740515, 0, 1, 0, 0.95740515, 0, -0.28874785, -7.146805, -8.439375, -49.69697)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh34" type="MeshInstance3D" parent="Clouds" unique_id=85493344]
+transform = Transform3D(-0.28874785, 0, -0.95740515, 0, 1, 0, 0.95740515, 0, -0.28874785, -16.806078, -1.6729069, -50.74102)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh35" type="MeshInstance3D" parent="Clouds" unique_id=2001120369]
+transform = Transform3D(0.92830426, 0, -0.3718217, 0, 1, 0, 0.3718217, 0, 0.92830426, -31.93095, 8.064021, -45.665955)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh36" type="MeshInstance3D" parent="Clouds" unique_id=340183951]
+transform = Transform3D(-0.9981326, 0, -0.061083227, 0, 1, 0, 0.061083227, 0, -0.9981326, -47.16424, 10.143886, -47.312477)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh37" type="MeshInstance3D" parent="Clouds" unique_id=737131929]
+transform = Transform3D(-0.9171018, 0, -0.39865294, 0, 1, 0, 0.39865294, 0, -0.9171018, -46.635624, -0.65487003, -47.25534)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh38" type="MeshInstance3D" parent="Clouds" unique_id=169184012]
+transform = Transform3D(0.5998324, 0.0025817864, -0.8001212, -0.0032485179, 0.9999944, 0.0007913747, 0.8001187, 0.0021245042, 0.59983766, -60.244377, 3.7292492, -48.726273)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh39" type="MeshInstance3D" parent="Clouds" unique_id=2042886108]
+transform = Transform3D(-0.34956846, 0.26567423, -0.8984537, 0.06853113, 0.96363497, 0.25828445, 0.934401, 0.028715998, -0.35506344, -25.055344, -1.6448059, -59.72767)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh40" type="MeshInstance3D" parent="Clouds" unique_id=126137152]
+transform = Transform3D(-0.3520341, -0.1829783, -0.9179275, 0.15991943, 0.9545264, -0.25160444, 0.9222243, -0.23536783, -0.30676413, -41.661568, -1.6448059, -73.59249)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh41" type="MeshInstance3D" parent="Clouds" unique_id=810078958]
+transform = Transform3D(0.6702796, -0.29211813, -0.68219674, 0.15991946, 0.9545264, -0.25160447, 0.72467303, 0.05954896, 0.68651515, -41.661568, -8.3491955, -73.59249)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh42" type="MeshInstance3D" parent="Clouds" unique_id=2057990734]
+transform = Transform3D(-0.3520341, -0.1829783, -0.9179275, 0.15991943, 0.9545264, -0.25160444, 0.9222243, -0.23536783, -0.30676413, -28.431856, -8.3491955, -77.96354)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh43" type="MeshInstance3D" parent="Clouds" unique_id=2100940640]
+transform = Transform3D(0.23229098, 0, -0.97264624, 0, 1, 0, 0.97264624, 0, 0.23229098, -40.249283, 1.0070467, -66.23995)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh44" type="MeshInstance3D" parent="Clouds" unique_id=1120969521]
+transform = Transform3D(1.5820843, 0, -0.3043135, 0, 1, 0, 0.66339064, 0, 0.72574073, -25.364885, 3.153148, -58.725006)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh45" type="MeshInstance3D" parent="Clouds" unique_id=1166343585]
+transform = Transform3D(0.5399327, 0, 0.74736756, 0, 1, 0, -0.85929316, 0, 0.46960485, -24.56194, -8.017669, -72.15578)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh46" type="MeshInstance3D" parent="Clouds" unique_id=483338276]
+transform = Transform3D(0.6391436, 0, -0.76908743, 0, 1, 0, 0.76908743, 0, 0.6391436, -44.137287, 18.358492, -63.001343)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh47" type="MeshInstance3D" parent="Clouds" unique_id=1904247403]
+transform = Transform3D(0.8706476, 0, -0.49190712, 0, 1, 0, 0.49190712, 0, 0.8706476, -32.123848, 8.784409, -60.207733)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh48" type="MeshInstance3D" parent="Clouds" unique_id=1028491529]
+transform = Transform3D(0.8706476, 0, -0.49190712, 0, 1, 0, 0.49190712, 0, 0.8706476, -17.612354, 14.039284, -83.544235)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh49" type="MeshInstance3D" parent="Clouds" unique_id=1903361507]
+transform = Transform3D(0.8706476, 0, -0.49190712, 0, 1, 0, 0.49190712, 0, 0.8706476, -20.751688, 20.805752, -74.349884)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh50" type="MeshInstance3D" parent="Clouds" unique_id=1642399288]
+transform = Transform3D(0.5665646, 0, 0.82401735, 0, 1, 0, -0.82401735, 0, 0.5665646, -19.121223, 19.022423, -58.479797)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh51" type="MeshInstance3D" parent="Clouds" unique_id=872545025]
+transform = Transform3D(-0.159554, 0, -0.98718905, 0, 1, 0, 0.98718905, 0, -0.159554, -24.072144, 11.315414, -56.233707)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh52" type="MeshInstance3D" parent="Clouds" unique_id=1508886264]
+transform = Transform3D(0.18756977, 0, -0.9822512, 0, 1, 0, 0.9822512, 0, 0.18756977, -23.90034, 13.272097, -44.482883)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh53" type="MeshInstance3D" parent="Clouds" unique_id=2110954454]
+transform = Transform3D(0.91229284, 0.0026395142, 0.4095294, -0.0032485179, 0.99999434, 0.0007913749, -0.40952483, -0.002052341, 0.9122964, -36.072884, 9.659243, -31.52914)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh54" type="MeshInstance3D" parent="Clouds" unique_id=2107716319]
+transform = Transform3D(0.83485115, 0.0863459, -0.5436614, 0.06853113, 0.96363497, 0.25828445, 0.54619294, -0.2528869, 0.7985746, -31.330242, 20.833853, -68.27498)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh55" type="MeshInstance3D" parent="Clouds" unique_id=818225925]
+transform = Transform3D(0.82243025, -0.2697989, -0.5008163, 0.15991943, 0.9545264, -0.25160444, 0.54592496, 0.12683699, 0.82817763, -48.50277, 20.833853, -55.118073)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh56" type="MeshInstance3D" parent="Clouds" unique_id=2083083855]
+transform = Transform3D(0.85415524, -0.0060405806, 0.51998305, 0.15991944, 0.9545264, -0.25160447, -0.49481767, 0.29806474, 0.81628, -48.50277, 14.129463, -55.118073)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh57" type="MeshInstance3D" parent="Clouds" unique_id=2043205529]
+transform = Transform3D(0.82243025, -0.2697989, -0.5008163, 0.15991943, 0.9545264, -0.25160444, 0.54592496, 0.12683699, 0.82817763, -49.862488, 14.129463, -68.984665)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh58" type="MeshInstance3D" parent="Clouds" unique_id=1581028761]
+transform = Transform3D(0.99991447, 0, 0.013071924, 0, 1, 0, -0.013071924, 0, 0.99991447, -41.019554, 18.051743, -54.881596)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh59" type="MeshInstance3D" parent="Clouds" unique_id=632039097]
+transform = Transform3D(0.9945611, 0, 0.6412183, 0, 1, 0, -1.3978292, 0, 0.4562295, -30.420006, 25.631807, -67.75285)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh60" type="MeshInstance3D" parent="Clouds" unique_id=561334703]
+transform = Transform3D(-0.7197802, 0, 0.62223595, 0, 1, 0, -0.71542186, 0, -0.62602663, -43.34677, 14.46099, -71.48502)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh61" type="MeshInstance3D" parent="Clouds" unique_id=2112373280]
+transform = Transform3D(0.8555632, 0, 0.51769835, 0, 1, 0, -0.51769835, 0, 0.8555632, 4.966093, 7.217272, -64.63675)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh62" type="MeshInstance3D" parent="Clouds" unique_id=2130144606]
+transform = Transform3D(0.6158816, 0, 0.7878386, 0, 1, 0, -0.7878386, 0, 0.6158816, 9.514723, 16.837427, -76.10135)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh63" type="MeshInstance3D" parent="Clouds" unique_id=1012432528]
+transform = Transform3D(0.6158816, 0, 0.7878386, 0, 1, 0, -0.7878386, 0, 0.6158816, -11.404967, 22.092302, -93.92106)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh64" type="MeshInstance3D" parent="Clouds" unique_id=968696456]
+transform = Transform3D(0.6158816, 0, 0.7878386, 0, 1, 0, -0.7878386, 0, 0.6158816, -2.7795324, 28.85877, -89.44967)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh65" type="MeshInstance3D" parent="Clouds" unique_id=995736547]
+transform = Transform3D(-0.73062694, 0, 0.6827767, 0, 1, 0, -0.6827767, 0, -0.73062694, 13.156588, -18.567375, -88.70257)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh66" type="MeshInstance3D" parent="Clouds" unique_id=549210975]
+transform = Transform3D(0.95249665, 0, -0.30454862, 0, 1, 0, 0.30454862, 0, 0.95249665, 26.759468, 13.844997, -81.65091)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh67" type="MeshInstance3D" parent="Clouds" unique_id=207078321]
+transform = Transform3D(0.9992214, 0, 0.039451495, 0, 1, 0, -0.039451495, 0, 0.9992214, 26.287422, 19.347464, -81.89561)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh68" type="MeshInstance3D" parent="Clouds" unique_id=1577332368]
+transform = Transform3D(-0.26934075, -0.0016371087, 0.96304333, -0.0032485179, 0.99999434, 0.0007913749, -0.9630391, -0.0029153065, -0.26934475, 38.439636, 13.817436, -75.59596)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh69" type="MeshInstance3D" parent="Clouds" unique_id=908311584]
+transform = Transform3D(0.66424227, -0.23723921, 0.7088722, 0.06853112, 0.9636351, 0.2582845, -0.74436927, -0.122983634, 0.6563455, 1.6551204, -13.467922, -78.08551)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh70" type="MeshInstance3D" parent="Clouds" unique_id=1302458348]
+transform = Transform3D(0.66213053, 0.08531575, 0.7445161, 0.15991946, 0.9545264, -0.25160447, -0.7321262, 0.28565767, 0.6183777, 41.750328, 12.403631, -59.14776)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh71" type="MeshInstance3D" parent="Clouds" unique_id=897486972]
+transform = Transform3D(-0.36232919, 0.29385412, 0.8845154, 0.15991944, 0.9545264, -0.25160447, -0.91822827, 0.050287466, -0.39284587, 12.112725, 22.182482, -59.14776)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh72" type="MeshInstance3D" parent="Clouds" unique_id=806661591]
+transform = Transform3D(0.66213053, 0.08531575, 0.7445161, 0.15991946, 0.9545264, -0.25160447, -0.7321262, 0.28565767, 0.6183777, -13.687018, -1.2995758, -59.864735)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh73" type="MeshInstance3D" parent="Clouds" unique_id=718424367]
+transform = Transform3D(0.13573308, 0, 0.9907453, 0, 1, 0, -0.9907453, 0, 0.13573308, 13.459122, 19.289824, -66.51265)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh74" type="MeshInstance3D" parent="Clouds" unique_id=345784296]
+transform = Transform3D(-1.2344306, 0, 0.54649067, 0, 1, 0, -1.1913266, 0, -0.5662633, 2.3067703, 17.007118, -78.908005)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
+
+[node name="CloudMesh75" type="MeshInstance3D" parent="Clouds" unique_id=1449042371]
+transform = Transform3D(-0.8144825, 0, -0.52655995, 0, 1, 0, 0.6054174, 0, -0.7083937, -3.3057756, 6.50523, -66.67977)
+material_override = SubResource("StandardMaterial3D_keln3")
+material_overlay = SubResource("ShaderMaterial_crctu")
+mesh = ExtResource("2_721jg")
