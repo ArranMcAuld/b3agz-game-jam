@@ -1,0 +1,1678 @@
+[gd_scene format=3 uid="uid://bibbqcqejmdw7"]
+
+[ext_resource type="Texture2D" uid="uid://b1su4ja86c666" path="res://art_assets/2d/Marble/Marble.jpg" id="2_r0224"]
+[ext_resource type="Texture2D" uid="uid://1qp2u5wbee3" path="res://art_assets/2d/Marble/Marble_displacement.png" id="3_h63ne"]
+[ext_resource type="Texture2D" uid="uid://54ar7j1nck5w" path="res://art_assets/2d/Marble/Marble_normal.png" id="4_1fatb"]
+[ext_resource type="PackedScene" uid="uid://twecxpwhw3du" path="res://scenes/seat.tscn" id="6_nphx6"]
+[ext_resource type="AudioStream" uid="uid://rlm7irmrvpmh" path="res://sfx/enter game.wav" id="7_qetl3"]
+[ext_resource type="Script" uid="uid://bkccoupsrsygj" path="res://scripts/DrawClouds.gd" id="8_kd8pn"]
+[ext_resource type="ArrayMesh" uid="uid://of3tsh6q6uli" path="res://art_assets/3d/CloudMesh.tres" id="9_sdayd"]
+[ext_resource type="Shader" uid="uid://c8ae61mqp3r1j" path="res://materials/outline.gdshader" id="10_gs4ed"]
+[ext_resource type="PackedScene" uid="uid://cqoyqwxjr2dp" path="res://scenes/cloud.tscn" id="11_s0bwk"]
+[ext_resource type="PackedScene" uid="uid://cboe3mps0rnkw" path="res://scenes/angel.tscn" id="12_f1tsb"]
+[ext_resource type="PackedScene" uid="uid://dumvaa2ek38a" path="res://scenes/chest.tscn" id="13_akdx2"]
+[ext_resource type="Texture2D" uid="uid://bn5qjqcqayg0h" path="res://art_assets/2d/Cloud.png" id="13_yyg5v"]
+[ext_resource type="Texture2D" uid="uid://cigtdjmc4ti3u" path="res://art_assets/2d/person.png" id="16_216tk"]
+[ext_resource type="Texture2D" uid="uid://5vm84qggy80m" path="res://art_assets/2d/SpeechBubble.png" id="17_aogth"]
+[ext_resource type="PackedScene" uid="uid://corgiixm63es4" path="res://art_assets/3d/BigCloud.blend" id="18_oduqi"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_tsias"]
+sky_top_color = Color(0.49372035, 0.8476725, 0.98371583, 1)
+sky_horizon_color = Color(0.90658987, 0.8737772, 0.57636297, 1)
+
+[sub_resource type="Sky" id="Sky_7k8c1"]
+sky_material = SubResource("ProceduralSkyMaterial_tsias")
+
+[sub_resource type="Environment" id="Environment_lfyvx"]
+background_mode = 2
+sky = SubResource("Sky_7k8c1")
+glow_enabled = true
+glow_intensity = 0.84
+glow_bloom = 0.15
+fog_enabled = true
+fog_light_color = Color(0.46387404, 0.7215693, 0.6622005, 1)
+fog_density = 0.022
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_px3xn"]
+albedo_color = Color(0.84887815, 0.77970624, 0.70952725, 1)
+albedo_texture = ExtResource("2_r0224")
+normal_enabled = true
+normal_texture = ExtResource("4_1fatb")
+heightmap_enabled = true
+heightmap_texture = ExtResource("3_h63ne")
+uv1_scale = Vector3(629.68, 2000, 2000)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0lift"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dp8al"]
+render_priority = 0
+shader = ExtResource("10_gs4ed")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.062000002945
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btahq"]
+render_priority = 0
+shader = ExtResource("10_gs4ed")
+shader_parameter/outline_color = Color(0.05, 0.03, 0.08, 1)
+shader_parameter/outline_width = 0.03
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cjxf"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.29
+
+[node name="World" type="Node3D" unique_id=1817868980]
+process_mode = 3
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=561656988]
+environment = SubResource("Environment_lfyvx")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1613310148]
+transform = Transform3D(0.16130142, 0, 0.709214, 0, 1, 0, -0.16226709, 0, 0.70499325, -10.078199, -0.26831055, -18.56874)
+visible = false
+material_override = SubResource("StandardMaterial3D_px3xn")
+use_collision = true
+size = Vector3(100, 0.463, 50)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=1260102141]
+transform = Transform3D(0.16130142, 0, 0.709214, 0, 1, 0, -0.16226709, 0, 0.70499325, -2.78375, -0.26831055, -21.47848)
+visible = false
+material_override = SubResource("StandardMaterial3D_px3xn")
+use_collision = true
+size = Vector3(100, 0.463, 50)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1805448631]
+transform = Transform3D(0.7944014, 0.13173553, -0.5929352, 0.35420075, 0.6925544, 0.62841886, 0.4934249, -0.70923483, 0.5035054, 0, 2.8782156, 0)
+light_color = Color(0.99999946, 0.93550813, 0.6984668, 1)
+light_indirect_energy = 3.146
+shadow_enabled = true
+shadow_opacity = 0.86
+
+[node name="Seat" parent="." unique_id=1538039176 instance=ExtResource("6_nphx6")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3494612, 0, -0.6270076)
+
+[node name="PlayerSpawnPoint" type="Node3D" parent="." unique_id=2051063751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 2, 0)
+
+[node name="SpawnInSFX" type="AudioStreamPlayer" parent="." unique_id=2061321204]
+process_mode = 3
+stream = ExtResource("7_qetl3")
+volume_db = -17.418
+autoplay = true
+
+[node name="Clouds" type="Node" parent="." unique_id=1138721842]
+
+[node name="CloudPositionsAndCollissions" type="Node3D" parent="." unique_id=167288553]
+script = ExtResource("8_kd8pn")
+cloud_mesh = ExtResource("9_sdayd")
+cloud_material = SubResource("StandardMaterial3D_0lift")
+outline_material = SubResource("ShaderMaterial_dp8al")
+mesh_position_offset = Vector3(1.7, -0.569, -1)
+mesh_scale = Vector3(0.6, 0.6, 0.6)
+
+[node name="Cloud" parent="CloudPositionsAndCollissions" unique_id=121053212 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.48319066, 0, 0.87551516, 0, 1, 0, -0.87551516, 0, 0.48319066, -0.8472414, 2.4780722, 9.601135)
+
+[node name="Cloud2" parent="CloudPositionsAndCollissions" unique_id=1147936957 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.18631825, 0, 0.98248947, 0, 1, 0, -0.98248947, 0, 0.18631825, -6.8137646, 7.135631, 11.010782)
+
+[node name="Cloud3" parent="CloudPositionsAndCollissions" unique_id=1284315191 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7752864, 0, 0.63160986, 0, 1, 0, -0.63160986, 0, -0.7752864, 3.434142, 14.422026, 15.287564)
+
+[node name="Cloud8" parent="CloudPositionsAndCollissions" unique_id=1446193787 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.25953168, 0, 0.84608996, 0, 0.885, 0, -0.84608996, 0, -0.25953168, 0.22116375, 15.675913, 23.36958)
+
+[node name="Cloud17" parent="CloudPositionsAndCollissions" unique_id=37713854 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.25953168, 0, 0.84608996, 0, 0.885, 0, -0.84608996, 0, -0.25953168, -1.0548697, 36.770226, 41.2323)
+
+[node name="Cloud18" parent="CloudPositionsAndCollissions" unique_id=1094606638 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7482035, 0, 0.6634693, 0, 1, 0, -0.6634693, 0, 0.7482035, -31.684319, 36.770226, 35.117424)
+
+[node name="Cloud19" parent="CloudPositionsAndCollissions" unique_id=1679871900 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7482035, 0, 0.6634693, 0, 1, 0, -0.6634693, 0, 0.7482035, -14.684319, 50.883224, 29.117424)
+
+[node name="Cloud36" parent="CloudPositionsAndCollissions" unique_id=842927673 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.49038666, 0, 0.871505, 0, 1, 0, -0.871505, 0, -0.49038666, -4.166374, 58.837772, 31.440994)
+
+[node name="Cloud37" parent="CloudPositionsAndCollissions" unique_id=855488254 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.49038664, 0, 0.87150496, 0, 1, 0, -0.87150496, 0, -0.49038664, 9.803246, 52.441017, 31.440996)
+
+[node name="Cloud38" parent="CloudPositionsAndCollissions" unique_id=1586740284 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.8150561, 0, -0.8978846, 0, 2.025, 0, 0.8978846, 0, -1.8150561, 2.399908, 63.788155, 42.142433)
+
+[node name="Cloud39" parent="CloudPositionsAndCollissions" unique_id=1828148122 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-2.688972, 0, -1.3301994, 0, 2.025, 0, 1.3301994, 0, -2.688972, -7.0350847, 46.736595, 39.2146)
+
+[node name="Cloud20" parent="CloudPositionsAndCollissions" unique_id=1552161992 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.1517612, 0, 0.98841727, 0, 1, 0, -0.98841727, 0, -0.1517612, 0.86751366, 44.593185, 27.917395)
+
+[node name="Cloud21" parent="CloudPositionsAndCollissions" unique_id=669953421 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.19121912, 0, 1.2454057, 0, 1.26, 0, -1.2454057, 0, -0.19121912, -25.040104, 44.593185, 35.92138)
+
+[node name="Cloud22" parent="CloudPositionsAndCollissions" unique_id=1965612224 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1733229, 0, 0.4592532, 0, 1.26, 0, -0.4592532, 0, -1.1733229, -12.444982, 52.874054, 44.112938)
+
+[node name="Cloud50" parent="CloudPositionsAndCollissions" unique_id=1994942928 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8406666, 0, -0.93855196, 0, 1.2600001, 0, 0.93855196, 0, -0.8406666, -6.400214, 60.84388, 53.787056)
+
+[node name="Cloud51" parent="CloudPositionsAndCollissions" unique_id=905400753 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05480671, 0, -1.2588074, 0, 1.2600001, 0, 1.2588074, 0, 0.05480671, 4.0060377, 70.76373, 54.691185)
+
+[node name="Cloud52" parent="CloudPositionsAndCollissions" unique_id=725306260 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05480671, 0, -1.2588074, 0, 1.2600001, 0, 1.2588074, 0, 0.05480671, 1.0672083, 65.168335, 60.479004)
+
+[node name="Cloud53" parent="CloudPositionsAndCollissions" unique_id=1824533616 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05480671, 0, -1.2588074, 0, 1.2600001, 0, 1.2588074, 0, 0.05480671, -12.091688, 69.999084, 41.8524)
+
+[node name="Cloud54" parent="CloudPositionsAndCollissions" unique_id=1869226571 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05480671, 0, -1.2588074, 0, 1.2600001, 0, 1.2588074, 0, 0.05480671, -4.966486, 47.72652, 55.116318)
+
+[node name="Cloud23" parent="CloudPositionsAndCollissions" unique_id=1601097525 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.33398598, 0, 1.2149295, 0, 1.2600001, 0, -1.2149295, 0, -0.33398598, 2.1475973, 56.35842, 50.399372)
+
+[node name="Cloud24" parent="CloudPositionsAndCollissions" unique_id=889129424 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6624874, 0, 1.0717794, 0, 1.2600001, 0, -1.0717794, 0, -0.6624874, -27.495237, 57.986702, 33.242363)
+
+[node name="Cloud25" parent="CloudPositionsAndCollissions" unique_id=1556388913 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.81157905, 0, 0.9638154, 0, 1.2600001, 0, -0.9638154, 0, 0.81157905, -19.364119, 65.268265, 46.16968)
+
+[node name="Cloud26" parent="CloudPositionsAndCollissions" unique_id=562217888 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.0678875, 0, 0.66874266, 0, 1.2600001, 0, -0.66874266, 0, 1.0678875, -19.364117, 70.851395, 51.613903)
+
+[node name="Cloud27" parent="CloudPositionsAndCollissions" unique_id=490622011 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.0678875, 0, 0.66874266, 0, 1.2600001, 0, -0.66874266, 0, 1.0678875, -5.368519, 75.54041, 40.878036)
+
+[node name="Cloud9" parent="CloudPositionsAndCollissions" unique_id=1713075780 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07175857, 0, 0.99742204, 0, 1, 0, -0.99742204, 0, 0.07175857, -0.78685856, 6.1752834, 20.44126)
+
+[node name="Cloud40" parent="CloudPositionsAndCollissions" unique_id=1227437971 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9850192, 0, 0.17244491, 0, 1, 0, -0.17244491, 0, -0.9850192, -11.144108, 12.166129, 29.024778)
+
+[node name="Cloud41" parent="CloudPositionsAndCollissions" unique_id=1491649168 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5537403, 0, 0.83268934, 0, 1, 0, -0.83268934, 0, -0.5537403, -3.3483086, 15.036846, 34.918884)
+
+[node name="Cloud10" parent="CloudPositionsAndCollissions" unique_id=2077463084 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.18768393, 0, 0.61186165, 0, 0.64, 0, -0.61186165, 0, -0.18768393, 4.4481897, 11.080172, 35.361885)
+
+[node name="Cloud11" parent="CloudPositionsAndCollissions" unique_id=82611840 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6198153, 0, -0.15946437, 0, 0.64, 0, 0.15946437, 0, -0.6198153, -11.7518015, 23.645239, 35.361885)
+
+[node name="Cloud4" parent="CloudPositionsAndCollissions" unique_id=861130883 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.42375514, 0, 1.381469, 0, 1.445, 0, -1.381469, 0, -0.42375514, -9.496453, 15.812998, 15.287564)
+
+[node name="Cloud5" parent="CloudPositionsAndCollissions" unique_id=1418684534 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2498528, 0, 0.7251849, 0, 1.445, 0, -0.7251849, 0, -1.2498528, 1.1765985, 20.944227, 26.292778)
+
+[node name="Cloud42" parent="CloudPositionsAndCollissions" unique_id=1042279161 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2498528, 0, 0.7251849, 0, 1.445, 0, -0.7251849, 0, -1.2498528, 1.1765985, 8.390344, 40.76025)
+
+[node name="Cloud43" parent="CloudPositionsAndCollissions" unique_id=304553381 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2498528, 0, 0.7251849, 0, 1.445, 0, -0.7251849, 0, -1.2498528, 5.198184, 8.390344, 27.82095)
+
+[node name="Cloud44" parent="CloudPositionsAndCollissions" unique_id=1571977791 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2498528, 0, 0.7251849, 0, 1.445, 0, -0.7251849, 0, -1.2498528, -11.963521, 11.371027, 23.659954)
+
+[node name="Cloud45" parent="CloudPositionsAndCollissions" unique_id=1613254454 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.6803454, 0, 1.2748158, 0, 1.4449999, 0, -1.2748158, 0, 0.6803454, 13.775248, 17.153168, 30.238665)
+
+[node name="Cloud46" parent="CloudPositionsAndCollissions" unique_id=110673004 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8705892, 0, 1.1532996, 0, 1.4449998, 0, -1.1532996, 0, -0.8705892, 15.215951, 29.523348, 34.086174)
+
+[node name="Cloud47" parent="CloudPositionsAndCollissions" unique_id=928515596 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3222288, 0, -0.58286905, 0, 1.4449999, 0, 0.58286905, 0, -1.3222288, -17.680916, 29.523348, 13.455278)
+
+[node name="Cloud48" parent="CloudPositionsAndCollissions" unique_id=1575602018 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.3682414, 0, -1.3972914, 0, 1.4449998, 0, 1.3972914, 0, -0.3682414, -18.353468, 19.628063, 32.981297)
+
+[node name="Cloud49" parent="CloudPositionsAndCollissions" unique_id=2013122523 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.3772842, 0, -0.43716508, 0, 1.4449997, 0, 0.43716508, 0, 1.3772842, -10.323047, 19.628063, 40.955173)
+
+[node name="Cloud28" parent="CloudPositionsAndCollissions" unique_id=2048463445 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.34215754, 0, -1.4039063, 0, 1.4449999, 0, 1.4039063, 0, 0.34215754, 1.1765985, 25.825163, 37.109978)
+
+[node name="Cloud29" parent="CloudPositionsAndCollissions" unique_id=1254461026 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9108763, 0, 1.1217527, 0, 1.4449999, 0, -1.1217527, 0, 0.9108763, 1.1765985, 36.98751, 25.640827)
+
+[node name="Cloud6" parent="CloudPositionsAndCollissions" unique_id=1282976216 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.42375514, 0, 1.381469, 0, 1.445, 0, -1.381469, 0, -0.42375514, 11.881683, 24.726099, 23.584097)
+
+[node name="Cloud12" parent="CloudPositionsAndCollissions" unique_id=347700226 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.362058, 0, 0.48251736, 0, 1.445, 0, -0.48251736, 0, -1.362058, -2.4925385, 30.314947, 19.648052)
+
+[node name="Cloud7" parent="CloudPositionsAndCollissions" unique_id=438184560 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.18198228, 0, 1.4334948, 0, 1.4449999, 0, -1.4334948, 0, -0.18198228, -19.450094, 24.726099, 24.686157)
+
+[node name="Cloud30" parent="CloudPositionsAndCollissions" unique_id=1118014938 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.68451333, 0, 0.30649877, 0, 0.75, 0, -0.30649877, 0, -0.68451333, -19.450094, 33.32342, 27.699327)
+
+[node name="Cloud31" parent="CloudPositionsAndCollissions" unique_id=791478440 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.4186021, 0, -0.622312, 0, 0.75, 0, 0.622312, 0, -0.4186021, -8.66333, 39.88726, 27.69933)
+
+[node name="Cloud32" parent="CloudPositionsAndCollissions" unique_id=843447762 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.4186021, 0, -0.622312, 0, 0.75, 0, 0.622312, 0, -0.4186021, -17.092312, 35.240658, 39.000317)
+
+[node name="Cloud33" parent="CloudPositionsAndCollissions" unique_id=1182737038 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.64704406, 0, 0.37925437, 0, 0.7500001, 0, -0.37925437, 0, 0.64704406, -18.583332, 40.281204, 34.07468)
+
+[node name="Cloud34" parent="CloudPositionsAndCollissions" unique_id=351330588 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.64704406, 0, 0.37925437, 0, 0.7500001, 0, -0.37925437, 0, 0.64704406, -18.583332, 48.82986, 49.054394)
+
+[node name="Cloud35" parent="CloudPositionsAndCollissions" unique_id=1636187653 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.37954792, 0, -0.64687186, 0, 0.75000006, 0, 0.64687186, 0, 0.37954792, -5.9196033, 57.364956, 39.03562)
+
+[node name="Cloud14" parent="CloudPositionsAndCollissions" unique_id=1472780391 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.318829, 0, 0.590521, 0, 1.445, 0, -0.590521, 0, -1.318829, -10.4872875, 33.906918, 50.012703)
+
+[node name="Cloud15" parent="CloudPositionsAndCollissions" unique_id=1407996088 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3643832, 0, -0.4759029, 0, 1.4449999, 0, 0.4759029, 0, -1.3643832, 8.555815, 41.679028, 36.466576)
+
+[node name="Cloud16" parent="CloudPositionsAndCollissions" unique_id=1682320125 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6138922, 0, 0.536061, 0, 0.815, 0, -0.536061, 0, -0.6138922, 12.6432495, 30.851646, 39.652023)
+
+[node name="Cloud13" parent="CloudPositionsAndCollissions" unique_id=560885234 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3822505, 0, -0.42119873, 0, 1.4449999, 0, 0.42119873, 0, -1.3822505, -8.657835, 29.56592, 31.03407)
+
+[node name="Cloud55" parent="CloudPositionsAndCollissions" unique_id=273297137 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.26284605, 0, 0.9648378, 0, 1, 0, -0.9648378, 0, -0.26284605, -11.524157, 69.41618, 54.023678)
+
+[node name="Cloud56" parent="CloudPositionsAndCollissions" unique_id=1740744725 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.55040795, 0, 0.83489585, 0, 1, 0, -0.83489585, 0, -0.55040795, -14.824909, 74.07374, 59.190063)
+
+[node name="Cloud57" parent="CloudPositionsAndCollissions" unique_id=764153172 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9962492, 0, -0.08652991, 0, 1, 0, 0.08652991, 0, -0.9962492, -4.4916897, 81.36014, 55.12373)
+
+[node name="Cloud58" parent="CloudPositionsAndCollissions" unique_id=2136706763 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, -1.1700058, 82.61402, 63.16168)
+
+[node name="Cloud59" parent="CloudPositionsAndCollissions" unique_id=459580786 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, 10.352436, 103.708336, 76.87074)
+
+[node name="Cloud60" parent="CloudPositionsAndCollissions" unique_id=1946380930 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, -15.889044, 103.708336, 93.810036)
+
+[node name="Cloud61" parent="CloudPositionsAndCollissions" unique_id=957228892 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, -7.865672, 117.821335, 77.66613)
+
+[node name="Cloud62" parent="CloudPositionsAndCollissions" unique_id=1588727489 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881474, 0, 0.28403205, 0, 1, 0, -0.28403205, 0, -0.95881474, 1.3012857, 125.77589, 72.009895)
+
+[node name="Cloud63" parent="CloudPositionsAndCollissions" unique_id=389510703 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881486, 0, 0.28403208, 0, 1, 0, -0.28403208, 0, -0.95881486, 11.327636, 119.37913, 62.282482)
+
+[node name="Cloud64" parent="CloudPositionsAndCollissions" unique_id=1875884491 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.67749107, 0, -1.9083059, 0, 2.0250003, 0, 1.9083059, 0, -0.67749107, 13.465767, 130.72626, 75.11832)
+
+[node name="Cloud65" parent="CloudPositionsAndCollissions" unique_id=709725639 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0036905, 0, -2.8271198, 0, 2.025, 0, 2.8271198, 0, -1.0036905, 4.655306, 113.674706, 79.58677)
+
+[node name="Cloud66" parent="CloudPositionsAndCollissions" unique_id=1553946776 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7971838, 0, 0.60373676, 0, 1, 0, -0.60373676, 0, -0.7971838, 2.460661, 111.531296, 65.97569)
+
+[node name="Cloud67" parent="CloudPositionsAndCollissions" unique_id=1808097441 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0044515, 0, 0.76070833, 0, 1.26, 0, -0.76070833, 0, -1.0044515, -10.560509, 111.531296, 89.760506)
+
+[node name="Cloud68" parent="CloudPositionsAndCollissions" unique_id=1307218837 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1619136, 0, -0.487398, 0, 1.2600001, 0, 0.487398, 0, -1.1619136, 4.1833277, 119.812164, 86.869484)
+
+[node name="Cloud69" parent="CloudPositionsAndCollissions" unique_id=1400259411 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05017072, 0, -1.2590008, 0, 1.2600001, 0, 1.2590008, 0, 0.05017072, 15.258153, 127.78199, 89.603714)
+
+[node name="Cloud70" parent="CloudPositionsAndCollissions" unique_id=85760844 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 23.356552, 137.70184, 83.00648)
+
+[node name="Cloud71" parent="CloudPositionsAndCollissions" unique_id=383220443 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 25.27749, 132.10645, 89.20693)
+
+[node name="Cloud72" parent="CloudPositionsAndCollissions" unique_id=1941670230 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 2.8628244, 136.9372, 85.00103)
+
+[node name="Cloud73" parent="CloudPositionsAndCollissions" unique_id=653864642 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 17.212776, 114.664635, 89.55941)
+
+[node name="Cloud74" parent="CloudPositionsAndCollissions" unique_id=920462097 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0856977, 0, 0.6394225, 0, 1.2600001, 0, -0.6394225, 0, -1.0856977, 19.034199, 123.29653, 81.220215)
+
+[node name="Cloud75" parent="CloudPositionsAndCollissions" unique_id=1488975637 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2217922, 0, 0.30793577, 0, 1.26, 0, -0.30793577, 0, -1.2217922, -14.188089, 124.92481, 89.54729)
+
+[node name="Cloud76" parent="CloudPositionsAndCollissions" unique_id=1296883435 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.08863914, 0, 1.2568786, 0, 1.2600002, 0, -1.2568786, 0, -0.08863914, 0.64944935, 132.20639, 93.163635)
+
+[node name="Cloud77" parent="CloudPositionsAndCollissions" unique_id=919469098 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 4.4404116, 137.78952, 97.0711)
+
+[node name="Cloud78" parent="CloudPositionsAndCollissions" unique_id=1873645161 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 7.009737, 142.47852, 79.620186)
+
+[node name="Cloud79" parent="CloudPositionsAndCollissions" unique_id=1016973750 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.64302826, 0, 0.76584244, 0, 1, 0, -0.76584244, 0, -0.64302826, -3.9325533, 73.113396, 61.761864)
+
+[node name="Cloud80" parent="CloudPositionsAndCollissions" unique_id=1113559542 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8270511, 0, -0.56212664, 0, 1, 0, 0.56212664, 0, -0.8270511, -5.389284, 79.10424, 75.1345)
+
+[node name="Cloud81" parent="CloudPositionsAndCollissions" unique_id=44083242 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.97725695, 0, 0.21205828, 0, 1, 0, -0.21205828, 0, -0.97725695, 4.3101788, 81.97495, 73.936424)
+
+[node name="Cloud82" parent="CloudPositionsAndCollissions" unique_id=1917180182 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.56076086, 0, 0.30845934, 0, 0.64, 0, -0.30845934, 0, -0.56076086, 10.214396, 78.01828, 68.82547)
+
+[node name="Cloud83" parent="CloudPositionsAndCollissions" unique_id=973587140 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.33381787, 0, -0.54604524, 0, 0.6399999, 0, 0.54604524, 0, -0.33381787, -1.4127483, 90.58335, 80.10595)
+
+[node name="Cloud84" parent="CloudPositionsAndCollissions" unique_id=1549276434 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, -13.772305, 82.75111, 64.12764)
+
+[node name="Cloud85" parent="CloudPositionsAndCollissions" unique_id=1379491752 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 1.5512342, 87.88234, 64.59444)
+
+[node name="Cloud86" parent="CloudPositionsAndCollissions" unique_id=175469243 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 11.625319, 75.32845, 74.97811)
+
+[node name="Cloud87" parent="CloudPositionsAndCollissions" unique_id=2136757516 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 5.5017347, 75.32845, 62.890907)
+
+[node name="Cloud88" parent="CloudPositionsAndCollissions" unique_id=561536383 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, -9.713066, 78.309135, 71.85461)
+
+[node name="Cloud89" parent="CloudPositionsAndCollissions" unique_id=646653157 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.39938667, 0, 1.38871, 0, 1.4449998, 0, -1.38871, 0, -0.39938667, 13.341228, 84.09128, 58.65373)
+
+[node name="Cloud90" parent="CloudPositionsAndCollissions" unique_id=1743893990 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4279168, 0, 0.22153819, 0, 1.4449999, 0, -0.22153819, 0, -1.4279168, 17.054379, 96.46146, 60.411987)
+
+[node name="Cloud91" parent="CloudPositionsAndCollissions" unique_id=9239802 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.54313004, 0, -1.3390424, 0, 1.4449998, 0, 1.3390424, 0, -0.54313004, -20.92237, 96.46146, 68.51162)
+
+[node name="Cloud92" parent="CloudPositionsAndCollissions" unique_id=1395575870 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7086746, 0, -1.2592877, 0, 1.4449997, 0, 1.2592877, 0, 0.7086746, -7.8086004, 86.56617, 82.994255)
+
+[node name="Cloud93" parent="CloudPositionsAndCollissions" unique_id=1447741577 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2929213, 0, 0.64527476, 0, 1.4449996, 0, -0.64527476, 0, 1.2929213, 3.5074568, 86.56617, 83.12551)
+
+[node name="Cloud94" parent="CloudPositionsAndCollissions" unique_id=1012873856 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.223152, 0, -0.76936585, 0, 1.4449999, 0, 0.76936585, 0, 1.223152, 9.083535, 92.763275, 72.358215)
+
+[node name="Cloud95" parent="CloudPositionsAndCollissions" unique_id=1491208551 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.12734693, 0, 1.4393774, 0, 1.4449998, 0, -1.4393774, 0, -0.12734693, 1.0972638, 103.92562, 64.12652)
+
+[node name="Cloud96" parent="CloudPositionsAndCollissions" unique_id=131731033 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, 7.3484206, 91.66421, 55.196117)
+
+[node name="Cloud97" parent="CloudPositionsAndCollissions" unique_id=1351899375 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.313573, 0, -0.6021219, 0, 1.4449999, 0, 0.6021219, 0, -1.313573, -5.709095, 97.25306, 62.380264)
+
+[node name="Cloud98" parent="CloudPositionsAndCollissions" unique_id=1716245529 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1287935, 0, 0.9021365, 0, 1.4449998, 0, -0.9021365, 0, -1.1287935, -14.371798, 91.66421, 77.80424)
+
+[node name="Cloud99" parent="CloudPositionsAndCollissions" unique_id=559510518 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7047157, 0, -0.25666273, 0, 0.75, 0, 0.25666273, 0, -0.7047157, -12.273649, 100.26153, 79.966866)
+
+[node name="Cloud100" parent="CloudPositionsAndCollissions" unique_id=1886206686 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, -4.5317135, 106.82537, 72.45576)
+
+[node name="Cloud101" parent="CloudPositionsAndCollissions" unique_id=707481907 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, -2.7122288, 102.178764, 86.43609)
+
+[node name="Cloud102" parent="CloudPositionsAndCollissions" unique_id=76466441 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, -7.212228, 107.219315, 83.939064)
+
+[node name="Cloud103" parent="CloudPositionsAndCollissions" unique_id=971754912 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, 3.218546, 115.76797, 94.69039)
+
+[node name="Cloud104" parent="CloudPositionsAndCollissions" unique_id=1283449648 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7228451, 0, -0.19998711, 0, 0.75, 0, 0.19998711, 0, 0.7228451, 5.331288, 124.30306, 78.68157)
+
+[node name="Cloud105" parent="CloudPositionsAndCollissions" unique_id=568574718 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3577523, 0, -0.4945035, 0, 1.4449999, 0, 0.4945035, 0, -1.3577523, 9.696576, 100.845024, 89.7407)
+
+[node name="Cloud106" parent="CloudPositionsAndCollissions" unique_id=927176058 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6478687, 0, -1.2916235, 0, 1.4449998, 0, 1.2916235, 0, -0.6478687, 13.931768, 108.617134, 66.75809)
+
+[node name="Cloud107" parent="CloudPositionsAndCollissions" unique_id=2046014017 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8138794, 0, -0.04272473, 0, 0.81499994, 0, 0.04272473, 0, -0.8138794, 19.083534, 97.78976, 66.19818)
+
+[node name="Cloud108" parent="CloudPositionsAndCollissions" unique_id=69057181 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6987845, 0, -1.2648025, 0, 1.4449998, 0, 1.2648025, 0, -0.6987845, -2.205699, 96.50403, 74.84536)
+
+[node name="Cloud109" parent="CloudPositionsAndCollissions" unique_id=595230307 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.26284605, 0, 0.9648378, 0, 1, 0, -0.9648378, 0, -0.26284605, 14.529881, 132.51164, 92.94508)
+
+[node name="Cloud110" parent="CloudPositionsAndCollissions" unique_id=265436331 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.55040795, 0, 0.83489585, 0, 1, 0, -0.83489585, 0, -0.55040795, 11.229128, 137.1692, 98.111465)
+
+[node name="Cloud111" parent="CloudPositionsAndCollissions" unique_id=1072174112 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9962492, 0, -0.08652991, 0, 1, 0, 0.08652991, 0, -0.9962492, 21.562347, 144.45561, 94.045135)
+
+[node name="Cloud112" parent="CloudPositionsAndCollissions" unique_id=633273152 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, 24.884031, 145.70949, 102.083084)
+
+[node name="Cloud113" parent="CloudPositionsAndCollissions" unique_id=912772279 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, 36.40647, 166.8038, 115.792145)
+
+[node name="Cloud114" parent="CloudPositionsAndCollissions" unique_id=1033395791 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, 10.164993, 166.8038, 132.73145)
+
+[node name="Cloud115" parent="CloudPositionsAndCollissions" unique_id=1247912661 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, 18.188366, 180.9168, 116.58753)
+
+[node name="Cloud116" parent="CloudPositionsAndCollissions" unique_id=1154255409 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881474, 0, 0.28403205, 0, 1, 0, -0.28403205, 0, -0.95881474, 27.355324, 188.87135, 110.9313)
+
+[node name="Cloud117" parent="CloudPositionsAndCollissions" unique_id=1463596783 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881486, 0, 0.28403208, 0, 1, 0, -0.28403208, 0, -0.95881486, 37.38167, 182.4746, 101.20389)
+
+[node name="Cloud118" parent="CloudPositionsAndCollissions" unique_id=11622319 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.67749107, 0, -1.9083059, 0, 2.0250003, 0, 1.9083059, 0, -0.67749107, 39.519806, 193.82173, 114.03972)
+
+[node name="Cloud119" parent="CloudPositionsAndCollissions" unique_id=1920267554 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0036905, 0, -2.8271198, 0, 2.025, 0, 2.8271198, 0, -1.0036905, 30.709343, 176.77017, 118.50817)
+
+[node name="Cloud120" parent="CloudPositionsAndCollissions" unique_id=1212947884 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7971838, 0, 0.60373676, 0, 1, 0, -0.60373676, 0, -0.7971838, 28.514698, 174.62675, 104.897095)
+
+[node name="Cloud121" parent="CloudPositionsAndCollissions" unique_id=1200459518 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0044515, 0, 0.76070833, 0, 1.26, 0, -0.76070833, 0, -1.0044515, 15.493528, 174.62675, 128.68192)
+
+[node name="Cloud122" parent="CloudPositionsAndCollissions" unique_id=1286184207 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1619136, 0, -0.487398, 0, 1.2600001, 0, 0.487398, 0, -1.1619136, 30.237366, 182.90764, 125.79089)
+
+[node name="Cloud123" parent="CloudPositionsAndCollissions" unique_id=1096218168 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05017072, 0, -1.2590008, 0, 1.2600001, 0, 1.2590008, 0, 0.05017072, 41.31219, 190.87746, 128.52512)
+
+[node name="Cloud124" parent="CloudPositionsAndCollissions" unique_id=880057013 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 49.41059, 200.79732, 121.92788)
+
+[node name="Cloud125" parent="CloudPositionsAndCollissions" unique_id=1384405028 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 51.331528, 195.20192, 128.12833)
+
+[node name="Cloud126" parent="CloudPositionsAndCollissions" unique_id=938890459 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 28.916862, 200.03267, 123.92243)
+
+[node name="Cloud127" parent="CloudPositionsAndCollissions" unique_id=1759898239 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 43.266815, 177.7601, 128.4808)
+
+[node name="Cloud128" parent="CloudPositionsAndCollissions" unique_id=1244174160 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0856977, 0, 0.6394225, 0, 1.2600001, 0, -0.6394225, 0, -1.0856977, 45.088234, 186.392, 120.14162)
+
+[node name="Cloud129" parent="CloudPositionsAndCollissions" unique_id=1506615084 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2217922, 0, 0.30793577, 0, 1.26, 0, -0.30793577, 0, -1.2217922, 11.865948, 188.02028, 128.46869)
+
+[node name="Cloud130" parent="CloudPositionsAndCollissions" unique_id=583732371 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.08863914, 0, 1.2568786, 0, 1.2600002, 0, -1.2568786, 0, -0.08863914, 26.703487, 195.30186, 132.08504)
+
+[node name="Cloud131" parent="CloudPositionsAndCollissions" unique_id=1582258502 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 30.49445, 200.885, 135.9925)
+
+[node name="Cloud132" parent="CloudPositionsAndCollissions" unique_id=1086283508 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 33.063774, 205.57399, 118.54159)
+
+[node name="Cloud133" parent="CloudPositionsAndCollissions" unique_id=1338068941 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.64302826, 0, 0.76584244, 0, 1, 0, -0.76584244, 0, -0.64302826, 22.121483, 136.20886, 100.683266)
+
+[node name="Cloud134" parent="CloudPositionsAndCollissions" unique_id=1806948254 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8270511, 0, -0.56212664, 0, 1, 0, 0.56212664, 0, -0.8270511, 20.664753, 142.1997, 114.0559)
+
+[node name="Cloud135" parent="CloudPositionsAndCollissions" unique_id=460676703 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.97725695, 0, 0.21205828, 0, 1, 0, -0.21205828, 0, -0.97725695, 30.364216, 145.07042, 112.85783)
+
+[node name="Cloud136" parent="CloudPositionsAndCollissions" unique_id=1772718370 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.56076086, 0, 0.30845934, 0, 0.64, 0, -0.30845934, 0, -0.56076086, 36.268433, 141.11375, 107.74687)
+
+[node name="Cloud137" parent="CloudPositionsAndCollissions" unique_id=1980974935 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.33381787, 0, -0.54604524, 0, 0.6399999, 0, 0.54604524, 0, -0.33381787, 24.641289, 153.67882, 119.02735)
+
+[node name="Cloud138" parent="CloudPositionsAndCollissions" unique_id=746398749 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, 12.281733, 145.84657, 103.04904)
+
+[node name="Cloud139" parent="CloudPositionsAndCollissions" unique_id=1429246994 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 27.60527, 150.9778, 103.51584)
+
+[node name="Cloud140" parent="CloudPositionsAndCollissions" unique_id=110563588 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 37.679356, 138.42392, 113.89951)
+
+[node name="Cloud141" parent="CloudPositionsAndCollissions" unique_id=1928361483 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 31.55577, 138.42392, 101.81231)
+
+[node name="Cloud142" parent="CloudPositionsAndCollissions" unique_id=343810556 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 16.340971, 141.4046, 110.77601)
+
+[node name="Cloud143" parent="CloudPositionsAndCollissions" unique_id=1564363536 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.39938667, 0, 1.38871, 0, 1.4449998, 0, -1.38871, 0, -0.39938667, 39.395264, 147.18675, 97.575134)
+
+[node name="Cloud144" parent="CloudPositionsAndCollissions" unique_id=2097094955 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4279168, 0, 0.22153819, 0, 1.4449999, 0, -0.22153819, 0, -1.4279168, 43.108414, 159.55693, 99.33339)
+
+[node name="Cloud145" parent="CloudPositionsAndCollissions" unique_id=1035999552 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.54313004, 0, -1.3390424, 0, 1.4449998, 0, 1.3390424, 0, -0.54313004, 5.131666, 159.55693, 107.43302)
+
+[node name="Cloud146" parent="CloudPositionsAndCollissions" unique_id=2102468029 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7086746, 0, -1.2592877, 0, 1.4449997, 0, 1.2592877, 0, 0.7086746, 18.245438, 149.66164, 121.91566)
+
+[node name="Cloud147" parent="CloudPositionsAndCollissions" unique_id=1121066142 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2929213, 0, 0.64527476, 0, 1.4449996, 0, -0.64527476, 0, 1.2929213, 29.561493, 149.66164, 122.04691)
+
+[node name="Cloud148" parent="CloudPositionsAndCollissions" unique_id=2058209337 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.223152, 0, -0.76936585, 0, 1.4449999, 0, 0.76936585, 0, 1.223152, 35.137573, 155.85875, 111.27962)
+
+[node name="Cloud149" parent="CloudPositionsAndCollissions" unique_id=437450606 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.12734693, 0, 1.4393774, 0, 1.4449998, 0, -1.4393774, 0, -0.12734693, 27.1513, 167.02109, 103.04792)
+
+[node name="Cloud150" parent="CloudPositionsAndCollissions" unique_id=1158546390 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, 33.40246, 154.75967, 94.11752)
+
+[node name="Cloud151" parent="CloudPositionsAndCollissions" unique_id=1523204227 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.313573, 0, -0.6021219, 0, 1.4449999, 0, 0.6021219, 0, -1.313573, 20.344942, 160.34853, 101.30167)
+
+[node name="Cloud152" parent="CloudPositionsAndCollissions" unique_id=369838170 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1287935, 0, 0.9021365, 0, 1.4449998, 0, -0.9021365, 0, -1.1287935, 11.68224, 154.75967, 116.72564)
+
+[node name="Cloud153" parent="CloudPositionsAndCollissions" unique_id=712938389 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7047157, 0, -0.25666273, 0, 0.75, 0, 0.25666273, 0, -0.7047157, 13.780388, 163.357, 118.88827)
+
+[node name="Cloud154" parent="CloudPositionsAndCollissions" unique_id=214778015 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, 21.522324, 169.92084, 111.37716)
+
+[node name="Cloud155" parent="CloudPositionsAndCollissions" unique_id=1494656272 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, 23.341808, 165.27423, 125.35748)
+
+[node name="Cloud156" parent="CloudPositionsAndCollissions" unique_id=1068969966 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, 18.841808, 170.31477, 122.860466)
+
+[node name="Cloud157" parent="CloudPositionsAndCollissions" unique_id=1002956003 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, 29.272583, 178.86343, 133.61179)
+
+[node name="Cloud158" parent="CloudPositionsAndCollissions" unique_id=510573022 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7228451, 0, -0.19998711, 0, 0.75, 0, 0.19998711, 0, 0.7228451, 31.385324, 187.39853, 117.602974)
+
+[node name="Cloud159" parent="CloudPositionsAndCollissions" unique_id=279284524 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3577523, 0, -0.4945035, 0, 1.4449999, 0, 0.4945035, 0, -1.3577523, 35.750614, 163.94049, 128.66211)
+
+[node name="Cloud160" parent="CloudPositionsAndCollissions" unique_id=179188616 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6478687, 0, -1.2916235, 0, 1.4449998, 0, 1.2916235, 0, -0.6478687, 39.985806, 171.7126, 105.67949)
+
+[node name="Cloud161" parent="CloudPositionsAndCollissions" unique_id=2123962317 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8138794, 0, -0.04272473, 0, 0.81499994, 0, 0.04272473, 0, -0.8138794, 45.137573, 160.88522, 105.11958)
+
+[node name="Cloud162" parent="CloudPositionsAndCollissions" unique_id=1947129878 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6987845, 0, -1.2648025, 0, 1.4449998, 0, 1.2648025, 0, -0.6987845, 23.84834, 159.5995, 113.76676)
+
+[node name="Cloud163" parent="CloudPositionsAndCollissions" unique_id=521911189 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.69483405, 0, 0.7191701, 0, 1, 0, -0.7191701, 0, 0.69483405, 24.146507, 187.4494, 131.48016)
+
+[node name="Cloud164" parent="CloudPositionsAndCollissions" unique_id=948906489 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.43614215, 0, 0.8998778, 0, 1, 0, -0.8998778, 0, 0.43614215, 18.018845, 192.10696, 131.2847)
+
+[node name="Cloud165" parent="CloudPositionsAndCollissions" unique_id=1239287277 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5836972, 0, 0.81197137, 0, 1, 0, -0.81197137, 0, -0.5836972, 26.796425, 199.39337, 138.0865)
+
+[node name="Cloud166" parent="CloudPositionsAndCollissions" unique_id=2049491230 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.029851735, 0, 0.8844962, 0, 0.8849999, 0, -0.8844962, 0, -0.029851735, 21.586548, 200.64725, 145.05064)
+
+[node name="Cloud167" parent="CloudPositionsAndCollissions" unique_id=1186904094 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.029851735, 0, 0.8844962, 0, 0.8849999, 0, -0.8844962, 0, -0.029851735, 15.695351, 221.74156, 161.96214)
+
+[node name="Cloud168" parent="CloudPositionsAndCollissions" unique_id=280640706 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.89536226, 0, 0.44533855, 0, 1, 0, -0.44533855, 0, 0.89536226, -12.278751, 221.74156, 148.06953)
+
+[node name="Cloud169" parent="CloudPositionsAndCollissions" unique_id=1854115622 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.89536226, 0, 0.44533855, 0, 1, 0, -0.44533855, 0, 0.89536226, 5.6978035, 235.85455, 146.71155)
+
+[node name="Cloud170" parent="CloudPositionsAndCollissions" unique_id=541982636 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.24608567, 0, 0.96924806, 0, 1, 0, -0.96924806, 0, -0.24608567, 15.245537, 243.80911, 151.6982)
+
+[node name="Cloud171" parent="CloudPositionsAndCollissions" unique_id=1927219332 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.2460857, 0, 0.9692482, 0, 1, 0, -0.9692482, 0, -0.2460857, 28.731552, 237.41235, 155.34206)
+
+[node name="Cloud172" parent="CloudPositionsAndCollissions" unique_id=630496170 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.9864273, 0, -0.39335936, 0, 2.025, 0, 0.39335936, 0, -1.9864273, 18.793133, 248.75949, 163.74193)
+
+[node name="Cloud173" parent="CloudPositionsAndCollissions" unique_id=505081697 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-2.9428554, 0, -0.5827548, 0, 2.025, 0, 0.5827548, 0, -2.9428554, 10.448456, 231.70793, 158.45442)
+
+[node name="Cloud174" parent="CloudPositionsAndCollissions" unique_id=1150845093 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.11131272, 0, 0.9937855, 0, 1, 0, -0.9937855, 0, 0.11131272, 21.024265, 229.56451, 149.60962)
+
+[node name="Cloud175" parent="CloudPositionsAndCollissions" unique_id=64190294 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.14025402, 0, 1.2521696, 0, 1.26, 0, -1.2521696, 0, 0.14025402, -6.0742455, 229.56451, 150.57874)
+
+[node name="Cloud176" parent="CloudPositionsAndCollissions" unique_id=185627542 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0129123, 0, 0.7494059, 0, 1.2600002, 0, -0.7494059, 0, -1.0129123, 3.9481525, 237.8454, 161.77206)
+
+[node name="Cloud177" parent="CloudPositionsAndCollissions" unique_id=1271458628 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0563775, 0, -0.6867802, 0, 1.2600002, 0, 0.6867802, 0, -1.0563775, 7.260254, 245.81522, 172.68799)
+
+[node name="Cloud178" parent="CloudPositionsAndCollissions" unique_id=448976268 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 17.070423, 255.73508, 176.2752)
+
+[node name="Cloud179" parent="CloudPositionsAndCollissions" unique_id=1730074158 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 12.723637, 250.13968, 181.09608)
+
+[node name="Cloud180" parent="CloudPositionsAndCollissions" unique_id=774673731 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 4.878872, 254.97043, 159.68192)
+
+[node name="Cloud181" parent="CloudPositionsAndCollissions" unique_id=677203673 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 8.297636, 232.69786, 174.34521)
+
+[node name="Cloud182" parent="CloudPositionsAndCollissions" unique_id=278030756 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.005519986, 0, 1.2599881, 0, 1.2600001, 0, -1.2599881, 0, -0.005519986, 16.395805, 241.32976, 171.6472)
+
+[node name="Cloud183" parent="CloudPositionsAndCollissions" unique_id=192594738 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.35998878, 0, 1.2074805, 0, 1.2600001, 0, -1.2074805, 0, -0.35998878, -7.7455864, 242.95804, 147.35207)
+
+[node name="Cloud184" parent="CloudPositionsAndCollissions" unique_id=1265340933 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.0348866, 0, 0.7187562, 0, 1.2600002, 0, -0.7187562, 0, 1.0348866, -3.267931, 250.23962, 161.95279)
+
+[node name="Cloud185" parent="CloudPositionsAndCollissions" unique_id=465484945 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2053549, 0, 0.36704266, 0, 1.2600002, 0, -0.36704266, 0, 1.2053549, -4.6880074, 255.82275, 167.20856)
+
+[node name="Cloud186" parent="CloudPositionsAndCollissions" unique_id=1250365129 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2053549, 0, 0.36704266, 0, 1.2600002, 0, -0.36704266, 0, 1.2053549, 11.623436, 260.51175, 160.49498)
+
+[node name="Cloud187" parent="CloudPositionsAndCollissions" unique_id=392368836 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.3294434, 0, 0.94417536, 0, 1, 0, -0.94417536, 0, 0.3294434, 21.377258, 191.14662, 141.96077)
+
+[node name="Cloud188" parent="CloudPositionsAndCollissions" unique_id=80333034 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9059386, 0, 0.423409, 0, 1, 0, -0.423409, 0, -0.9059386, 9.139608, 197.13747, 147.54555)
+
+[node name="Cloud189" parent="CloudPositionsAndCollissions" unique_id=56677299 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.31737083, 0, 0.94830143, 0, 1, 0, -0.94830143, 0, -0.31737083, 15.128117, 200.00818, 155.26906)
+
+[node name="Cloud190" parent="CloudPositionsAndCollissions" unique_id=252414271 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.021587789, 0, 0.63963574, 0, 0.64, 0, -0.63963574, 0, -0.021587789, 22.539154, 196.05151, 157.73038)
+
+[node name="Cloud191" parent="CloudPositionsAndCollissions" unique_id=1089618542 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.63995314, 0, 0.0077295303, 0, 0.6399999, 0, -0.0077295303, 0, -0.63995314, 6.899988, 208.61658, 153.50475)
+
+[node name="Cloud192" parent="CloudPositionsAndCollissions" unique_id=169846807 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.048741043, 0, 1.4441777, 0, 1.445, 0, -1.4441777, 0, -0.048741043, 14.313469, 200.78433, 134.71365)
+
+[node name="Cloud193" parent="CloudPositionsAndCollissions" unique_id=1070732939 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 21.746422, 205.91556, 148.12187)
+
+[node name="Cloud194" parent="CloudPositionsAndCollissions" unique_id=1959523147 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 17.97271, 193.36168, 162.0885)
+
+[node name="Cloud195" parent="CloudPositionsAndCollissions" unique_id=1174307963 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 25.230167, 193.36168, 150.64613)
+
+[node name="Cloud196" parent="CloudPositionsAndCollissions" unique_id=755482177 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 9.747944, 196.34236, 142.1527)
+
+[node name="Cloud197" parent="CloudPositionsAndCollissions" unique_id=434481670 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.98931783, 0, 1.0532215, 0, 1.4449998, 0, -1.0532215, 0, 0.98931783, 32.87967, 202.12451, 155.2174)
+
+[node name="Cloud198" parent="CloudPositionsAndCollissions" unique_id=1044653292 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5396225, 0, 1.3404601, 0, 1.4449999, 0, -1.3404601, 0, -0.5396225, 33.266907, 214.49469, 159.30751)
+
+[node name="Cloud199" parent="CloudPositionsAndCollissions" unique_id=742429037 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4284915, 0, -0.21779892, 0, 1.4449997, 0, 0.21779892, 0, -1.4284915, 6.8902817, 214.49469, 130.80995)
+
+[node name="Cloud200" parent="CloudPositionsAndCollissions" unique_id=242546163 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.71996504, 0, -1.252867, 0, 1.4449996, 0, 1.252867, 0, -0.71996504, 1.1478157, 204.5994, 149.48459)
+
+[node name="Cloud201" parent="CloudPositionsAndCollissions" unique_id=352629251 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2155741, 0, -0.781284, 0, 1.4449997, 0, 0.781284, 0, 1.2155741, 6.820322, 204.5994, 159.27708)
+
+[node name="Cloud202" parent="CloudPositionsAndCollissions" unique_id=2095995158 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.03588438, 0, -1.4445543, 0, 1.4449999, 0, 1.4445543, 0, -0.03588438, 18.924847, 210.79651, 158.56459)
+
+[node name="Cloud203" parent="CloudPositionsAndCollissions" unique_id=1659832521 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.1719428, 0, 0.8453252, 0, 1.4449998, 0, -0.8453252, 0, 1.1719428, 21.916481, 221.95885, 147.49248)
+
+[node name="Cloud204" parent="CloudPositionsAndCollissions" unique_id=1176675901 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.048741043, 0, 1.4441777, 0, 1.445, 0, -1.4441777, 0, -0.048741043, 32.787445, 209.69743, 148.29929)
+
+[node name="Cloud205" parent="CloudPositionsAndCollissions" unique_id=729362150 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1890452, 0, 0.8210945, 0, 1.4449999, 0, -0.8210945, 0, -1.1890452, 19.937523, 215.28629, 140.7501)
+
+[node name="Cloud206" parent="CloudPositionsAndCollissions" unique_id=1584761085 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.19823247, 0, 1.4313382, 0, 1.4449998, 0, -1.4313382, 0, 0.19823247, 2.2528534, 209.69743, 141.19058)
+
+[node name="Cloud207" parent="CloudPositionsAndCollissions" unique_id=76328957 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5808691, 0, 0.47443777, 0, 0.74999994, 0, -0.47443777, 0, -0.5808691, 1.4668922, 218.29475, 144.09943)
+
+[node name="Cloud208" parent="CloudPositionsAndCollissions" unique_id=2115573477 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5664356, 0, -0.49157983, 0, 0.75000024, 0, 0.49157983, 0, -0.5664356, 11.880238, 224.8586, 146.91307)
+
+[node name="Cloud209" parent="CloudPositionsAndCollissions" unique_id=1519091993 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5664356, 0, -0.49157983, 0, 0.75000024, 0, 0.49157983, 0, -0.5664356, 0.79529953, 220.21199, 155.6242)
+
+[node name="Cloud210" parent="CloudPositionsAndCollissions" unique_id=1244868209 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7235697, 0, 0.19734931, 0, 0.75, 0, -0.19734931, 0, 0.7235697, 0.6406956, 225.25253, 150.48016)
+
+[node name="Cloud211" parent="CloudPositionsAndCollissions" unique_id=2121772488 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7235697, 0, 0.19734931, 0, 0.75, 0, -0.19734931, 0, 0.7235697, -3.2666245, 233.8012, 164.9413)
+
+[node name="Cloud212" parent="CloudPositionsAndCollissions" unique_id=594105945 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.19767761, 0, -0.7234801, 0, 0.75, 0, 0.7234801, 0, 0.19767761, 11.5720215, 242.33629, 158.57259)
+
+[node name="Cloud213" parent="CloudPositionsAndCollissions" unique_id=1173568948 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.119141, 0, 0.9140835, 0, 1.4449999, 0, -0.9140835, 0, -1.119141, 4.2991714, 218.87825, 167.97823)
+
+[node name="Cloud214" parent="CloudPositionsAndCollissions" unique_id=1980044660 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4412856, 0, -0.10354018, 0, 1.4449997, 0, 0.10354018, 0, -1.4412856, 26.21643, 226.65036, 159.86827)
+
+[node name="Cloud215" parent="CloudPositionsAndCollissions" unique_id=1706928932 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.45281336, 0, 0.677632, 0, 0.8149999, 0, -0.677632, 0, -0.45281336, 29.331467, 215.82298, 164.00961)
+
+[node name="Cloud216" parent="CloudPositionsAndCollissions" unique_id=1155112479 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4442654, 0, -0.046069264, 0, 1.4449997, 0, 0.046069264, 0, -1.4442654, 11.01572, 214.53726, 150.13379)
+
+[node name="Cloud217" parent="CloudPositionsAndCollissions" unique_id=983208563 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.67749107, 0, -1.9083059, 0, 2.0250003, 0, 1.9083059, 0, -0.67749107, 13.465752, 258.82675, 165.18532)
+
+[node name="Cloud218" parent="CloudPositionsAndCollissions" unique_id=1878027199 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05017072, 0, -1.2590008, 0, 1.2600001, 0, 1.2590008, 0, 0.05017072, 15.258138, 255.88248, 179.67072)
+
+[node name="Cloud219" parent="CloudPositionsAndCollissions" unique_id=296661695 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 23.356537, 265.80234, 173.07349)
+
+[node name="Cloud220" parent="CloudPositionsAndCollissions" unique_id=2009655682 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 25.277475, 260.20694, 179.27393)
+
+[node name="Cloud221" parent="CloudPositionsAndCollissions" unique_id=1117992324 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 2.8628092, 265.0377, 175.06802)
+
+[node name="Cloud222" parent="CloudPositionsAndCollissions" unique_id=1033330632 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0856977, 0, 0.6394225, 0, 1.2600001, 0, -0.6394225, 0, -1.0856977, 19.034184, 251.39703, 171.28722)
+
+[node name="Cloud223" parent="CloudPositionsAndCollissions" unique_id=1400566085 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.08863914, 0, 1.2568786, 0, 1.2600002, 0, -1.2568786, 0, -0.08863914, 0.6494341, 260.3069, 183.23064)
+
+[node name="Cloud224" parent="CloudPositionsAndCollissions" unique_id=636535401 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 4.4403963, 265.89, 187.13809)
+
+[node name="Cloud225" parent="CloudPositionsAndCollissions" unique_id=902336494 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 7.0097218, 270.579, 169.6872)
+
+[node name="Cloud226" parent="CloudPositionsAndCollissions" unique_id=358529845 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.26284605, 0, 0.9648378, 0, 1, 0, -0.9648378, 0, -0.26284605, 14.529865, 260.61212, 183.01208)
+
+[node name="Cloud227" parent="CloudPositionsAndCollissions" unique_id=2100943758 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.55040795, 0, 0.83489585, 0, 1, 0, -0.83489585, 0, -0.55040795, 11.229113, 265.2697, 188.17847)
+
+[node name="Cloud228" parent="CloudPositionsAndCollissions" unique_id=2132677689 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9962492, 0, -0.08652991, 0, 1, 0, 0.08652991, 0, -0.9962492, 21.562332, 272.5561, 184.11214)
+
+[node name="Cloud229" parent="CloudPositionsAndCollissions" unique_id=877387236 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, 24.884016, 273.81, 192.15009)
+
+[node name="Cloud230" parent="CloudPositionsAndCollissions" unique_id=1649503239 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.77542716, 0, 0.4265415, 0, 0.885, 0, -0.4265415, 0, -0.77542716, 36.406456, 294.9043, 205.85915)
+
+[node name="Cloud231" parent="CloudPositionsAndCollissions" unique_id=1806332178 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, 10.164978, 294.9043, 222.79845)
+
+[node name="Cloud232" parent="CloudPositionsAndCollissions" unique_id=956654864 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.07501352, 0, 0.9971825, 0, 1, 0, -0.9971825, 0, 0.07501352, 18.18835, 309.01727, 206.65454)
+
+[node name="Cloud233" parent="CloudPositionsAndCollissions" unique_id=1631424459 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881474, 0, 0.28403205, 0, 1, 0, -0.28403205, 0, -0.95881474, 27.355309, 316.97186, 200.99829)
+
+[node name="Cloud234" parent="CloudPositionsAndCollissions" unique_id=467031803 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.95881486, 0, 0.28403208, 0, 1, 0, -0.28403208, 0, -0.95881486, 37.381657, 310.57507, 191.27089)
+
+[node name="Cloud235" parent="CloudPositionsAndCollissions" unique_id=66225908 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.67749107, 0, -1.9083059, 0, 2.0250003, 0, 1.9083059, 0, -0.67749107, 39.51979, 321.92224, 204.10672)
+
+[node name="Cloud236" parent="CloudPositionsAndCollissions" unique_id=163445686 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0036905, 0, -2.8271198, 0, 2.025, 0, 2.8271198, 0, -1.0036905, 30.709328, 304.87067, 208.57516)
+
+[node name="Cloud237" parent="CloudPositionsAndCollissions" unique_id=1741599536 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7971838, 0, 0.60373676, 0, 1, 0, -0.60373676, 0, -0.7971838, 28.514683, 302.72723, 194.9641)
+
+[node name="Cloud238" parent="CloudPositionsAndCollissions" unique_id=126413984 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0044515, 0, 0.76070833, 0, 1.26, 0, -0.76070833, 0, -1.0044515, 15.493513, 302.72723, 218.74892)
+
+[node name="Cloud239" parent="CloudPositionsAndCollissions" unique_id=688673443 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1619136, 0, -0.487398, 0, 1.2600001, 0, 0.487398, 0, -1.1619136, 30.23735, 311.00812, 215.8579)
+
+[node name="Cloud240" parent="CloudPositionsAndCollissions" unique_id=869959868 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.05017072, 0, -1.2590008, 0, 1.2600001, 0, 1.2590008, 0, 0.05017072, 41.312176, 318.97797, 218.59212)
+
+[node name="Cloud241" parent="CloudPositionsAndCollissions" unique_id=193153037 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 49.410576, 328.89783, 211.99487)
+
+[node name="Cloud242" parent="CloudPositionsAndCollissions" unique_id=330494900 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 51.331512, 323.30243, 218.19533)
+
+[node name="Cloud243" parent="CloudPositionsAndCollissions" unique_id=2015994658 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 28.916847, 328.13318, 213.98944)
+
+[node name="Cloud244" parent="CloudPositionsAndCollissions" unique_id=620732230 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.9158769, 0, -0.86531466, 0, 1.2600001, 0, 0.86531466, 0, 0.9158769, 43.2668, 305.8606, 218.5478)
+
+[node name="Cloud245" parent="CloudPositionsAndCollissions" unique_id=968009175 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0856977, 0, 0.6394225, 0, 1.2600001, 0, -0.6394225, 0, -1.0856977, 45.08822, 314.4925, 210.20862)
+
+[node name="Cloud246" parent="CloudPositionsAndCollissions" unique_id=46215076 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.2217922, 0, 0.30793577, 0, 1.26, 0, -0.30793577, 0, -1.2217922, 11.865932, 316.1208, 218.53569)
+
+[node name="Cloud247" parent="CloudPositionsAndCollissions" unique_id=818317172 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.08863914, 0, 1.2568786, 0, 1.2600002, 0, -1.2568786, 0, -0.08863914, 26.703472, 323.40234, 222.15204)
+
+[node name="Cloud248" parent="CloudPositionsAndCollissions" unique_id=1293419416 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 30.494434, 328.98547, 226.0595)
+
+[node name="Cloud249" parent="CloudPositionsAndCollissions" unique_id=1218641218 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.30078682, 0, 1.2235719, 0, 1.2600002, 0, -1.2235719, 0, 0.30078682, 33.06376, 333.6745, 208.60858)
+
+[node name="Cloud250" parent="CloudPositionsAndCollissions" unique_id=1701954398 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.64302826, 0, 0.76584244, 0, 1, 0, -0.76584244, 0, -0.64302826, 22.121468, 264.30936, 190.75027)
+
+[node name="Cloud251" parent="CloudPositionsAndCollissions" unique_id=2029595599 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8270511, 0, -0.56212664, 0, 1, 0, 0.56212664, 0, -0.8270511, 20.664738, 270.3002, 204.1229)
+
+[node name="Cloud252" parent="CloudPositionsAndCollissions" unique_id=1780884110 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.97725695, 0, 0.21205828, 0, 1, 0, -0.21205828, 0, -0.97725695, 30.3642, 273.1709, 202.92484)
+
+[node name="Cloud253" parent="CloudPositionsAndCollissions" unique_id=613706333 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.56076086, 0, 0.30845934, 0, 0.64, 0, -0.30845934, 0, -0.56076086, 36.268417, 269.21423, 197.81387)
+
+[node name="Cloud254" parent="CloudPositionsAndCollissions" unique_id=858353292 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.33381787, 0, -0.54604524, 0, 0.6399999, 0, 0.54604524, 0, -0.33381787, 24.641273, 281.7793, 209.09436)
+
+[node name="Cloud255" parent="CloudPositionsAndCollissions" unique_id=641176978 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, 12.281717, 273.94708, 193.11604)
+
+[node name="Cloud256" parent="CloudPositionsAndCollissions" unique_id=936715399 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 27.605255, 279.0783, 193.58284)
+
+[node name="Cloud257" parent="CloudPositionsAndCollissions" unique_id=361689044 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 37.67934, 266.5244, 203.96652)
+
+[node name="Cloud258" parent="CloudPositionsAndCollissions" unique_id=654427027 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 31.555756, 266.5244, 191.8793)
+
+[node name="Cloud259" parent="CloudPositionsAndCollissions" unique_id=2059463733 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4020162, 0, -0.34982175, 0, 1.4449999, 0, 0.34982175, 0, -1.4020162, 16.340956, 269.5051, 200.84302)
+
+[node name="Cloud260" parent="CloudPositionsAndCollissions" unique_id=686162020 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.39938667, 0, 1.38871, 0, 1.4449998, 0, -1.38871, 0, -0.39938667, 39.39525, 275.28723, 187.64214)
+
+[node name="Cloud261" parent="CloudPositionsAndCollissions" unique_id=286481389 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4279168, 0, 0.22153819, 0, 1.4449999, 0, -0.22153819, 0, -1.4279168, 43.1084, 287.6574, 189.40039)
+
+[node name="Cloud262" parent="CloudPositionsAndCollissions" unique_id=1922717835 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.54313004, 0, -1.3390424, 0, 1.4449998, 0, 1.3390424, 0, -0.54313004, 5.131651, 287.6574, 197.50003)
+
+[node name="Cloud263" parent="CloudPositionsAndCollissions" unique_id=606837179 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7086746, 0, -1.2592877, 0, 1.4449997, 0, 1.2592877, 0, 0.7086746, 18.245422, 277.76215, 211.98267)
+
+[node name="Cloud264" parent="CloudPositionsAndCollissions" unique_id=1676890621 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2929213, 0, 0.64527476, 0, 1.4449996, 0, -0.64527476, 0, 1.2929213, 29.561478, 277.76215, 212.11392)
+
+[node name="Cloud265" parent="CloudPositionsAndCollissions" unique_id=1757464424 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.223152, 0, -0.76936585, 0, 1.4449999, 0, 0.76936585, 0, 1.223152, 35.137558, 283.95923, 201.34662)
+
+[node name="Cloud266" parent="CloudPositionsAndCollissions" unique_id=1297023223 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.12734693, 0, 1.4393774, 0, 1.4449998, 0, -1.4393774, 0, -0.12734693, 27.151285, 295.12158, 193.11493)
+
+[node name="Cloud267" parent="CloudPositionsAndCollissions" unique_id=1490775225 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.266093, 0, 0.6964435, 0, 1.445, 0, -0.6964435, 0, -1.266093, 33.402443, 282.86017, 184.18452)
+
+[node name="Cloud268" parent="CloudPositionsAndCollissions" unique_id=1253869330 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.313573, 0, -0.6021219, 0, 1.4449999, 0, 0.6021219, 0, -1.313573, 20.344927, 288.44904, 191.36867)
+
+[node name="Cloud269" parent="CloudPositionsAndCollissions" unique_id=1618728139 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1287935, 0, 0.9021365, 0, 1.4449998, 0, -0.9021365, 0, -1.1287935, 11.682224, 282.86017, 206.79263)
+
+[node name="Cloud270" parent="CloudPositionsAndCollissions" unique_id=180285403 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.7047157, 0, -0.25666273, 0, 0.75, 0, 0.25666273, 0, -0.7047157, 13.780373, 291.4575, 208.95526)
+
+[node name="Cloud271" parent="CloudPositionsAndCollissions" unique_id=1004555060 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, 21.522308, 298.02133, 201.44415)
+
+[node name="Cloud272" parent="CloudPositionsAndCollissions" unique_id=864657512 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.13289091, 0, -0.7381328, 0, 0.7500001, 0, 0.7381328, 0, 0.13289091, 23.341793, 293.37473, 215.42448)
+
+[node name="Cloud273" parent="CloudPositionsAndCollissions" unique_id=20896438 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, 18.841793, 298.41528, 212.92746)
+
+[node name="Cloud274" parent="CloudPositionsAndCollissions" unique_id=190803969 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.20031509, 0, 0.72275424, 0, 0.75000006, 0, -0.72275424, 0, 0.20031509, 29.272568, 306.96393, 223.67879)
+
+[node name="Cloud275" parent="CloudPositionsAndCollissions" unique_id=345193081 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7228451, 0, -0.19998711, 0, 0.75, 0, 0.19998711, 0, 0.7228451, 31.38531, 315.49902, 207.66998)
+
+[node name="Cloud276" parent="CloudPositionsAndCollissions" unique_id=2005837862 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.3577523, 0, -0.4945035, 0, 1.4449999, 0, 0.4945035, 0, -1.3577523, 35.7506, 292.041, 218.72911)
+
+[node name="Cloud277" parent="CloudPositionsAndCollissions" unique_id=922609406 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6478687, 0, -1.2916235, 0, 1.4449998, 0, 1.2916235, 0, -0.6478687, 39.98579, 299.8131, 195.74649)
+
+[node name="Cloud278" parent="CloudPositionsAndCollissions" unique_id=466805882 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.8138794, 0, -0.04272473, 0, 0.81499994, 0, 0.04272473, 0, -0.8138794, 45.137558, 288.98572, 195.18658)
+
+[node name="Cloud279" parent="CloudPositionsAndCollissions" unique_id=2041980108 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.6987845, 0, -1.2648025, 0, 1.4449998, 0, 1.2648025, 0, -0.6987845, 23.848324, 287.7, 203.83377)
+
+[node name="Cloud280" parent="CloudPositionsAndCollissions" unique_id=1747461948 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.69483405, 0, 0.7191701, 0, 1, 0, -0.7191701, 0, 0.69483405, 24.146492, 315.5499, 221.54716)
+
+[node name="Cloud281" parent="CloudPositionsAndCollissions" unique_id=1326492452 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.43614215, 0, 0.8998778, 0, 1, 0, -0.8998778, 0, 0.43614215, 18.01883, 320.20746, 221.3517)
+
+[node name="Cloud282" parent="CloudPositionsAndCollissions" unique_id=361255907 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5836972, 0, 0.81197137, 0, 1, 0, -0.81197137, 0, -0.5836972, 26.79641, 327.49387, 228.1535)
+
+[node name="Cloud283" parent="CloudPositionsAndCollissions" unique_id=707458000 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.029851735, 0, 0.8844962, 0, 0.8849999, 0, -0.8844962, 0, -0.029851735, 21.586533, 328.74774, 235.11765)
+
+[node name="Cloud284" parent="CloudPositionsAndCollissions" unique_id=676369856 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.029851735, 0, 0.8844962, 0, 0.8849999, 0, -0.8844962, 0, -0.029851735, 15.695335, 349.84204, 252.02914)
+
+[node name="Cloud285" parent="CloudPositionsAndCollissions" unique_id=1131341016 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.89536226, 0, 0.44533855, 0, 1, 0, -0.44533855, 0, 0.89536226, -12.278767, 349.84204, 238.13654)
+
+[node name="Cloud286" parent="CloudPositionsAndCollissions" unique_id=1882812545 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.89536226, 0, 0.44533855, 0, 1, 0, -0.44533855, 0, 0.89536226, 5.6977882, 363.95505, 236.77855)
+
+[node name="Cloud287" parent="CloudPositionsAndCollissions" unique_id=752263193 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.24608567, 0, 0.96924806, 0, 1, 0, -0.96924806, 0, -0.24608567, 15.245522, 371.9096, 241.7652)
+
+[node name="Cloud288" parent="CloudPositionsAndCollissions" unique_id=758379610 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.2460857, 0, 0.9692482, 0, 1, 0, -0.9692482, 0, -0.2460857, 28.731537, 365.51285, 245.40906)
+
+[node name="Cloud289" parent="CloudPositionsAndCollissions" unique_id=1652466435 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.9864273, 0, -0.39335936, 0, 2.025, 0, 0.39335936, 0, -1.9864273, 18.793118, 376.86, 253.80893)
+
+[node name="Cloud290" parent="CloudPositionsAndCollissions" unique_id=1622509979 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-2.9428554, 0, -0.5827548, 0, 2.025, 0, 0.5827548, 0, -2.9428554, 10.448441, 359.8084, 248.52142)
+
+[node name="Cloud291" parent="CloudPositionsAndCollissions" unique_id=1543655711 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.11131272, 0, 0.9937855, 0, 1, 0, -0.9937855, 0, 0.11131272, 21.02425, 357.665, 239.67662)
+
+[node name="Cloud292" parent="CloudPositionsAndCollissions" unique_id=588673806 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.14025402, 0, 1.2521696, 0, 1.26, 0, -1.2521696, 0, 0.14025402, -6.0742607, 357.665, 240.64574)
+
+[node name="Cloud293" parent="CloudPositionsAndCollissions" unique_id=1403149290 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0129123, 0, 0.7494059, 0, 1.2600002, 0, -0.7494059, 0, -1.0129123, 3.9481373, 365.9459, 251.83907)
+
+[node name="Cloud294" parent="CloudPositionsAndCollissions" unique_id=1550742777 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0563775, 0, -0.6867802, 0, 1.2600002, 0, 0.6867802, 0, -1.0563775, 7.2602386, 373.9157, 262.755)
+
+[node name="Cloud295" parent="CloudPositionsAndCollissions" unique_id=1695520807 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 17.070408, 383.83557, 266.34222)
+
+[node name="Cloud296" parent="CloudPositionsAndCollissions" unique_id=1245971313 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 12.723621, 378.24017, 271.1631)
+
+[node name="Cloud297" parent="CloudPositionsAndCollissions" unique_id=1154339800 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 4.8788567, 383.07092, 249.74892)
+
+[node name="Cloud298" parent="CloudPositionsAndCollissions" unique_id=281622979 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.27543977, 0, -1.2295256, 0, 1.2600001, 0, 1.2295256, 0, -0.27543977, 8.297621, 360.79834, 264.41223)
+
+[node name="Cloud299" parent="CloudPositionsAndCollissions" unique_id=1391263349 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.005519986, 0, 1.2599881, 0, 1.2600001, 0, -1.2599881, 0, -0.005519986, 16.39579, 369.43024, 261.7142)
+
+[node name="Cloud300" parent="CloudPositionsAndCollissions" unique_id=487592740 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.35998878, 0, 1.2074805, 0, 1.2600001, 0, -1.2074805, 0, -0.35998878, -7.7456017, 371.05853, 237.41907)
+
+[node name="Cloud301" parent="CloudPositionsAndCollissions" unique_id=839984655 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.0348866, 0, 0.7187562, 0, 1.2600002, 0, -0.7187562, 0, 1.0348866, -3.2679462, 378.34012, 252.01979)
+
+[node name="Cloud302" parent="CloudPositionsAndCollissions" unique_id=846045030 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2053549, 0, 0.36704266, 0, 1.2600002, 0, -0.36704266, 0, 1.2053549, -4.6880226, 383.92325, 257.27557)
+
+[node name="Cloud303" parent="CloudPositionsAndCollissions" unique_id=2127119148 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2053549, 0, 0.36704266, 0, 1.2600002, 0, -0.36704266, 0, 1.2053549, 11.623421, 388.61224, 250.56198)
+
+[node name="Cloud304" parent="CloudPositionsAndCollissions" unique_id=1210523992 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.3294434, 0, 0.94417536, 0, 1, 0, -0.94417536, 0, 0.3294434, 21.377243, 319.24713, 232.02777)
+
+[node name="Cloud305" parent="CloudPositionsAndCollissions" unique_id=98507849 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.9059386, 0, 0.423409, 0, 1, 0, -0.423409, 0, -0.9059386, 9.139593, 325.23798, 237.61255)
+
+[node name="Cloud306" parent="CloudPositionsAndCollissions" unique_id=2127559976 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.31737083, 0, 0.94830143, 0, 1, 0, -0.94830143, 0, -0.31737083, 15.128101, 328.10867, 245.33606)
+
+[node name="Cloud307" parent="CloudPositionsAndCollissions" unique_id=1481145957 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.021587789, 0, 0.63963574, 0, 0.64, 0, -0.63963574, 0, -0.021587789, 22.539139, 324.152, 247.79738)
+
+[node name="Cloud308" parent="CloudPositionsAndCollissions" unique_id=694629578 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.63995314, 0, 0.0077295303, 0, 0.6399999, 0, -0.0077295303, 0, -0.63995314, 6.899973, 336.71707, 243.57175)
+
+[node name="Cloud309" parent="CloudPositionsAndCollissions" unique_id=1419776867 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.048741043, 0, 1.4441777, 0, 1.445, 0, -1.4441777, 0, -0.048741043, 14.313454, 328.88483, 224.78065)
+
+[node name="Cloud310" parent="CloudPositionsAndCollissions" unique_id=918235 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 21.746407, 334.01605, 238.18887)
+
+[node name="Cloud311" parent="CloudPositionsAndCollissions" unique_id=1907854781 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 17.972694, 321.46216, 252.1555)
+
+[node name="Cloud312" parent="CloudPositionsAndCollissions" unique_id=1828036690 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 25.230152, 321.46216, 240.71313)
+
+[node name="Cloud313" parent="CloudPositionsAndCollissions" unique_id=1990171500 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.0174265, 0, 1.0260935, 0, 1.445, 0, -1.0260935, 0, -1.0174265, 9.747929, 324.44287, 232.2197)
+
+[node name="Cloud314" parent="CloudPositionsAndCollissions" unique_id=1620327572 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.98931783, 0, 1.0532215, 0, 1.4449998, 0, -1.0532215, 0, 0.98931783, 32.879654, 330.225, 245.28441)
+
+[node name="Cloud315" parent="CloudPositionsAndCollissions" unique_id=449565305 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5396225, 0, 1.3404601, 0, 1.4449999, 0, -1.3404601, 0, -0.5396225, 33.26689, 342.59518, 249.37451)
+
+[node name="Cloud316" parent="CloudPositionsAndCollissions" unique_id=971579045 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4284915, 0, -0.21779892, 0, 1.4449997, 0, 0.21779892, 0, -1.4284915, 6.8902664, 342.59518, 220.87695)
+
+[node name="Cloud317" parent="CloudPositionsAndCollissions" unique_id=459192060 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.71996504, 0, -1.252867, 0, 1.4449996, 0, 1.252867, 0, -0.71996504, 1.1478004, 332.6999, 239.55159)
+
+[node name="Cloud318" parent="CloudPositionsAndCollissions" unique_id=1868744532 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.2155741, 0, -0.781284, 0, 1.4449997, 0, 0.781284, 0, 1.2155741, 6.820307, 332.6999, 249.34409)
+
+[node name="Cloud319" parent="CloudPositionsAndCollissions" unique_id=373772894 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.03588438, 0, -1.4445543, 0, 1.4449999, 0, 1.4445543, 0, -0.03588438, 18.924831, 338.897, 248.63159)
+
+[node name="Cloud320" parent="CloudPositionsAndCollissions" unique_id=1397743508 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(1.1719428, 0, 0.8453252, 0, 1.4449998, 0, -0.8453252, 0, 1.1719428, 21.916466, 350.05933, 237.55948)
+
+[node name="Cloud321" parent="CloudPositionsAndCollissions" unique_id=442405472 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.048741043, 0, 1.4441777, 0, 1.445, 0, -1.4441777, 0, -0.048741043, 32.78743, 337.7979, 238.36629)
+
+[node name="Cloud322" parent="CloudPositionsAndCollissions" unique_id=352912101 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.1890452, 0, 0.8210945, 0, 1.4449999, 0, -0.8210945, 0, -1.1890452, 19.937508, 343.38678, 230.81711)
+
+[node name="Cloud323" parent="CloudPositionsAndCollissions" unique_id=978876373 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.19823247, 0, 1.4313382, 0, 1.4449998, 0, -1.4313382, 0, 0.19823247, 2.2528381, 337.7979, 231.25758)
+
+[node name="Cloud324" parent="CloudPositionsAndCollissions" unique_id=2031624773 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5808691, 0, 0.47443777, 0, 0.74999994, 0, -0.47443777, 0, -0.5808691, 1.466877, 346.39526, 234.16643)
+
+[node name="Cloud325" parent="CloudPositionsAndCollissions" unique_id=1163725323 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5664356, 0, -0.49157983, 0, 0.75000024, 0, 0.49157983, 0, -0.5664356, 11.880222, 352.9591, 236.98007)
+
+[node name="Cloud326" parent="CloudPositionsAndCollissions" unique_id=1412969177 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.5664356, 0, -0.49157983, 0, 0.75000024, 0, 0.49157983, 0, -0.5664356, 0.7952843, 348.3125, 245.69121)
+
+[node name="Cloud327" parent="CloudPositionsAndCollissions" unique_id=466012364 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7235697, 0, 0.19734931, 0, 0.75, 0, -0.19734931, 0, 0.7235697, 0.6406803, 353.35303, 240.54716)
+
+[node name="Cloud328" parent="CloudPositionsAndCollissions" unique_id=737140710 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.7235697, 0, 0.19734931, 0, 0.75, 0, -0.19734931, 0, 0.7235697, -3.2666397, 361.90167, 255.0083)
+
+[node name="Cloud329" parent="CloudPositionsAndCollissions" unique_id=458432396 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(0.19767761, 0, -0.7234801, 0, 0.75, 0, 0.7234801, 0, 0.19767761, 11.572006, 370.43677, 248.63959)
+
+[node name="Cloud330" parent="CloudPositionsAndCollissions" unique_id=872637059 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.119141, 0, 0.9140835, 0, 1.4449999, 0, -0.9140835, 0, -1.119141, 4.299156, 346.97876, 258.04523)
+
+[node name="Cloud331" parent="CloudPositionsAndCollissions" unique_id=1232343607 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4412856, 0, -0.10354018, 0, 1.4449997, 0, 0.10354018, 0, -1.4412856, 26.216415, 354.75085, 249.93527)
+
+[node name="Cloud332" parent="CloudPositionsAndCollissions" unique_id=1970643710 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-0.45281336, 0, 0.677632, 0, 0.8149999, 0, -0.677632, 0, -0.45281336, 29.331451, 343.92346, 254.07661)
+
+[node name="Cloud333" parent="CloudPositionsAndCollissions" unique_id=1090147765 instance=ExtResource("11_s0bwk")]
+transform = Transform3D(-1.4442654, 0, -0.046069264, 0, 1.4449997, 0, 0.046069264, 0, -1.4442654, 11.015705, 342.63776, 240.20079)
+
+[node name="Angels" type="Node3D" parent="." unique_id=734831061]
+
+[node name="Angel" parent="Angels" unique_id=916714969 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0013323, 4.633339, 34.25131)
+
+[node name="Angel2" parent="Angels" unique_id=203339020 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.9026229, 0, 0.43043232, 0, 1, 0, -0.43043232, 0, 0.9026229, -3.7906723, 41.065346, 42.81398)
+
+[node name="Angel5" parent="Angels" unique_id=134360848 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 55.39754, 42.81398)
+
+[node name="Angel6" parent="Angels" unique_id=1042088159 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 67.003876, 58.364285)
+
+[node name="Angel7" parent="Angels" unique_id=1793495678 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 48.88143, 58.364285)
+
+[node name="Angel8" parent="Angels" unique_id=1670875030 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.9081651, 0, -0.41861224, 0, 1, 0, 0.41861224, 0, -0.9081651, 5.2093277, 80.51288, 58.364285)
+
+[node name="Angel9" parent="Angels" unique_id=1144176059 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, -0.85378075, 100.9597, 75.02408)
+
+[node name="Angel10" parent="Angels" unique_id=205783531 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, 10.463783, 114.78417, 83.63414)
+
+[node name="Angel11" parent="Angels" unique_id=1113838301 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.99702865, 0, -0.07703236, 0, 1, 0, 0.07703236, 0, -0.99702865, 10.463783, 124.94715, 77.12116)
+
+[node name="Angel12" parent="Angels" unique_id=1548896290 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.052144278, 0, -0.99863964, 0, 1, 0, 0.99863964, 0, 0.052144278, 6.2529993, 132.45898, 84.580185)
+
+[node name="Angel3" parent="Angels" unique_id=339057414 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.58048975, 0, -0.8142675, 0, 1, 0, 0.8142675, 0, 0.58048975, -6.692889, 27.659233, 37.54169)
+
+[node name="Angel4" parent="Angels" unique_id=248524538 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.16174161, 0, 0.98683316, 0, 1, 0, -0.98683316, 0, -0.16174161, -8.226055, 32.072212, 47.93639)
+
+[node name="Angel13" parent="Angels" unique_id=993302294 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.635655, 139.76074, 91.02381)
+
+[node name="Angel14" parent="Angels" unique_id=2123545512 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.9026229, 0, 0.43043232, 0, 1, 0, -0.43043232, 0, 0.9026229, 24.101875, 176.19275, 122.10781)
+
+[node name="Angel15" parent="Angels" unique_id=1326050872 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, 24.101875, 190.52495, 122.10781)
+
+[node name="Angel16" parent="Angels" unique_id=1399818872 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, 24.101875, 202.13129, 137.65811)
+
+[node name="Angel17" parent="Angels" unique_id=716267914 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, 24.101875, 184.00885, 137.65811)
+
+[node name="Angel18" parent="Angels" unique_id=1874473260 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.9081651, 0, -0.41861224, 0, 1, 0, 0.41861224, 0, -0.9081651, 17.665909, 215.64029, 144.88965)
+
+[node name="Angel19" parent="Angels" unique_id=800184699 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, 10.463783, 236.08711, 164.41689)
+
+[node name="Angel20" parent="Angels" unique_id=61403893 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, 10.463783, 249.91159, 181.61786)
+
+[node name="Angel21" parent="Angels" unique_id=345536608 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.99702865, 0, -0.07703236, 0, 1, 0, 0.07703236, 0, -0.99702865, 10.463783, 269.13574, 202.7282)
+
+[node name="Angel22" parent="Angels" unique_id=296705325 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.052144278, 0, -0.99863964, 0, 1, 0, 0.99863964, 0, 0.052144278, 27.163788, 302.094, 209.56023)
+
+[node name="Angel23" parent="Angels" unique_id=1962615513 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.58048975, 0, -0.8142675, 0, 1, 0, 0.8142675, 0, 0.58048975, -6.692889, 162.78665, 116.8764)
+
+[node name="Angel24" parent="Angels" unique_id=534606117 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.16174161, 0, 0.98683316, 0, 1, 0, -0.98683316, 0, -0.16174161, -8.226055, 167.19962, 127.2711)
+
+[node name="Angel25" parent="Angels" unique_id=1905188324 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0013323, 265.53613, 222.116)
+
+[node name="Angel26" parent="Angels" unique_id=347547636 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.9026229, 0, 0.43043232, 0, 1, 0, -0.43043232, 0, 0.9026229, -3.7906723, 301.96814, 230.67868)
+
+[node name="Angel27" parent="Angels" unique_id=726468571 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 316.30035, 230.67868)
+
+[node name="Angel28" parent="Angels" unique_id=999728121 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 327.90668, 246.22897)
+
+[node name="Angel29" parent="Angels" unique_id=867998292 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.8595402, 0, -0.5110681, 0, 1, 0, 0.5110681, 0, 0.8595402, -3.7906723, 309.78424, 246.22897)
+
+[node name="Angel30" parent="Angels" unique_id=591165633 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.9081651, 0, -0.41861224, 0, 1, 0, 0.41861224, 0, -0.9081651, 5.2093277, 341.41568, 246.22897)
+
+[node name="Angel31" parent="Angels" unique_id=1167470657 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, 10.463783, 361.8625, 250.40141)
+
+[node name="Angel32" parent="Angels" unique_id=2092389945 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.31414154, 0, -0.9493762, 0, 1, 0, 0.9493762, 0, -0.31414154, 10.463783, 375.68698, 251.92165)
+
+[node name="Angel33" parent="Angels" unique_id=1266219161 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.99702865, 0, -0.07703236, 0, 1, 0, 0.07703236, 0, -0.99702865, 10.463783, 381.89536, 253.45787)
+
+[node name="Angel34" parent="Angels" unique_id=2091050454 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.052144278, 0, -0.99863964, 0, 1, 0, 0.99863964, 0, 0.052144278, 6.2529993, 393.3618, 258.77686)
+
+[node name="Angel35" parent="Angels" unique_id=846109775 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(0.58048975, 0, -0.8142675, 0, 1, 0, 0.8142675, 0, 0.58048975, -6.692889, 288.56204, 225.40639)
+
+[node name="Angel36" parent="Angels" unique_id=1404814162 instance=ExtResource("12_f1tsb")]
+transform = Transform3D(-0.16174161, 0, 0.98683316, 0, 1, 0, -0.98683316, 0, -0.16174161, -8.226055, 292.975, 235.80109)
+
+[node name="Chests" type="Node" parent="." unique_id=1924900416]
+
+[node name="Chest33" parent="Chests" unique_id=818931105 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.228278, 11.687108, 24.003574)
+
+[node name="Chest2" parent="Chests" unique_id=1874119438 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.871903, 29.88763, 30.025661)
+
+[node name="Chest3" parent="Chests" unique_id=537456434 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2798872, 64.0383, 43.2315)
+
+[node name="Chest4" parent="Chests" unique_id=2084503311 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.212735, 83.072815, 64.20817)
+
+[node name="Chest5" parent="Chests" unique_id=1626607657 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.639353, 119.755745, 62.491653)
+
+[node name="Chest6" parent="Chests" unique_id=489054656 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6193266, 138.13406, 96.256485)
+
+[node name="Chest7" parent="Chests" unique_id=982805902 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.74979, 167.3428, 102.95113)
+
+[node name="Chest8" parent="Chests" unique_id=1448836760 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.928734, 201.22954, 135.15282)
+
+[node name="Chest9" parent="Chests" unique_id=850380614 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.3527193, 229.90906, 149.4318)
+
+[node name="Chest10" parent="Chests" unique_id=1234709343 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.989521, 249.00964, 164.12314)
+
+[node name="Chest11" parent="Chests" unique_id=1462448678 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.257303, 237.78897, 154.61787)
+
+[node name="Chest12" parent="Chests" unique_id=830919680 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.617315, 266.14688, 172.9873)
+
+[node name="Chest13" parent="Chests" unique_id=548393763 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.319642, 287.97913, 199.03868)
+
+[node name="Chest14" parent="Chests" unique_id=273632177 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.845222, 334.01904, 208.07318)
+
+[node name="Chest15" parent="Chests" unique_id=528117027 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.258007, 342.95947, 240.41531)
+
+[node name="Chest16" parent="Chests" unique_id=1050135597 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.290632, 377.11014, 254.53548)
+
+[node name="Chest17" parent="Chests" unique_id=1456345800 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.666297, 383.41547, 250.03133)
+
+[node name="Chest18" parent="Chests" unique_id=1429603474 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.13317, 388.9568, 250.20158)
+
+[node name="Chest19" parent="Chests" unique_id=1437364275 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.686664, 388.9568, 250.83887)
+
+[node name="Chest20" parent="Chests" unique_id=1837766548 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.061091, 388.9568, 248.50204)
+
+[node name="Chest21" parent="Chests" unique_id=212172067 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5338545, 384.2678, 256.29984)
+
+[node name="Chest22" parent="Chests" unique_id=1009177393 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9768, 378.68466, 250.98439)
+
+[node name="Chest23" parent="Chests" unique_id=1964256901 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.018963, 384.1801, 268.77557)
+
+[node name="Chest24" parent="Chests" unique_id=2098557232 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.857582, 384.1801, 267.3311)
+
+[node name="Chest25" parent="Chests" unique_id=983343592 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.30739, 374.26025, 265.46542)
+
+[node name="Chest26" parent="Chests" unique_id=900373101 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.719921, 374.26025, 263.3935)
+
+[node name="Chest27" parent="Chests" unique_id=70815890 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7523823, 374.26025, 263.62253)
+
+[node name="Chest28" parent="Chests" unique_id=1765994498 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.161285, 374.26025, 263.67453)
+
+[node name="Chest29" parent="Chests" unique_id=1573675998 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.359528, 384.2678, 257.60034)
+
+[node name="Chest30" parent="Chests" unique_id=1684067299 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.233124, 266.84613, 205.1186)
+
+[node name="Chest31" parent="Chests" unique_id=104807357 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.216835, 164.2622, 129.5276)
+
+[node name="Chest32" parent="Chests" unique_id=205660316 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.429754, 101.16673, 90.50794)
+
+[node name="Chest" parent="." unique_id=1249439610 instance=ExtResource("13_akdx2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3320484, 6.551901, 19.72321)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=137066362]
+
+[node name="TextureRect10" type="TextureRect" parent="CanvasLayer" unique_id=461209307]
+offset_left = 797.99994
+offset_top = 28.255318
+offset_right = 1822.0
+offset_bottom = 1052.2554
+rotation = 0.11121353
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect9" type="TextureRect" parent="CanvasLayer" unique_id=1730596201]
+offset_left = 737.00006
+offset_top = 72.25531
+offset_right = 1761.0
+offset_bottom = 1096.2554
+rotation = 0.079306155
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect8" type="TextureRect" parent="CanvasLayer" unique_id=1116519373]
+offset_left = 628.00006
+offset_top = 4.25531
+offset_right = 1652.0
+offset_bottom = 1028.2554
+rotation = -0.13790567
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect7" type="TextureRect" parent="CanvasLayer" unique_id=409327749]
+offset_left = 594.00006
+offset_top = 64.25531
+offset_right = 1618.0
+offset_bottom = 1088.2554
+rotation = 0.1366965
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect6" type="TextureRect" parent="CanvasLayer" unique_id=1254886961]
+offset_left = 448.0
+offset_top = 0.25530624
+offset_right = 1472.0
+offset_bottom = 1024.2552
+rotation = -0.11567524
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect5" type="TextureRect" parent="CanvasLayer" unique_id=1569210868]
+offset_left = 433.0
+offset_top = 58.25531
+offset_right = 1457.0
+offset_bottom = 1082.2554
+rotation = 0.06228739
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect4" type="TextureRect" parent="CanvasLayer" unique_id=1133719107]
+offset_left = 276.0
+offset_top = -4.7446938
+offset_right = 1300.0
+offset_bottom = 1019.2553
+rotation = -0.20094706
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect3" type="TextureRect" parent="CanvasLayer" unique_id=227347269]
+offset_left = 276.0
+offset_top = 65.25531
+offset_right = 1300.0
+offset_bottom = 1089.2554
+rotation = -0.013279244
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=2144490198]
+offset_left = 145.0
+offset_top = 46.25531
+offset_right = 1169.0
+offset_bottom = 1070.2554
+rotation = -0.12083924
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="TextureRect11" type="TextureRect" parent="CanvasLayer" unique_id=1957106706]
+offset_left = 145.0
+offset_top = 46.25531
+offset_right = 1169.0
+offset_bottom = 1070.2554
+rotation = -0.12083924
+scale = Vector2(0.2116336, 0.18383515)
+texture = ExtResource("13_yyg5v")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=233023767]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -394.0
+offset_top = 78.25531
+offset_right = 394.0
+offset_bottom = 205.25531
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 104
+text = "Gate Of Judgement"
+
+[node name="CanvasForTutorial" type="Node" parent="." unique_id=400601028]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="CanvasForTutorial" unique_id=510486448]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer" unique_id=2104549209]
+position = Vector2(1105, 595)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer" unique_id=1138195719]
+z_index = 2
+offset_left = 636.0
+offset_top = 250.0
+offset_right = 1073.0
+offset_bottom = 407.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 23
+text = "                      Hello, I am the Devil, 
+          welcome to the gates of judgement,
+here you are responsible for sorting people into
+heaven or hell based on how ethical you percieve 
+the actions they have taken in their life to be."
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer" unique_id=395535866]
+position = Vector2(846.1658, 361.00986)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="CanvasForTutorial" unique_id=1472839144]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer2" unique_id=1717617441]
+position = Vector2(1116.9716, 635.86127)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer2" unique_id=1745543325]
+z_index = 2
+offset_left = 642.0
+offset_top = 326.0
+offset_right = 1090.0
+offset_bottom = 483.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 23
+text = "          You are on a sabotage mission!
+Your job is to send as many \"bad\" people to heaven
+ and \"good\" people to hell as possible."
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer2" unique_id=995914409]
+position = Vector2(858.1373, 401.87112)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer3" type="CanvasLayer" parent="CanvasForTutorial" unique_id=593390528]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer3" unique_id=552705671]
+position = Vector2(1105, 595)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer3" unique_id=506827595]
+z_index = 2
+offset_left = 643.0
+offset_top = 261.0
+offset_right = 1094.0
+offset_bottom = 418.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "Now in order to do that you must gain access
+to the bench of judgement which requires a key. 
+Why don't you go looking for chests in the clouds. 
+Chests either contain keys or special powerups
+that grant more jumping power or double jumps."
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer3" unique_id=1913915142]
+position = Vector2(846.1658, 361.00986)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer4" type="CanvasLayer" parent="CanvasForTutorial" unique_id=910071351]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer4" unique_id=1697660865]
+position = Vector2(1105, 595)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer4" unique_id=1055645308]
+z_index = 2
+offset_left = 647.0
+offset_top = 282.0
+offset_right = 1098.0
+offset_bottom = 439.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "Now that you have a key, why don't you go
+over to that table over there and click on the chair
+to start sorting through people."
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer4" unique_id=753570150]
+position = Vector2(846.1658, 361.00986)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer5" type="CanvasLayer" parent="CanvasForTutorial" unique_id=640806909]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer5" unique_id=1097465106]
+position = Vector2(1095.9716, 554.86127)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer5" unique_id=630376489]
+z_index = 2
+offset_left = 648.97156
+offset_top = 211.86127
+offset_right = 1119.9716
+offset_bottom = 394.86127
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 21
+text = "Ok, you've infiltrated the bench of judgement,
+here you will be presented with two people, you
+must decide who you beleive to be the ethically 
+worse of a human and send the worse person 
+to heaven, then send the ethically
+better person to hell!"
+metadata/_edit_use_anchors_ = true
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer5" unique_id=469466952]
+position = Vector2(837.1373, 320.87112)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer6" type="CanvasLayer" parent="CanvasForTutorial" unique_id=1726373187]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer6" unique_id=1961839935]
+position = Vector2(1095.9716, 591.86127)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer6" unique_id=381097053]
+z_index = 2
+offset_left = 633.0
+offset_top = 259.0
+offset_right = 1104.0
+offset_bottom = 442.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 22
+text = "In order to do that you must use the swap lever
+and the send through button. You could say we're 
+choosing the lesser of two goods. 
+Each key you get gives you 2 minutes of time 
+at the bench of judgement, so choose quickly!"
+metadata/_edit_use_anchors_ = true
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer6" unique_id=1519178878]
+position = Vector2(837.1373, 357.87112)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer7" type="CanvasLayer" parent="CanvasForTutorial" unique_id=1698390737]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer7" unique_id=343380997]
+position = Vector2(1058.9716, 567.86127)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer7" unique_id=283141608]
+z_index = 2
+offset_left = 594.0
+offset_top = 239.0
+offset_right = 1065.0
+offset_bottom = 422.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 21
+text = "I have set you a quota of how many \"worse\" people
+I want you to send in, to invade heaven. 
+You will have 5 minutes to meet my quota.
+MAKE SURE YOU MEET THE QUOTA
+Ohh and keep your accuracy above 60%"
+metadata/_edit_use_anchors_ = true
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer7" unique_id=1987844406]
+position = Vector2(800.1373, 333.87112)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="CanvasLayer8" type="CanvasLayer" parent="CanvasForTutorial" unique_id=1813539647]
+visible = false
+
+[node name="Devil" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer8" unique_id=1508727954]
+position = Vector2(1046.9716, 554.86127)
+scale = Vector2(0.5171424, 0.47864035)
+texture = ExtResource("16_216tk")
+
+[node name="Label" type="Label" parent="CanvasForTutorial/CanvasLayer8" unique_id=2041651479]
+z_index = 2
+offset_left = 587.0
+offset_top = 227.0
+offset_right = 1058.0
+offset_bottom = 410.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_font_sizes/font_size = 21
+text = "Well done, you have now run out of time on the 
+bench of judgement. Go up into the clouds in search 
+of more chests to obtain another key then come back 
+down here to sort through more people.
+Make sure you meet my quota."
+metadata/_edit_use_anchors_ = true
+
+[node name="SpeechBubble" type="Sprite2D" parent="CanvasForTutorial/CanvasLayer8" unique_id=586232823]
+position = Vector2(788.1373, 320.87112)
+scale = Vector2(-0.42935738, 0.33931485)
+texture = ExtResource("17_aogth")
+
+[node name="BigCloud" parent="." unique_id=620699993 instance=ExtResource("18_oduqi")]
+transform = Transform3D(0.06555955, 0, 0.6969232, 0, 0.7, 0, -0.6969232, 0, 0.06555955, 0.08513069, -1.6901424, -4.141164)
+
+[node name="Icosphere_001" parent="BigCloud" index="0" unique_id=705352803]
+material_overlay = SubResource("ShaderMaterial_btahq")
+surface_material_override/0 = SubResource("StandardMaterial3D_8cjxf")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1905777364]
+transform = Transform3D(1, 0, 0, 0, 0.9998177, -0.019092739, 0, 0.019092739, 0.9998177, 9.536743e-07, 4.6989927, 6.9247465)
+
+[editable path="BigCloud"]

@@ -163,10 +163,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 78.5
-offset_top = 19.0
-offset_right = 1035.5
-offset_bottom = 162.0
+offset_left = 166.0
+offset_top = 17.0
+offset_right = 1123.0
+offset_bottom = 160.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.16924527, 0.1692453, 0.16924527, 1)
 theme_override_constants/outline_size = 0
@@ -356,12 +356,12 @@ offset_right = 1019.0
 offset_bottom = 599.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Credits:
-SomeBurntCheese:
+ChwrlueThe4th:
 -Game design
 -Gameplay design
 -Playtester
 -Music/sfx
-ChwrlueThe4th:
+SomeBurntCheese:
 -Programming
 -Level design
 -Materials/Shaders
