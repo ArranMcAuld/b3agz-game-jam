@@ -356,12 +356,12 @@ offset_right = 1019.0
 offset_bottom = 599.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "Credits:
-SomeBurntCheese:
+ChwrlueThe4th:
 -Game design
 -Gameplay design
 -Playtester
 -Music/sfx
-ChwrlueThe4th:
+SomeBurntCheese:
 -Programming
 -Level design
 -Materials/Shaders
