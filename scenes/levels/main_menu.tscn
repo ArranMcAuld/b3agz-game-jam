@@ -872,4 +872,4 @@ mesh = ExtResource("2_721jg")
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1917099041]
 stream = ExtResource("5_fkd6t")
 autoplay = true
-parameters/looping = false
+parameters/looping = true
